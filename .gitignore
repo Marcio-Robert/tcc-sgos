@@ -1,0 +1,35 @@
+# Pastas de IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Java / Spring Boot
+sgos-api/target/
+sgos-api/!.mvn/wrapper/maven-wrapper.jar
+sgos-api/log/
+sgos-api/logs/
+sgos-api/*.log
+sgos-api/.class
+sgos-api/.mtj.tmp/
+sgos-api/*.jar
+sgos-api/*.war
+sgos-api/*.ear
+sgos-api/*.zip
+sgos-api/*.tar.gz
+sgos-api/*.rar
+
+# PHP
+sgos-web/vendor/
+sgos-web/composer.phar
+sgos-web/.env
+sgos-web/.env.local
+sgos-web/.env.*.local
+
+# SO e Outros
+.DS_Store
+Thumbs.db
+node_modules/

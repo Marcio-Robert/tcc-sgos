@@ -47,6 +47,37 @@ A aplicação baseia-se na arquitetura cliente-servidor desacoplada em três cam
 ### 2.2. Política de CORS (Cross-Origin Resource Sharing)
 Considerando que a API Java (`:8080`) e o painel PHP (`:8000` ou `:80`) operam em origens e portas distintas, a API Java deve implementar a liberação explícita de CORS (`@CrossOrigin(origins = "*")` ou `WebMvcConfigurer`) para evitar bloqueios de segurança pelo navegador em requisições assíncronas.
 
+### 2.3. Diferenciais de Engenharia: Desacoplamento Poliglota e Maturidade RESTful
+Para atender com rigor à tese defendida no artigo acadêmico e evidenciar o diferencial do SGOS frente aos sistemas convencionais de gestão de chamados, o projeto ancora-se em quatro pilares de diferenciação:
+
+#### A. Desacoplamento Físico e Lógico Total (Arquitetura Poliglota)
+Em sistemas legados ou propostas monolíticas convencionais, a camada de visualização conecta-se diretamente ao banco de dados (ex: scripts PHP com queries `mysqli`/`PDO` embutidas no HTML). No SGOS:
+* O **Frontend (PHP)** possui **zero conhecimento** do banco de dados, não armazena credenciais e não executa instruções SQL. Ele atua unicamente como renderizador de interface e cliente HTTP consumidor.
+* O **Backend (Java Spring Boot)** centraliza 100% das validações, segurança transacional e integridade de domínio.
+* Se a camada de frontend for substituída futuramente por um aplicativo móvel (Android/iOS) ou SPA moderna (React/Vue), o backend Java não sofrerá nenhuma alteração estrutural, comprovando o isolamento de Newman (2021).
+
+#### B. Conformidade com o Modelo de Maturidade de Richardson (Nível 2)
+Diferente de APIs informais que utilizam o protocolo HTTP apenas como túnel cego de transporte (RPC / Nível 0 ou 1):
+* **Recursos Orientados a Substantivos (Nível 1):** URIs canônicas que representam recursos do domínio corporativo (`/api/ordens`, `/api/clientes`, `/api/usuarios`), eliminando verbos nas rotas (ex: `salvar_ordem.php` ou `/api/criarOrdem`).
+* **Semântica Estrita dos Verbos HTTP (Nível 2):** Emprego correto de `GET` (leitura segura e idempotente), `POST` (criação com resposta `201 Created`), `PUT` (atualização idempotente de estado).
+* **Códigos de Status Canônicos:** Comunicação expressiva de resultado via cabeçalhos HTTP (`200 OK`, `201 Created`, `400 Bad Request`, `404 Not Found`, `500 Internal Error`).
+
+#### C. Princípio Stateless de Fielding (2000)
+A API Java não retém estados de sessão (`HttpSession`) em memória para as transações. Cada requisição enviada pelo consumidor PHP ou Postman contém a totalidade dos dados contextuais necessários para sua execução imediata, viabilizando escalabilidade linear.
+
+#### D. Interoperabilidade Neutra via JSON (RFC 8259)
+Elimina qualquer dependência de formatos proprietários ou binários. O transporte estritamente textual via JSON assegura que duas tecnologias de paradigmas distintos (linguagem fortemente tipada estática na JVM vs. dinamicamente interpretada no PHP) operem em perfeita sintonia.
+
+#### Matriz Comparativa: Sistemas Convencionais vs. SGOS Proposto
+| Dimensão Técnica | Sistemas Convencionais / Legados | Nosso SGOS (Proposta do Artigo) |
+| :--- | :--- | :--- |
+| **Padrão de Acoplamento** | Forte acoplamento (Monólito; UI acessa SQL diretamente). | **Desacoplamento Total:** Camadas isoladas por contrato HTTP/JSON. |
+| **Dependência Tecnológica** | Ecossistema único e homogêneo preso a uma stack. | **Poliglota:** Backend corporativo Java 17 + Frontend ágil PHP 8+. |
+| **Maturidade da API** | RPC informal (`GET/POST` genéricos em scripts soltos). | **RESTful Nível 2:** Semântica estrita de verbos, URIs de recursos e códigos de status. |
+| **Gestão de Estado** | Stateful (Sessões no servidor, difícil escalabilidade). | **Stateless:** Requisições independentes e auto-contidas. |
+| **Facilidade de Expansão** | Alta complexidade para suportar mobile ou outros clientes. | **Pronto para Omnichannel:** Mesma API atende Web, Mobile ou Totens. |
+
+
 ---
 
 ## 3. Modelagem de Dados e Regras de Integridade

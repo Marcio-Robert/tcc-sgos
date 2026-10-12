@@ -1,44 +1,90 @@
-# PRODUCT BACKLOG & SPRINT PLANNING (MVP - SGOS)
+# PRODUCT BACKLOG & SPRINT PLANNING (SGOS)
 
-Este documento centraliza todas as tarefas necessárias para o desenvolvimento do Sistema de Gestão de Ordens de Serviço (SGOS), organizadas através da metodologia ágil Scrum, divididas em Sprints de entrega funcional.
-
----
-
-## SPRINT 1: Fundação de Dados (Banco de Dados)
-**Objetivo da Sprint:** Estabelecer a camada de persistência e garantir que as tabelas estejam prontas para receber dados estruturados.
-
-- [ ] **Task 1.1:** Desenvolver o script de criação do banco (`schema.sql`) com as tabelas `usuarios`, `clientes` e `ordens_servico`, garantindo as chaves estrangeiras.
-- [ ] **Task 1.2:** Executar o script no MySQL local (XAMPP/nativo).
-- [ ] **Task 1.3:** Inserir registros de teste (*seed data*) nas tabelas para facilitar a validação da API no futuro.
-- [ ] **Task 1.4:** Extrair o diagrama Entidade-Relacionamento (DER) para anexar como **Figura 1** no artigo do TCC.
+Este documento estabelece o backlog oficial do produto e o planejamento de Sprints para o desenvolvimento do **Sistema de Gestão de Ordens de Serviço (SGOS)**, adotando o modelo iterativo-incremental da metodologia ágil Scrum. O objetivo de cada ciclo é gerar incrementos de software funcionais e as evidências práticas exigidas para a conclusão do TCC 2.
 
 ---
 
-## SPRINT 2: Backend Core (Estrutura Java e JPA)
-**Objetivo da Sprint:** Levantar o servidor Spring Boot e estabelecer o mapeamento objeto-relacional (ORM) com o banco de dados.
+## ESTRUTURA GERAL DAS SPRINTS
 
-- [ ] **Task 2.1:** Gerar a estrutura inicial do projeto Spring Boot (dependências: Web, JPA, MySQL Driver, Lombok).
-- [ ] **Task 2.2:** Configurar o arquivo `application.properties` com as credenciais do banco de dados local.
-- [ ] **Task 2.3:** Criar o pacote `models` e as classes Java (`Usuario`, `Cliente`, `OrdemServico`) utilizando as anotações mapeadoras do JPA (`@Entity`).
-- [ ] **Task 2.4:** Criar o pacote `repositories` e as interfaces estendendo `JpaRepository` para viabilizar operações CRUD sem SQL manual.
-
----
-
-## SPRINT 3: Backend Lógica (Regras e Endpoints REST)
-**Objetivo da Sprint:** Expor as rotas HTTP para que o mundo externo (e nosso PHP) consiga interagir com o sistema trafegando JSON.
-
-- [ ] **Task 3.1:** Criar o pacote `services` e implementar a lógica de negócio (validar status, buscar dados agregados).
-- [ ] **Task 3.2:** Criar o pacote `controllers` e mapear o endpoint de leitura (`GET /api/ordens`).
-- [ ] **Task 3.3:** Mapear o endpoint de criação de chamados (`POST /api/ordens`).
-- [ ] **Task 3.4:** Mapear o endpoint de transição de status (`PUT /api/ordens/{id}/status`).
-- [ ] **Task 3.5:** Executar requisições de teste simuladas no Postman e extrair os *prints* do código Java e da resposta 200 OK para as **Figuras 2 e 4** do TCC.
+| Sprint | Foco Temático | Entregável Funcional | Evidência Acadêmica (TCC) |
+| :---: | :--- | :--- | :--- |
+| **Sprint 1** | Engenharia de Dados & Persistência | Banco de dados MySQL modelado, script DDL/DML e sementes de teste. | **Figura 1:** Diagrama Entidade-Relacionamento (DER) |
+| **Sprint 2** | Backend Core & Mapeamento ORM | Projeto Spring Boot estruturado, conexão ativa e entidades JPA mapeadas. | Base de código backend |
+| **Sprint 3** | Lógica de Domínio & Endpoints REST | Endpoints de CRUD e transição de status com validações e testes Postman. | **Figuras 2 e 4:** Código da API e Teste Postman (200 OK) |
+| **Sprint 4** | Camada de Apresentação & UI/UX | Dashboard interativo e formulário em PHP consumindo a API Java via HTTP. | **Figura 3:** Interface gráfica consumidora (Dashboard) |
 
 ---
 
-## SPRINT 4: Frontend (Consumo PHP e UI/UX)
-**Objetivo da Sprint:** Construir a interface do usuário responsiva e dinâmica, que consumirá ativamente a API construída nas sprints anteriores.
+## DETALHAMENTO DAS SPRINTS
 
-- [ ] **Task 4.1:** Criar a base visual HTML5 e as folhas de estilo `style.css` (Design moderno, limpo, uso de Glassmorphism e CSS Vanilla).
-- [ ] **Task 4.2:** Implementar a lógica PHP (`index.php`) para disparar uma requisição cURL de leitura para a API, fazer o *parsing* do JSON e renderizar a tabela do Dashboard.
-- [ ] **Task 4.3:** Construir o formulário de "Abertura de OS" e codificar a submissão via POST encapsulando os dados em JSON para a API Java.
-- [ ] **Task 4.4:** Validar todo o fluxo pelo navegador (End-to-End) e capturar a tela final renderizada para a **Figura 3** do TCC.
+### SPRINT 1: Fundação de Dados (Banco de Dados & Persistência Relacional)
+**Meta da Sprint:** Criar o banco de dados relacional no MySQL com suporte a transações ACID (InnoDB), assegurar integridade referencial por chaves estrangeiras e fornecer uma massa de dados completa para os testes subsequentes.
+
+* [ ] **Task 1.1:** Criar o script DDL idempotente em `database/schema.sql` contendo a criação do banco de dados `sgos_db` e das tabelas `usuarios`, `clientes` e `ordens_servico` com tipos de dados, chaves primárias e relacionamentos adequados.
+* [ ] **Task 1.2:** Implementar comandos DML de carga inicial (*Seed Data*) no mesmo arquivo ou script complementar, inserindo usuários (Gestor e Técnico), clientes e ordens de serviço distribuídas nos 4 status (`ABERTA`, `EM_ANDAMENTO`, `CONCLUIDA`, `CANCELADA`).
+* [ ] **Task 1.3:** Executar o script no MySQL local (via linha de comando, phpMyAdmin ou MySQL Workbench) e validar a criação e integridade das constraints.
+* [ ] **Task 1.4:** Gerar a imagem do Diagrama Entidade-Relacionamento (DER) através da engenharia reversa do MySQL Workbench ou DBeaver para preenchimento da **Figura 1** no artigo de TCC.
+
+**Critérios de Aceite (Definition of Done - DoD):**
+- [ ] Banco de dados `sgos_db` criado com tabelas e integridade referencial ativas.
+- [ ] Tabela `ordens_servico` rejeita inserção de `cliente_id` ou `tecnico_id` inexistentes.
+- [ ] Dados de teste inseridos com sucesso e consultáveis via `SELECT`.
+- [ ] Captura do DER gerada em alta resolução.
+
+---
+
+### SPRINT 2: Backend Core (Estrutura Java, Spring Boot e JPA)
+**Meta da Sprint:** Inicializar a arquitetura do servidor Spring Boot, configurar as propriedades de conexão com o banco de dados MySQL e construir o mapeamento objeto-relacional (ORM).
+
+* [ ] **Task 2.1:** Configurar o projeto Spring Boot com dependências essenciais: Spring Web, Spring Data JPA, MySQL Connector e Lombok.
+* [ ] **Task 2.2:** Configurar o arquivo `sgos-api/src/main/resources/application.properties` com a URL JDBC, credenciais locais e dialeto Hibernate.
+* [ ] **Task 2.3:** Criar as entidades Java no pacote `com.tcc.sgos.models` (`Usuario.java`, `Cliente.java`, `OrdemServico.java`) utilizando anotações Jakarta (`@Entity`, `@Table`, `@ManyToOne`, `@Enumerated`).
+* [ ] **Task 2.4:** Criar as interfaces de repositório no pacote `com.tcc.sgos.repositories` (`UsuarioRepository`, `ClienteRepository`, `OrdemServicoRepository`) estendendo `JpaRepository`.
+* [ ] **Task 2.5:** Executar a aplicação e confirmar nos logs de inicialização a conexão bem-sucedida com o banco MySQL local sem erros de *schema*.
+
+**Critérios de Aceite (Definition of Done - DoD):**
+- [ ] Aplicação Spring Boot compila e sobe na porta 8080.
+- [ ] Conexão com o banco de dados `sgos_db` estabelecida com sucesso pelo pool HikariCP.
+- [ ] Entidades JPA mapeiam fielmente as tabelas do MySQL sem incompatibilidade de tipos.
+
+---
+
+### SPRINT 3: Backend Lógica & Endpoints RESTful
+**Meta da Sprint:** Desenvolver a camada de serviços com as regras de negócio do ciclo de atendimento, expor os endpoints RESTful, habilitar CORS e validar os contratos JSON com o Postman.
+
+* [ ] **Task 3.1:** Implementar os DTOs (`OrdemServicoRequestDTO`, `StatusUpdateDTO`) para validação de entrada de dados.
+* [ ] **Task 3.2:** Implementar a camada `OrdemServicoService` contendo a regra de transição de status e validação de existência de técnico e cliente.
+* [ ] **Task 3.3:** Implementar o controlador `OrdemServicoController` expondo:
+  - `GET /api/ordens`: Consulta de ordens com dados relacionados.
+  - `GET /api/ordens/{id}`: Detalhe de uma ordem.
+  - `POST /api/ordens`: Abertura de nova ordem (retornando `201 Created`).
+  - `PUT /api/ordens/{id}/status`: Atualização do status da ordem (retornando `200 OK`).
+* [ ] **Task 3.4:** Implementar controladores auxiliares para alimentação de formulários: `ClienteController` (`GET /api/clientes`) e `UsuarioController` (`GET /api/usuarios`).
+* [ ] **Task 3.5:** Configurar a política de CORS global (`@CrossOrigin`) para permitir a integração sem restrições com a camada web em PHP.
+* [ ] **Task 3.6:** Realizar testes de integração com Postman ou cURL e registrar os prints para as **Figuras 2 e 4** do artigo.
+
+**Critérios de Aceite (Definition of Done - DoD):**
+- [ ] Todos os endpoints retornam e aceitam payloads JSON conforme contratos da especificação.
+- [ ] Tentativa de mudar status para valor inválido retorna status HTTP `400 Bad Request`.
+- [ ] Requisições com Postman retornam `200 OK` com headers `Content-Type: application/json`.
+- [ ] Prints da Figura 2 (código do Controller) e Figura 4 (Postman com JSON) capturados.
+
+---
+
+### SPRINT 4: Frontend Web (Consumidor PHP & Interface Moderna)
+**Meta da Sprint:** Construir a interface gráfica web em PHP consumindo a API REST de forma totalmente desacoplada, oferecendo visualização executiva e formulário de cadastro.
+
+* [ ] **Task 4.1:** Desenvolver o módulo cliente HTTP em PHP (`api_client.php`) com funções cURL para requisições `GET`, `POST` e `PUT`.
+* [ ] **Task 4.2:** Construir a folha de estilo `style.css` com design moderno (Glassmorphism, Dark Slate theme, responsividade e badges dinâmicos de status).
+* [ ] **Task 4.3:** Criar a página de Dashboard (`index.php`) exibindo:
+  - Indicadores rápidos (Total de Ordens, Abertas, Em Andamento, Concluídas).
+  - Tabela dinâmica de ordens consumida da API Java com ordenação e status coloridos.
+  - Ação rápida de atualização de status.
+* [ ] **Task 4.4:** Criar a tela/modal de Abertura de OS (`nova_os.php` ou modal dinâmico) consumindo a lista de clientes e técnicos para os campos `<select>`.
+* [ ] **Task 4.5:** Testar o ciclo completo no navegador (criação de OS -> listagem no dashboard -> transição de status) e capturar a tela final para a **Figura 3** do TCC.
+
+**Critérios de Aceite (Definition of Done - DoD):**
+- [ ] Aplicação PHP roda localmente via PHP Built-in Server (`php -S localhost:8000`) ou XAMPP.
+- [ ] PHP consome exclusivamente a API Java via HTTP/cURL (sem conexão direta com o banco MySQL).
+- [ ] Formulário envia requisições e atualiza a tabela imediatamente após confirmação da API.
+- [ ] Captura de tela da interface gerada para a Figura 3 do TCC.

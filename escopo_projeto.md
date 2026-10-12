@@ -1,87 +1,179 @@
-# ESCOPO TÉCNICO - SISTEMA DE GESTÃO DE ORDENS DE SERVIÇO (SGOS)
+# ESCOPO TÉCNICO E ARQUITETURAL - SISTEMA DE GESTÃO DE ORDENS DE SERVIÇO (SGOS)
 
-## 1. Visão Geral do Projeto
-### 1.1. Objetivo Principal
-Desenvolver um MVP (Produto Mínimo Viável) de um Sistema de Gestão de Ordens de Serviço (SGOS) para validar na prática a teoria proposta no TCC. O sistema fará a abertura, listagem e mudança de status das ordens de serviço.
+---
 
-### 1.2. Justificativa Tecnológica (Restrições do TCC)
-Todo o código escrito deve ser um espelho exato do que foi documentado no Artigo (Capítulo 4). Não adotaremos plataformas em nuvem ou frameworks complexos no Frontend para garantir a entrega rápida e focada exclusivamente no escopo de defesa acadêmica.
+## 1. Visão Geral e Alinhamento Estratégico
+### 1.1. Objetivo do Sistema
+O **Sistema de Gestão de Ordens de Serviço (SGOS)** tem como propósito fornecer uma solução computacional centralizada para o registro, alocação técnica, acompanhamento e transição de estados de manutenções corporativas. O sistema atua como o artefato prático de validação empírica do Trabalho de Conclusão de Curso (TCC 2), comprovando a viabilidade do padrão de arquitetura de software distribuída (RESTful) em substituição a modelos monolíticos e controles analógicos.
 
-## 2. Arquitetura do Sistema
-### 2.1. Padrão Arquitetural (Cliente-Servidor)
-A aplicação seguirá estritamente o padrão RESTful. A camada lógica (Backend) será totalmente isolada da camada de apresentação (Frontend), comunicando-se exclusivamente via requisições HTTP enviando e recebendo arquivos JSON.
+### 1.2. Alinhamento com o Artigo Científico (`artigo_tcc2_draft.md`)
+Todo o desenvolvimento deve espelhar fielmente as premissas descritas no Capítulo 4 do artigo:
+* **Figura 1:** Diagrama Estrutural de Dados (DER) com integridade referencial no SGBD relacional.
+* **Figura 2:** Mapeamento de rotas e injeção de dependências no backend Java Spring Boot.
+* **Figura 3:** Interface de usuário moderna consumidora em PHP puro (HTML5/CSS3 Vanilla).
+* **Figura 4:** Validação de interoperabilidade e tráfego JSON via simulador HTTP (Postman).
 
-### 2.2. Tecnologias, Linguagens e Bibliotecas
-* **Backend (API):** Java 17, Framework Spring Boot 3.x.
-  * *Dependências:* Spring Web (REST), Spring Data JPA (Persistência), MySQL Driver, Lombok (redução de código boiler-plate).
-* **Banco de Dados:** MySQL (Rodando localmente via XAMPP ou MySQL nativo).
-* **Frontend (Consumidor):** PHP 8+.
-  * *Bibliotecas/Estilos:* HTML5, CSS3 Vanilla (focando em design premium, glassmorphism e tipografia moderna). Não usaremos frameworks JS/CSS pesados para cumprir a promessa de "PHP puro" do artigo.
-  * *Comunicação:* Funções nativas HTTP (cURL) e decodificação JSON nativa (`json_decode`).
+### 1.3. Restrições e Premissas de Engenharia
+* **Ambiente de Execução:** Local (*localhost*), sem custos operacionais ou dependência de provedores em nuvem.
+* **Acoplamento Zero:** Frontend e Backend desacoplados, comunicando-se estritamente através do protocolo HTTP e intercâmbio de dados em JSON (RFC 8259).
+* **Sem Frameworks no Frontend:** Uso restrito de PHP puro e CSS Vanilla para comprovar a leveza e atender à narrativa do artigo.
+* **Simplicidade de Autenticação no MVP:** O sistema manterá o foco central no ciclo de vida das OS e interoperabilidade, sem o acoplamento de bibliotecas pesadas de segurança que poderiam inviabilizar o cronograma prático.
 
-## 3. Modelagem de Dados (MySQL)
-### 3.1. Dicionário de Dados (Tabelas e Tipos)
-* **usuarios**
-  * `id` (INT, Primary Key, Auto Increment)
-  * `nome` (VARCHAR 100, Not Null)
-  * `email` (VARCHAR 100, Not Null, Unique)
-  * `senha` (VARCHAR 255, Not Null)
-  * `perfil` (ENUM: 'GESTOR', 'TECNICO', Not Null)
-* **clientes**
-  * `id` (INT, Primary Key, Auto Increment)
-  * `nome` (VARCHAR 100, Not Null)
-  * `telefone` (VARCHAR 20)
-  * `endereco` (VARCHAR 255)
-* **ordens_servico**
-  * `id` (INT, Primary Key, Auto Increment)
-  * `descricao` (TEXT, Not Null)
-  * `data_abertura` (DATETIME, Default Current_Timestamp)
-  * `status` (ENUM: 'ABERTA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA')
-  * `cliente_id` (INT, Foreign Key -> clientes.id)
-  * `tecnico_id` (INT, Foreign Key -> usuarios.id)
+---
 
-### 3.2. Regras de Negócio e Relacionamentos
-* **1:N (Um para Muitos):** Um cliente pode ter várias OS, mas uma OS pertence a apenas um cliente.
-* **1:N (Um para Muitos):** Um técnico pode ser responsável por várias OS, mas a OS é alocada a apenas um técnico.
-* O controle transacional e referencial (ACID) é garantido pelo motor InnoDB do MySQL (uso estrito de Foreign Keys).
+## 2. Topologia e Arquitetura do Sistema
+A aplicação baseia-se na arquitetura cliente-servidor desacoplada em três camadas bem delimitadas:
 
-## 4. Especificação da API RESTful (Backend Java)
-### 4.1. Estrutura de Pacotes (Arquitetura em Camadas)
-* `com.tcc.sgos.controllers`: Recebem as requisições HTTP (`@RestController`) e orquestram as rotas.
-* `com.tcc.sgos.services`: Contêm as lógicas de negócio (`@Service`), como validar se um técnico existe antes de alocar a OS.
-* `com.tcc.sgos.repositories`: Interfaces do Spring Data JPA (`@Repository`) para abstrair os comandos SQL.
-* `com.tcc.sgos.models`: As classes mapeadas para o banco (`@Entity`).
-
-### 4.2. Mapeamento de Endpoints (CRUD)
-* `GET /api/ordens`: Retorna uma lista (Array JSON) de todas as ordens com os dados cruzados (Join) do cliente e técnico.
-* `POST /api/ordens`: Recebe um Payload JSON para inserir uma nova ordem.
-* `PUT /api/ordens/{id}/status`: Recebe um Payload JSON curto `{"status": "CONCLUIDA"}` para atualizar o estado da OS.
-
-### 4.3. Contratos de Dados (Exemplo de Payload JSON)
-Resposta padrão de sucesso (Status 200 OK) ao listar ordens:
-```json
-[
-  {
-    "id": 1,
-    "descricao": "Reparo no roteador principal",
-    "status": "EM_ANDAMENTO",
-    "data_abertura": "2026-10-08T10:30:00",
-    "cliente": { "id": 5, "nome": "Empresa XPTO" },
-    "tecnico": { "id": 2, "nome": "Carlos Silva" }
-  }
-]
+```
+[ Cliente Web / Navegador ]
+            │
+            ▼ (Requisições HTTP / Renderização Dinâmica)
+[ Camada de Apresentação: PHP 8+ (localhost:8000 ou 80) ]
+            │
+            ▼ (Requisições RESTful / JSON sobre HTTP cURL ou Fetch)
+[ Camada de Negócio: Java 17 + Spring Boot 3 (localhost:8080) ]
+            │
+            ▼ (Mapeamento Objeto-Relacional via Spring Data JPA / Hibernate)
+[ Camada de Persistência: MySQL 8.x / MariaDB (localhost:3306) ]
 ```
 
-## 5. Interface de Usuário (Frontend PHP)
-### 5.1. Estrutura de Telas e Navegação
-* **Dashboard:** Painel principal para visualizar as Ordens de Serviço dinamicamente.
-* **Nova OS:** Formulário limpo e responsivo para enviar o payload JSON para o Java.
+### 2.1. Configuração de Portas e Serviços
+| Serviço | Tecnologia | Host / Porta Padrão | Responsabilidade |
+| :--- | :--- | :--- | :--- |
+| **Banco de Dados** | MySQL 8.x / MariaDB | `127.0.0.1:3306` | Persistência transacional com suporte ACID (InnoDB). |
+| **Backend API** | Java 17 / Spring Boot 3 | `http://localhost:8080` | Processamento de regras de negócio, validações e endpoints REST. |
+| **Frontend Web** | PHP 8+ / CSS3 Vanilla | `http://localhost:8000` | Consumo da API, decodificação JSON e interface com o usuário. |
 
-### 5.2. Estilização, UI/UX e Consumo via HTTP
-Foco em usabilidade moderna, sombras sutis e tipografia corporativa limpa (Google Fonts). O PHP consumirá a API e fará o *parsing* do JSON, renderizando tabelas e cards no HTML sem processamento pesado no navegador.
+### 2.2. Política de CORS (Cross-Origin Resource Sharing)
+Considerando que a API Java (`:8080`) e o painel PHP (`:8000` ou `:80`) operam em origens e portas distintas, a API Java deve implementar a liberação explícita de CORS (`@CrossOrigin(origins = "*")` ou `WebMvcConfigurer`) para evitar bloqueios de segurança pelo navegador em requisições assíncronas.
 
-## 6. Plano de Execução do MVP (Passo a Passo)
-1. **Configuração do Banco:** Escrever o `schema.sql` e rodar no MySQL.
-2. **Codificação da API:** Gerar o Spring Boot, programar o core, testar no Postman.
-3. **Construção do Dashboard:** Subir o PHP local, montar o layout CSS moderno e consumir a API.
-4. **Geração dos Prints:** Capturar os cenários práticos (Figuras 1 a 4) para inserir no TCC oficial.
+---
+
+## 3. Modelagem de Dados e Regras de Integridade
+A persistência utiliza o motor de armazenamento **InnoDB** do MySQL, assegurando conformidade com as propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade) e integridade referencial estrita.
+
+### 3.1. Dicionário de Dados
+#### Tabela: `usuarios`
+Armazena os operadores do sistema (Gestores e Técnicos de campo).
+* `id` **INT AUTO_INCREMENT PRIMARY KEY**: Identificador único.
+* `nome` **VARCHAR(100) NOT NULL**: Nome completo do usuário.
+* `email` **VARCHAR(100) NOT NULL UNIQUE**: E-mail institucional de acesso.
+* `senha` **VARCHAR(255) NOT NULL**: Senha de acesso.
+* `perfil` **ENUM('GESTOR', 'TECNICO') NOT NULL**: Papel operacional no fluxo.
+
+#### Tabela: `clientes`
+Armazena as pessoas físicas ou jurídicas demandantes dos serviços técnicos.
+* `id` **INT AUTO_INCREMENT PRIMARY KEY**: Identificador único.
+* `nome` **VARCHAR(100) NOT NULL**: Razão social ou nome do cliente.
+* `telefone` **VARCHAR(20)**: Telefone de contato.
+* `endereco` **VARCHAR(255)**: Localidade física da prestação de serviço.
+
+#### Tabela: `ordens_servico`
+Entidade central responsável pelo ciclo de vida dos atendimentos.
+* `id` **INT AUTO_INCREMENT PRIMARY KEY**: Código identificador da OS.
+* `descricao` **TEXT NOT NULL**: Detalhamento do problema relatado ou serviço a ser executado.
+* `data_abertura` **DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP**: Carimbo temporal de criação.
+* `status` **ENUM('ABERTA', 'EM_ANDAMENTO', 'CONCLUIDA', 'CANCELADA') NOT NULL DEFAULT 'ABERTA'**: Estado da OS no fluxo de atendimento.
+* `cliente_id` **INT NOT NULL**: Chave estrangeira referenciando `clientes(id)` com `ON DELETE RESTRICT ON UPDATE CASCADE`.
+* `tecnico_id` **INT NOT NULL**: Chave estrangeira referenciando `usuarios(id)` com `ON DELETE RESTRICT ON UPDATE CASCADE`.
+
+### 3.2. Máquina de Estados da Ordem de Serviço
+```
+  [ ABERTA ] ──────────► [ EM_ANDAMENTO ] ──────────► [ CONCLUIDA ]
+      │                         │
+      ▼                         ▼
+  [ CANCELADA ] ◄───────────────┘
+```
+
+---
+
+## 4. Especificação Técnica da API RESTful (Backend Java)
+### 4.1. Arquitetura em Camadas (Pacotes)
+* `com.tcc.sgos.models`: Entidades mapeadas para o banco de dados via anotações Jakarta Persistence (`@Entity`, `@Table`, `@Id`, `@ManyToOne`, `@JoinColumn`).
+* `com.tcc.sgos.repositories`: Interfaces que estendem `JpaRepository` fornecendo operações CRUD e consultas derivadas nativas.
+* `com.tcc.sgos.services`: Camada de regras de negócio (`@Service`), responsável por validações de existência de clientes, alocação de técnicos e transições de status.
+* `com.tcc.sgos.controllers`: Controladores REST (`@RestController`, `@RequestMapping`) responsáveis pela exposição dos endpoints e serialização/desserialização JSON.
+* `com.tcc.sgos.dtos`: Objetos de Transferência de Dados (*Data Transfer Objects*) para requisições de cadastro e atualização de status, garantindo segurança e validação de payloads.
+
+### 4.2. Mapeamento de Endpoints HTTP
+| Método | Endpoint | Descrição | Status Sucesso | Status Erro |
+| :--- | :--- | :--- | :--- | :--- |
+| `GET` | `/api/ordens` | Lista todas as ordens com dados do cliente e técnico. | `200 OK` | `500 Internal Error` |
+| `GET` | `/api/ordens/{id}` | Busca os detalhes de uma ordem específica por ID. | `200 OK` | `404 Not Found` |
+| `POST` | `/api/ordens` | Registra uma nova ordem de serviço. | `201 Created` | `400 Bad Request` |
+| `PUT` | `/api/ordens/{id}/status` | Atualiza o estado da ordem no ciclo de atendimento. | `200 OK` | `400 / 404` |
+| `GET` | `/api/clientes` | Lista os clientes cadastrados (alimentação de formulários). | `200 OK` | `500 Internal Error` |
+| `GET` | `/api/usuarios` | Lista os usuários/técnicos (alimentação de selects na UI). | `200 OK` | `500 Internal Error` |
+
+### 4.3. Contratos de Dados (Payloads JSON)
+
+#### Cadastro de Nova Ordem (`POST /api/ordens`) - Request Body:
+```json
+{
+  "descricao": "Substituição do switch de borda do rack 02",
+  "clienteId": 1,
+  "tecnicoId": 2
+}
+```
+
+#### Resposta de Sucesso (`POST /api/ordens` - 201 Created) ou (`GET /api/ordens/{id}` - 200 OK):
+```json
+{
+  "id": 1,
+  "descricao": "Substituição do switch de borda do rack 02",
+  "status": "ABERTA",
+  "dataAbertura": "2026-10-12T14:00:00",
+  "cliente": {
+    "id": 1,
+    "nome": "Tech Solutions Ltda",
+    "telefone": "(11) 98765-4321",
+    "endereco": "Av. Paulista, 1000 - Bela Vista"
+  },
+  "tecnico": {
+    "id": 2,
+    "nome": "Carlos Técnico",
+    "email": "carlos.tecnico@sgos.com.br",
+    "perfil": "TECNICO"
+  }
+}
+```
+
+#### Atualização de Status (`PUT /api/ordens/{id}/status`) - Request Body:
+```json
+{
+  "status": "EM_ANDAMENTO"
+}
+```
+
+---
+
+## 5. Especificação do Frontend Consumidor (PHP puro)
+### 5.1. Padrão de Consumo HTTP
+O servidor PHP atuará como cliente HTTP desacoplado:
+1. Dispara requisições contra `http://localhost:8080/api/...` utilizando `curl_init()`, `curl_setopt()` e `curl_exec()`.
+2. Efetua a conversão da string JSON para estruturas nativas com `json_decode($response, true)`.
+3. Trata falhas de conectividade (caso o backend esteja temporariamente indisponível), exibindo mensagens de alerta informativas.
+
+### 5.2. Design System e Identidade Visual (Vanilla CSS)
+* **Tipografia:** Fonte moderna (`Inter` ou `Outfit` via Google Fonts).
+* **Paleta de Cores:** Fundo sóbrio em tons escuros (*dark modern slate*), cartões com efeito de vidro (*Glassmorphism* com `backdrop-filter: blur()`), bordas suaves e acentos em azul corporativo e esmeralda.
+* **Badges de Status:**
+  * `ABERTA`: Azul vibrante (`#3b82f6`)
+  * `EM_ANDAMENTO`: Laranja/Âmbar (`#f59e0b`)
+  * `CONCLUIDA`: Verde esmeralda (`#10b981`)
+  * `CANCELADA`: Vermelho carmesim (`#ef4444`)
+* **Componentes Principais:**
+  * *Navbar / Header:* Identificação do sistema (SGOS) e botões de ação rápida.
+  * *Cards de Métricas:* Quantidade total de chamados abertos, em andamento e concluídos.
+  * *Tabela de Ordens:* Listagem visual com filtros e botão rápido de transição de status.
+  * *Modal / Página de Nova OS:* Formulário limpo com campos dinâmicos populados via API.
+
+---
+
+## 6. Viabilidade Técnica e Análise de Risco
+| Risco Identificado | Severidade | Probabilidade | Mitigação de Engenharia |
+| :--- | :--- | :--- | :--- |
+| Bloqueio por política de CORS | Média | Alta | Inclusão de `@CrossOrigin` global em todos os controllers Spring Boot. |
+| Incompatibilidade de versão Java | Baixa | Média | Uso do padrão LTS (Java 17) suportado pelo Spring Boot 3.x. |
+| Falha de conexão entre PHP e API | Média | Baixa | Timeout configurado no cURL e validação de `curl_errno()`. |
+| Falta de dados para capturar prints | Alta | Baixa | Inclusão de *seed data* completo na Sprint 1 (Banco de Dados). |

@@ -1,12 +1,13 @@
-# Diagrama Entidade-Relacionamento (DER) em Mermaid
+# Diagramas Estruturais do Sistema (Mermaid)
 
-Este arquivo fornece o código fonte em Mermaid para geração da **Figura 1** do TCC (Diagrama Estrutural de Dados).
+Este arquivo centraliza os códigos-fonte em **Mermaid** para geração dos diagramas estruturais do projeto **SGOS**, cobrindo tanto a camada de persistência relacional (DER) quanto a camada de modelagem orientada a objetos (UML).
 
-Você pode copiar o código abaixo e colar no [Mermaid Live Editor](https://mermaid.live/) para exportar em PNG ou SVG.
+Você pode copiar qualquer um dos blocos abaixo e colar diretamente no **[Mermaid Live Editor](https://mermaid.live/)** para exportar em PNG ou SVG de alta resolução.
 
 ---
 
-## 1. Código Mermaid (ER Diagram)
+## 1. Diagrama Entidade-Relacionamento (DER - Camada de Banco de Dados)
+> **Finalidade:** Representa o modelo lógico/físico de tabelas, chaves primárias (PK), chaves estrangeiras (FK), tipos de dados do MySQL (InnoDB) e cardinalidades relacionais.
 
 ```mermaid
 erDiagram
@@ -45,11 +46,67 @@ erDiagram
 
 ---
 
-## 2. Instruções Rápidas de Exportação
+## 2. Diagrama de Classes UML (Camada de Domínio Orientada a Objetos / Backend Java)
+> **Finalidade:** Representa as entidades do modelo de domínio que serão mapeadas no Spring Boot (`@Entity`), seus atributos tipados em Java, tipos enumerados (`enum`) e o relacionamento entre objetos.
 
-1. Copie o bloco de código acima.
+```mermaid
+classDiagram
+    direction LR
+
+    class PerfilUsuario {
+        <<enumeration>>
+        GESTOR
+        TECNICO
+    }
+
+    class StatusOrdem {
+        <<enumeration>>
+        ABERTA
+        EM_ANDAMENTO
+        CONCLUIDA
+        CANCELADA
+    }
+
+    class Usuario {
+        -Integer id
+        -String nome
+        -String email
+        -String senha
+        -PerfilUsuario perfil
+        -LocalDateTime criadoEm
+    }
+
+    class Cliente {
+        -Integer id
+        -String nome
+        -String telefone
+        -String endereco
+        -LocalDateTime criadoEm
+    }
+
+    class OrdemServico {
+        -Integer id
+        -String descricao
+        -LocalDateTime dataAbertura
+        -StatusOrdem status
+        -Cliente cliente
+        -Usuario tecnico
+    }
+
+    Usuario "1" --> "0..*" OrdemServico : responsavelPor
+    Cliente "1" --> "0..*" OrdemServico : solicita
+    Usuario ..> PerfilUsuario : possui
+    OrdemServico ..> StatusOrdem : estado
+```
+
+---
+
+## 3. Instruções Rápidas de Exportação
+
+1. Selecione e copie o código do diagrama desejado (DER ou UML).
 2. Acesse: **https://mermaid.live/**
-3. Cole no editor à esquerda.
-4. Clique em **Actions** $\rightarrow$ **PNG** (para baixar a imagem em alta resolução).
-5. Salve o arquivo em:
-   `documentacao/imagens/figura1_der.png`
+3. Cole no painel de edição (à esquerda).
+4. Clique em **Actions** $\rightarrow$ **PNG** (para download em alta resolução).
+5. Salve os arquivos na pasta de imagens do projeto:
+   * DER: `documentacao/imagens/figura1_der.png`
+   * UML: `documentacao/imagens/diagrama_classes_uml.png`

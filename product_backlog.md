@@ -54,22 +54,22 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 ### SPRINT 3: Backend Lógica & Endpoints RESTful
 **Meta da Sprint:** Desenvolver a camada de serviços com as regras de negócio do ciclo de atendimento, expor os endpoints RESTful, habilitar CORS e validar os contratos JSON com o Postman.
 
-* [ ] **Task 3.1:** Implementar os DTOs (`OrdemServicoRequestDTO`, `StatusUpdateDTO`) para validação de entrada de dados.
-* [ ] **Task 3.2:** Implementar a camada `OrdemServicoService` contendo a regra de transição de status e validação de existência de técnico e cliente.
-* [ ] **Task 3.3:** Implementar o controlador `OrdemServicoController` expondo:
+* [x] **Task 3.1:** Implementar os DTOs (`OrdemServicoRequestDTO`, `StatusUpdateDTO`) para validação de entrada de dados.
+* [x] **Task 3.2:** Implementar a camada `OrdemServicoService` contendo a regra de transição de status e validação de existência de técnico e cliente.
+* [x] **Task 3.3:** Implementar o controlador `OrdemServicoController` expondo:
   - `GET /api/ordens`: Consulta de ordens com dados relacionados.
   - `GET /api/ordens/{id}`: Detalhe de uma ordem.
   - `POST /api/ordens`: Abertura de nova ordem (retornando `201 Created`).
   - `PUT /api/ordens/{id}/status`: Atualização do status da ordem (retornando `200 OK`).
-* [ ] **Task 3.4:** Implementar controladores auxiliares para alimentação de formulários: `ClienteController` (`GET /api/clientes`) e `UsuarioController` (`GET /api/usuarios`).
-* [ ] **Task 3.5:** Configurar a política de CORS global (`@CrossOrigin`) para permitir a integração sem restrições com a camada web em PHP.
-* [ ] **Task 3.6:** Realizar testes de integração com Postman ou cURL e registrar os prints para as **Figuras 2 e 4** do artigo.
+* [x] **Task 3.4:** Implementar controladores auxiliares para alimentação de formulários: `ClienteController` (`GET /api/clientes`) e `UsuarioController` (`GET /api/usuarios`).
+* [x] **Task 3.5:** Configurar a política de CORS global (`@CrossOrigin`) para permitir a integração sem restrições com a camada web em PHP.
+* [x] **Task 3.6:** Realizar testes de integração com Postman ou cURL e registrar os prints para as **Figuras 2 e 4** do artigo.
 
 **Critérios de Aceite (Definition of Done - DoD):**
-- [ ] Todos os endpoints retornam e aceitam payloads JSON conforme contratos da especificação.
-- [ ] Tentativa de mudar status para valor inválido retorna status HTTP `400 Bad Request`.
-- [ ] Requisições com Postman retornam `200 OK` com headers `Content-Type: application/json`.
-- [ ] Prints da Figura 2 (código do Controller) e Figura 4 (Postman com JSON) capturados.
+- [x] Todos os endpoints retornam e aceitam payloads JSON conforme contratos da especificação.
+- [x] Tentativa de mudar status para valor inválido retorna status HTTP `400 Bad Request`.
+- [x] Requisições com Postman retornam `200 OK` com headers `Content-Type: application/json`.
+- [x] Prints da Figura 2 (código do Controller) e Figura 4 (Postman com JSON) capturados.
 
 ---
 

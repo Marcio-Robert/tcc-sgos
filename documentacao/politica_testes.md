@@ -59,11 +59,11 @@ A estratégia de testes do SGOS reflete a arquitetura desacoplada do projeto, se
 ### SPRINT 3: Lógica de Domínio & Endpoints RESTful
 | ID | Caso de Teste | Camada / Alvo | Ação Realizada | Resultado Esperado | Status |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **CT-08** | Listagem de Ordens via REST | Controller / HTTP | Disparo de requisição `GET /api/ordens`. | Status `200 OK` e Array JSON contendo ordens com objetos aninhados de cliente e técnico. | *A Executar* |
-| **CT-09** | Criação de Nova Ordem de Serviço | Controller / HTTP | Disparo de `POST /api/ordens` com payload JSON válido. | Status `201 Created`, registro salvo no MySQL e retornado com ID gerado. | *A Executar* |
-| **CT-10** | Transição de Status da OS | Service / HTTP | Disparo de `PUT /api/ordens/{id}/status` com `{"status": "CONCLUIDA"}`. | Status `200 OK` e campo `status` atualizado com sucesso. | *A Executar* |
-| **CT-11** | Tratamento de Payload Inválido | Controller Advice | Envio de status inexistente ou campos obrigatórios nulos. | Status `400 Bad Request` com corpo JSON explicativo (sem quebrar a API). | *A Executar* |
-| **CT-12** | Liberação de Política de CORS | WebMvcConfigurer | Requisição com cabeçalho `Origin: http://localhost:8000`. | Presença do header `Access-Control-Allow-Origin: *` na resposta. | *A Executar* |
+| **CT-08** | Listagem de Ordens via REST | Controller / HTTP | Disparo de requisição `GET /api/ordens`. | Status `200 OK` e Array JSON contendo ordens com objetos aninhados de cliente e técnico. | **PASS** |
+| **CT-09** | Criação de Nova Ordem de Serviço | Controller / HTTP | Disparo de `POST /api/ordens` com payload JSON válido. | Status `201 Created`, registro salvo no MySQL e retornado com ID gerado. | **PASS** |
+| **CT-10** | Transição de Status da OS | Service / HTTP | Disparo de `PUT /api/ordens/{id}/status` com `{"status": "CONCLUIDA"}`. | Status `200 OK` e campo `status` atualizado com sucesso. | **PASS** |
+| **CT-11** | Tratamento de Payload Inválido | Controller Advice | Envio de status inexistente ou campos obrigatórios nulos. | Status `400 Bad Request` com corpo JSON explicativo (sem quebrar a API). | **PASS** |
+| **CT-12** | Liberação de Política de CORS | WebMvcConfigurer | Requisição com cabeçalho `Origin: http://localhost:8000`. | Presença do header `Access-Control-Allow-Origin: *` na resposta. | **PASS** |
 
 ---
 
@@ -154,5 +154,64 @@ Ao final de cada Sprint:
   * `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`
   * `BUILD SUCCESS`
 * **Veredito:** **PASS**
+
+---
+
+## 6. Registro de Evidências e Logs de Execução: SPRINT 3
+* **Data da Execução:** 13/10/2026 09:45:00
+* **Executor:** Agente IA (Engenheiro de Sistemas)
+* **Resultado Consolidado:** **5 de 5 Testes Aprovados (100% PASS)** (Total acumulado: 12 de 12 Testes Aprovados)
+
+### CT-08: Listagem de Ordens de Serviço via REST (Richardson Nível 2)
+* **Método / Endpoint:** `GET http://localhost:8080/api/ordens`
+* **Comando:** MockMvc em `SgosApiApplicationTests.java` e `Invoke-RestMethod -Uri "http://localhost:8080/api/ordens" -Method Get`
+* **Evidência:**
+  * HTTP Status: `200 OK`
+  * Content-Type: `application/json;charset=UTF-8`
+  * Payload retornado com array de ordens, contendo objetos aninhados completos de `cliente` (id, nome, telefone, endereco) e `tecnico` (id, nome, email, perfil).
+* **Veredito:** **PASS**
+
+### CT-09: Criação de Nova Ordem de Serviço via POST
+* **Método / Endpoint:** `POST http://localhost:8080/api/ordens`
+* **Payload Enviado:**
+  ```json
+  {
+    "descricao": "Instalacao de switch gerenciável 24 portas no rack principal",
+    "clienteId": 1,
+    "tecnicoId": 2
+  }
+  ```
+* **Evidência:**
+  * HTTP Status: `201 Created`
+  * Objeto retornado com ID persistido no MySQL, status default `ABERTA`, data de abertura gerada pelo servidor (`LocalDateTime.now()`) e relacionamentos de chave estrangeira resolvidos.
+* **Veredito:** **PASS**
+
+### CT-10: Transição Controlada de Ciclo de Vida da OS
+* **Método / Endpoint:** `PUT http://localhost:8080/api/ordens/{id}/status`
+* **Payload Enviado:** `{"status": "EM_ANDAMENTO"}` seguido de `{"status": "CONCLUIDA"}`
+* **Evidência:**
+  * HTTP Status: `200 OK`
+  * Campo `status` atualizado para `CONCLUIDA` com validação de máquina de estados implementada em `OrdemServicoService.java`.
+* **Veredito:** **PASS**
+
+### CT-11: Tratamento Robusto de Exceções e Respostas de Erro (RFC 8259)
+* **Métodos Testados:**
+  * `POST /api/ordens` com `clienteId: 9999` (Cliente inexistente)
+  * `PUT /api/ordens/9999/status` com `status: CONCLUIDA` (OS inexistente)
+  * `PUT /api/ordens/{id}/status` com status inválido (ex: `STATUS_FALSO`)
+* **Evidência:**
+  * HTTP Status `404 Not Found` para cliente/OS inexistente com `ErrorResponseDTO` padronizado.
+  * HTTP Status `400 Bad Request` para argumentos inválidos capturados pelo `GlobalExceptionHandler`.
+  * Nenhum stack trace sensível vazado ao cliente.
+* **Veredito:** **PASS**
+
+### CT-12: Liberação de Política de CORS (Cross-Origin Resource Sharing)
+* **Origem Testada:** `Origin: http://localhost:8000`
+* **Mapeamento:** `@CrossOrigin(origins = "*")` e `WebConfig.java` configurando `addCorsMappings`.
+* **Evidência:**
+  * Resposta inclui cabeçalho `Access-Control-Allow-Origin: *` em requisições de preflight `OPTIONS` e requisições simples `GET`, `POST`, `PUT`, `DELETE`.
+  * Pronto para consumo pelo Frontend PHP em `http://localhost:8000`.
+* **Veredito:** **PASS**
+
 
 

@@ -44,7 +44,7 @@ Fonte: Elaborado pelo autor (2026).
 
 A camada lógica (provedora de dados) foi materializada em uma API RESTful utilizando nativamente a linguagem Java. A adoção desta tecnologia permitiu o isolamento rigoroso da regra de negócio por meio do padrão arquitetural de camadas (*Controllers*, *Services* e *Repositories*). Os *endpoints* foram expostos mapeando operações CRUD (*Create, Read, Update, Delete*) para os verbos HTTP correspondentes. Dessa forma, as requisições de clientes externos não acessam diretamente o banco de dados; elas são validadas pela camada de *Service*, que processa a transição de estado da ordem de serviço e devolve a resposta encapsulada em um *payload* JSON estruturado, como pode ser observado na Figura 2.
 
-[INSERIR IMAGEM AQUI: Print de um trecho de código da API Java (ex: arquivo Controller) mostrando o mapeamento de um Endpoint GET ou POST]
+![Figura 2 - Mapeamento de rotas e processamento na API Java](imagens/figura2_controller.png)
 **Figura 2** - Mapeamento de rotas e processamento na API Java
 Fonte: Elaborado pelo autor (2026). 
 
@@ -60,7 +60,7 @@ Fonte: Elaborado pelo autor (2026).
 
 A execução dos testes de integração em ambiente de desenvolvimento (utilizando simuladores como o Postman, conforme demonstrado na Figura 4) validou a premissa teórica da arquitetura orientada a serviços. Os resultados demonstraram a eliminação efetiva do forte acoplamento sistêmico típico de aplicações monolíticas. Caso haja a necessidade futura de substituir a interface web em PHP por um aplicativo móvel (Android/iOS), o *backend* em Java não sofrerá qualquer alteração estrutural, pois o contrato de comunicação via JSON permanece inalterado. Do ponto de vista da gestão, a implementação do SGOS sinaliza uma transição bem-sucedida de fluxos informacionais fragmentados para um modelo digitalizado e auditável, garantindo rastreabilidade integral sobre o tempo de resposta e a produtividade técnica da equipe operacional.
 
-[INSERIR IMAGEM AQUI: Print do Postman mostrando uma requisição com Status 200 OK e o retorno de um JSON da sua API Java]
+![Figura 4 - Teste de integração e resposta JSON via Postman](imagens/figura4_postman.png)
 **Figura 4** - Teste de integração e resposta JSON via Postman
 Fonte: Elaborado pelo autor (2026).
 

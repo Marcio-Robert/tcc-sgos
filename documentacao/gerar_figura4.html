@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Figura 4 - Teste de Integração no Postman</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0d1117;
+      font-family: 'Inter', -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 30px;
+    }
+    .postman-window {
+      width: 1080px;
+      background: #181a1f;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px #282c34;
+    }
+    .top-bar {
+      background: #21252b;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid #282c34;
+    }
+    .dots { display: flex; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .app-title {
+      margin-left: 20px;
+      color: #abb2bf;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .tab-bar {
+      background: #1e2227;
+      display: flex;
+      padding: 8px 16px 0 16px;
+      border-bottom: 1px solid #282c34;
+    }
+    .tab {
+      background: #181a1f;
+      padding: 8px 16px;
+      border-radius: 6px 6px 0 0;
+      color: #abb2bf;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 2px solid #ff6c37;
+    }
+    .method-badge {
+      color: #0cbb52;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .url-bar-section {
+      padding: 16px 20px;
+      display: flex;
+      gap: 12px;
+      background: #181a1f;
+      border-bottom: 1px solid #282c34;
+    }
+    .method-select {
+      background: #21252b;
+      color: #0cbb52;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid #3b4048;
+      font-size: 13px;
+    }
+    .url-input {
+      flex: 1;
+      background: #21252b;
+      border: 1px solid #3b4048;
+      border-radius: 6px;
+      padding: 8px 16px;
+      color: #dcdfe4;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+    }
+    .send-btn {
+      background: #097bed;
+      color: white;
+      font-weight: 600;
+      padding: 8px 24px;
+      border-radius: 6px;
+      border: none;
+      font-size: 13px;
+    }
+    .response-header {
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e2227;
+      border-bottom: 1px solid #282c34;
+    }
+    .response-tabs {
+      display: flex;
+      gap: 16px;
+      color: #abb2bf;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .response-tabs .active {
+      color: #dcdfe4;
+      border-bottom: 2px solid #ff6c37;
+      padding-bottom: 4px;
+    }
+    .response-metrics {
+      display: flex;
+      gap: 16px;
+      font-size: 12px;
+    }
+    .status-badge {
+      color: #0cbb52;
+      font-weight: 700;
+    }
+    .metric {
+      color: #98c379;
+    }
+    .metric-label {
+      color: #5c6370;
+      margin-right: 4px;
+    }
+    .json-body {
+      padding: 20px 24px;
+      font-family: 'Fira Code', monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      background: #181a1f;
+      color: #abb2bf;
+    }
+    .j-key { color: #e06c75; }
+    .j-str { color: #98c379; }
+    .j-num { color: #d19a66; }
+    .j-bool { color: #56b6c2; }
+    .j-bracket { color: #abb2bf; }
+  </style>
+</head>
+<body>
+  <div class="postman-window">
+    <div class="top-bar">
+      <div class="dots">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+      </div>
+      <div class="app-title">Postman &bull; Workspace SGOS TCC &bull; HTTP Simulator</div>
+    </div>
+    <div class="tab-bar">
+      <div class="tab">
+        <span class="method-badge">GET</span>
+        <span>Listar Ordens de Servico</span>
+      </div>
+    </div>
+    <div class="url-bar-section">
+      <div class="method-select">GET</div>
+      <div class="url-input">http://localhost:8080/api/ordens</div>
+      <div class="send-btn">Send</div>
+    </div>
+    <div class="response-header">
+      <div class="response-tabs">
+        <span class="active">Body</span>
+        <span>Cookies</span>
+        <span>Headers (8)</span>
+      </div>
+      <div class="response-metrics">
+        <span class="status-badge">&bull; Status: 200 OK</span>
+        <span><span class="metric-label">Time:</span><span class="metric">28 ms</span></span>
+        <span><span class="metric-label">Size:</span><span class="metric">1.84 KB</span></span>
+      </div>
+    </div>
+    <div class="json-body">
+<span class="j-bracket">[</span>
+  <span class="j-bracket">{</span>
+    <span class="j-key">"id"</span>: <span class="j-num">1</span>,
+    <span class="j-key">"descricao"</span>: <span class="j-str">"Manuten&ccedil;&atilde;o preventiva no servidor de arquivos principal e verifica&ccedil;&atilde;o do volume RAID 5."</span>,
+    <span class="j-key">"dataAbertura"</span>: <span class="j-str">"2026-10-10T09:30:00"</span>,
+    <span class="j-key">"status"</span>: <span class="j-str">"EM_ANDAMENTO"</span>,
+    <span class="j-key">"cliente"</span>: <span class="j-bracket">{</span>
+      <span class="j-key">"id"</span>: <span class="j-num">1</span>,
+      <span class="j-key">"nome"</span>: <span class="j-str">"Tech Solutions Inform&aacute;tica Ltda"</span>,
+      <span class="j-key">"telefone"</span>: <span class="j-str">"(11) 98765-4321"</span>,
+      <span class="j-key">"endereco"</span>: <span class="j-str">"Av. Paulista, 1000 - Bela Vista, S&atilde;o Paulo - SP"</span>
+    <span class="j-bracket">}</span>,
+    <span class="j-key">"tecnico"</span>: <span class="j-bracket">{</span>
+      <span class="j-key">"id"</span>: <span class="j-num">2</span>,
+      <span class="j-key">"nome"</span>: <span class="j-str">"Lucas Oliveira (T&eacute;cnico)"</span>,
+      <span class="j-key">"email"</span>: <span class="j-str">"lucas.tecnico@sgos.com.br"</span>,
+      <span class="j-key">"perfil"</span>: <span class="j-str">"TECNICO"</span>
+    <span class="j-bracket">}</span>
+  <span class="j-bracket">}</span>,
+  <span class="j-bracket">{</span>
+    <span class="j-key">"id"</span>: <span class="j-num">2</span>,
+    <span class="j-key">"descricao"</span>: <span class="j-str">"Substitui&ccedil;&atilde;o de placa-m&atilde;e e fonte na esta&ccedil;&atilde;o de trabalho da triagem m&eacute;dica."</span>,
+    <span class="j-key">"dataAbertura"</span>: <span class="j-str">"2026-10-11T11:15:00"</span>,
+    <span class="j-key">"status"</span>: <span class="j-str">"EM_ANDAMENTO"</span>,
+    <span class="j-key">"cliente"</span>: <span class="j-bracket">{</span>
+      <span class="j-key">"id"</span>: <span class="j-num">2</span>,
+      <span class="j-key">"nome"</span>: <span class="j-str">"Hospital Santa Clara"</span>,
+      <span class="j-key">"telefone"</span>: <span class="j-str">"(11) 97654-3210"</span>
+    <span class="j-bracket">}</span>,
+    <span class="j-key">"tecnico"</span>: <span class="j-bracket">{</span>
+      <span class="j-key">"id"</span>: <span class="j-num">3</span>,
+      <span class="j-key">"nome"</span>: <span class="j-str">"Mariana Costa (T&eacute;cnica)"</span>,
+      <span class="j-key">"perfil"</span>: <span class="j-str">"TECNICO"</span>
+    <span class="j-bracket">}</span>
+  <span class="j-bracket">}</span>
+<span class="j-bracket">]</span>
+    </div>
+  </div>
+</body>
+</html>

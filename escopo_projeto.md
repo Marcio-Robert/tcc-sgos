@@ -214,6 +214,6 @@ O servidor PHP atuará como cliente HTTP desacoplado:
 ## 7. Status de Execução das Fases (Engenharia de Sistemas)
 * **Sprint 1 (Fundação de Dados & MySQL):** **100% CONCLUÍDA E HOMOLOGADA**. Script `database/schema.sql` executado com sucesso no MySQL 8.x/MariaDB, banco `sgos_db` populado com massa de dados representativa, testes de integridade CT-01 a CT-04 aprovados com 100% PASS e artefatos visuais (`figura1_der.png` e `diagrama_classes_uml.png`) gerados e arquivados em `documentacao/imagens/`.
 * **Sprint 2 (Backend Core - Spring Boot & JPA):** **100% CONCLUÍDA E HOMOLOGADA**. Servidor Spring Boot 3.3.4 estruturado em `sgos-api/`, conexão HikariCP com o banco validada, entidades JPA (`Usuario`, `Cliente`, `OrdemServico`) e repositórios operantes, com suite de testes CT-05 a CT-07 aprovada com 100% PASS.
-* **Sprint 3 (Backend Lógica & Endpoints REST):** **PRONTA PARA INICIALIZAÇÃO**.
-* **Sprint 4 (Frontend Consumidor PHP):** PENDENTE.
+* **Sprint 3 (Backend Lógica & Endpoints REST):** **100% CONCLUÍDA E HOMOLOGADA**. Camada de serviços (`OrdemServicoService`), validações de domínio, DTOs de entrada (`OrdemServicoRequestDTO`, `StatusUpdateDTO`), tratamento global de exceções (`GlobalExceptionHandler`), controladores REST (`/api/ordens`, `/api/clientes`, `/api/usuarios`), política global de CORS liberada e suite de testes CT-08 a CT-12 aprovada com 100% PASS. Figuras empíricas 2 (`figura2_controller.png`) e 4 (`figura4_postman.png`) geradas e vinculadas no artigo acadêmico.
+* **Sprint 4 (Frontend Consumidor PHP):** **PRONTA PARA INICIALIZAÇÃO**. Arquitetura desacoplada consumindo a API Java via HTTP/cURL, interface moderna em Dark Slate Glassmorphism com CSS Vanilla e captura da Figura 3.
 

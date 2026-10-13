@@ -208,3 +208,12 @@ O servidor PHP atuará como cliente HTTP desacoplado:
 | Incompatibilidade de versão Java | Baixa | Média | Uso do padrão LTS (Java 17) suportado pelo Spring Boot 3.x. |
 | Falha de conexão entre PHP e API | Média | Baixa | Timeout configurado no cURL e validação de `curl_errno()`. |
 | Falta de dados para capturar prints | Alta | Baixa | Inclusão de *seed data* completo na Sprint 1 (Banco de Dados). |
+
+---
+
+## 7. Status de Execução das Fases (Engenharia de Sistemas)
+* **Sprint 1 (Fundação de Dados & MySQL):** **100% CONCLUÍDA E HOMOLOGADA**. Script `database/schema.sql` executado com sucesso no MySQL 8.x/MariaDB, banco `sgos_db` populado com massa de dados representativa, testes de integridade CT-01 a CT-04 aprovados com 100% PASS e artefatos visuais (`figura1_der.png` e `diagrama_classes_uml.png`) gerados e arquivados em `documentacao/imagens/`.
+* **Sprint 2 (Backend Core - Spring Boot & JPA):** **PRONTA PARA INICIALIZAÇÃO**.
+* **Sprint 3 (Backend Lógica & Endpoints REST):** PENDENTE.
+* **Sprint 4 (Frontend Consumidor PHP):** PENDENTE.
+

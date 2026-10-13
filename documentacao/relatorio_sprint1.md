@@ -117,9 +117,11 @@ Ambos os diagramas foram exportados com sucesso em alta definição e encontram-
 - [x] Dados de teste inseridos com sucesso e consultáveis via `SELECT`.
 - [x] Captura do DER gerada em alta resolução (`documentacao/imagens/figura1_der.png`).
 - [x] Diagrama de Classes UML de apoio gerado (`documentacao/imagens/diagrama_classes_uml.png`).
+- [x] Bateria de testes de persistência e integridade aprovada com **100% PASS** (CT-01 a CT-04 documentados em [politica_testes.md](file:///c:/Users/marci/Downloads/TCC/tcc_sgos/documentacao/politica_testes.md)).
 
 ---
 
 ## 7. Parecer para Início da Sprint 2
 
-Com a camada de dados em pleno funcionamento, a infraestrutura atende a todos os pré-requisitos para a inicialização da **Sprint 2: Backend Core (Estrutura Java, Spring Boot e JPA)**, que construirá a API RESTful e o mapeamento objeto-relacional.
+Com a camada de dados em pleno funcionamento, homologada por testes automatizados e com as evidências visuais registradas, a infraestrutura atende a todos os pré-requisitos para a inicialização da **Sprint 2: Backend Core (Estrutura Java, Spring Boot e JPA)**, que construirá a API RESTful e o mapeamento objeto-relacional.
+

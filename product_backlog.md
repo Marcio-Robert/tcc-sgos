@@ -6,19 +6,20 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 
 ## ESTRUTURA GERAL DAS SPRINTS
 
-| Sprint | Foco Temático | Entregável Funcional | Evidência Acadêmica (TCC) |
-| :---: | :--- | :--- | :--- |
-| **Sprint 1** | Engenharia de Dados & Persistência | Banco de dados MySQL modelado, script DDL/DML e sementes de teste. | **Figura 1:** Diagrama Entidade-Relacionamento (DER) |
-| **Sprint 2** | Backend Core & Mapeamento ORM | Projeto Spring Boot estruturado, conexão ativa e entidades JPA mapeadas. | Base de código backend |
-| **Sprint 3** | Lógica de Domínio & Endpoints REST | Endpoints de CRUD e transição de status com validações e testes Postman. | **Figuras 2 e 4:** Código da API e Teste Postman (200 OK) |
-| **Sprint 4** | Camada de Apresentação & UI/UX | Dashboard interativo e formulário em PHP consumindo a API Java via HTTP. | **Figura 3:** Interface gráfica consumidora (Dashboard) |
+| Sprint | Foco Temático | Entregável Funcional | Evidência Acadêmica (TCC) | Status |
+| :---: | :--- | :--- | :--- | :---: |
+| **Sprint 1** | Engenharia de Dados & Persistência | Banco de dados MySQL modelado, script DDL/DML, massa de testes e suite CT-01 a CT-04. | **Figura 1:** Diagrama Entidade-Relacionamento (DER) | **CONCLUÍDA (100% PASS)** |
+| **Sprint 2** | Backend Core & Mapeamento ORM | Projeto Spring Boot estruturado, conexão ativa e entidades JPA mapeadas. | Base de código backend | **PRONTA P/ INÍCIO** |
+| **Sprint 3** | Lógica de Domínio & Endpoints REST | Endpoints de CRUD e transição de status com validações e testes Postman. | **Figuras 2 e 4:** Código da API e Teste Postman (200 OK) | *Pendente* |
+| **Sprint 4** | Camada de Apresentação & UI/UX | Dashboard interativo e formulário em PHP consumindo a API Java via HTTP. | **Figura 3:** Interface gráfica consumidora (Dashboard) | *Pendente* |
 
 ---
 
 ## DETALHAMENTO DAS SPRINTS
 
-### SPRINT 1: Fundação de Dados (Banco de Dados & Persistência Relacional)
+### SPRINT 1: Fundação de Dados (Banco de Dados & Persistência Relacional) - [CONCLUÍDA]
 **Meta da Sprint:** Criar o banco de dados relacional no MySQL com suporte a transações ACID (InnoDB), assegurar integridade referencial por chaves estrangeiras e fornecer uma massa de dados completa para os testes subsequentes.
+**Validação de Qualidade:** Bateria de testes CT-01 a CT-04 aprovada com 100% PASS (conforme `documentacao/politica_testes.md`).
 
 * [x] **Task 1.1:** Criar o script DDL idempotente em `database/schema.sql` contendo a criação do banco de dados `sgos_db` e das tabelas `usuarios`, `clientes` e `ordens_servico` com tipos de dados, chaves primárias e relacionamentos adequados.
 * [x] **Task 1.2:** Implementar comandos DML de carga inicial (*Seed Data*) no mesmo arquivo ou script complementar, inserindo usuários (Gestor e Técnico), clientes e ordens de serviço distribuídas nos 4 status (`ABERTA`, `EM_ANDAMENTO`, `CONCLUIDA`, `CANCELADA`).

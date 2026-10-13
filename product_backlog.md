@@ -76,17 +76,17 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 ### SPRINT 4: Frontend Web (Consumidor PHP & Interface Moderna)
 **Meta da Sprint:** Construir a interface gráfica web em PHP consumindo a API REST de forma totalmente desacoplada, oferecendo visualização executiva e formulário de cadastro.
 
-* [ ] **Task 4.1:** Desenvolver o módulo cliente HTTP em PHP (`api_client.php`) com funções cURL para requisições `GET`, `POST` e `PUT`.
-* [ ] **Task 4.2:** Construir a folha de estilo `style.css` com design moderno (Glassmorphism, Dark Slate theme, responsividade e badges dinâmicos de status).
-* [ ] **Task 4.3:** Criar a página de Dashboard (`index.php`) exibindo:
+* [x] **Task 4.1:** Desenvolver o módulo cliente HTTP em PHP (`api_client.php`) com funções cURL para requisições `GET`, `POST` e `PUT`.
+* [x] **Task 4.2:** Construir a folha de estilo `style.css` com design moderno (Glassmorphism, Dark Slate theme, responsividade e badges dinâmicos de status).
+* [x] **Task 4.3:** Criar a página de Dashboard (`index.php`) exibindo:
   - Indicadores rápidos (Total de Ordens, Abertas, Em Andamento, Concluídas).
   - Tabela dinâmica de ordens consumida da API Java com ordenação e status coloridos.
   - Ação rápida de atualização de status.
-* [ ] **Task 4.4:** Criar a tela/modal de Abertura de OS (`nova_os.php` ou modal dinâmico) consumindo a lista de clientes e técnicos para os campos `<select>`.
-* [ ] **Task 4.5:** Testar o ciclo completo no navegador (criação de OS -> listagem no dashboard -> transição de status) e capturar a tela final para a **Figura 3** do TCC.
+* [x] **Task 4.4:** Criar a tela/modal de Abertura de OS (`nova_os.php` ou modal dinâmico) consumindo a lista de clientes e técnicos para os campos `<select>`.
+* [x] **Task 4.5:** Testar o ciclo completo no navegador (criação de OS -> listagem no dashboard -> transição de status) e capturar a tela final para a **Figura 3** do TCC.
 
 **Critérios de Aceite (Definition of Done - DoD):**
-- [ ] Aplicação PHP roda localmente via PHP Built-in Server (`php -S localhost:8000`) ou XAMPP.
-- [ ] PHP consome exclusivamente a API Java via HTTP/cURL (sem conexão direta com o banco MySQL).
-- [ ] Formulário envia requisições e atualiza a tabela imediatamente após confirmação da API.
-- [ ] Captura de tela da interface gerada para a Figura 3 do TCC.
+- [x] Aplicação PHP roda localmente via PHP Built-in Server (`php -S localhost:8000`) ou XAMPP.
+- [x] PHP consome exclusivamente a API Java via HTTP/cURL (sem conexão direta com o banco MySQL).
+- [x] Formulário envia requisições e atualiza a tabela imediatamente após confirmação da API.
+- [x] Captura de tela da interface gerada para a Figura 3 do TCC.

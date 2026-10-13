@@ -52,7 +52,7 @@ Fonte: Elaborado pelo autor (2026).
 
 Com a arquitetura do *backend* consolidada, a camada de apresentação foi desenvolvida na linguagem PHP integrada a marcações HTML5 e folhas de estilo CSS. A principal premissa funcional deste artefato é atuar estritamente como um cliente consumidor HTTP. Utilizando recursos nativos de requisição, o painel em PHP envia solicitações diretas para os *endpoints* da API Java e aguarda o retorno transacional. O tráfego de dados demonstrou alta coesão e leveza, visto que a interoperabilidade entre as plataformas distintas ocorre exclusivamente por meio do intercâmbio de dados textuais. O servidor PHP executa a decodificação (*parsing*) dos *payloads* JSON e injeta os dados de forma dinâmica na interface do usuário (UI), provendo *dashboards* atualizados e formulários interativos sem a necessidade de processamento lógico pesado no lado do cliente. A Figura 3 apresenta a interface final renderizada para a interação do usuário.
 
-[INSERIR IMAGEM AQUI: Print da tela principal do sistema (Dashboard ou Painel de Ordens de Serviço rodando no navegador via PHP)]
+![Figura 3 - Interface gráfica consumidora (Frontend PHP)](imagens/figura3_dashboard.png)
 **Figura 3** - Interface gráfica consumidora (Frontend PHP)
 Fonte: Elaborado pelo autor (2026).
 

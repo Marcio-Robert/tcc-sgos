@@ -23,13 +23,13 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 * [x] **Task 1.1:** Criar o script DDL idempotente em `database/schema.sql` contendo a criação do banco de dados `sgos_db` e das tabelas `usuarios`, `clientes` e `ordens_servico` com tipos de dados, chaves primárias e relacionamentos adequados.
 * [x] **Task 1.2:** Implementar comandos DML de carga inicial (*Seed Data*) no mesmo arquivo ou script complementar, inserindo usuários (Gestor e Técnico), clientes e ordens de serviço distribuídas nos 4 status (`ABERTA`, `EM_ANDAMENTO`, `CONCLUIDA`, `CANCELADA`).
 * [x] **Task 1.3:** Executar o script no MySQL local (via linha de comando, phpMyAdmin ou MySQL Workbench) e validar a criação e integridade das constraints.
-* [ ] **Task 1.4:** Gerar a imagem do Diagrama Entidade-Relacionamento (DER) através da engenharia reversa do MySQL Workbench ou DBeaver para preenchimento da **Figura 1** no artigo de TCC.
+* [x] **Task 1.4:** Gerar a imagem do Diagrama Entidade-Relacionamento (DER) através do Mermaid/MySQL para preenchimento da **Figura 1** no artigo de TCC (armazenada em `documentacao/imagens/figura1_der.png`).
 
 **Critérios de Aceite (Definition of Done - DoD):**
 - [x] Banco de dados `sgos_db` criado com tabelas e integridade referencial ativas.
 - [x] Tabela `ordens_servico` rejeita inserção de `cliente_id` ou `tecnico_id` inexistentes.
 - [x] Dados de teste inseridos com sucesso e consultáveis via `SELECT`.
-- [ ] Captura do DER gerada em alta resolução.
+- [x] Captura do DER gerada em alta resolução (`documentacao/imagens/figura1_der.png`).
 
 ---
 

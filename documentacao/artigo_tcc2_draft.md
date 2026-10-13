@@ -36,7 +36,7 @@ No que tange aos procedimentos técnicos, o desenvolvimento estruturou-se em dua
 
 A fase inicial de desenvolvimento do Sistema de Gestão de Ordens de Serviço (SGOS) concentrou-se no mapeamento de requisitos e na modelagem estrutural. Através da Linguagem de Modelagem Unificada (UML), os diagramas de Casos de Uso e de Classes foram arquitetados para refletir as regras de negócio de manutenções corporativas. O domínio do problema foi encapsulado em três entidades primárias: *Usuário* (Técnicos e Gestores), *Cliente* e *Ordem de Serviço*. A persistência de dados foi implementada sob um Sistema Gerenciador de Banco de Dados (SGBD) relacional MySQL. O Diagrama Entidade-Relacionamento (ER) foi normalizado para garantir a integridade referencial e transacional (ACID), permitindo que o estado de uma ordem de serviço transite de maneira consistente entre "Aberta", "Em Andamento", "Concluída" e "Cancelada", conforme ilustra a Figura 1.
 
-[INSERIR IMAGEM AQUI: Print do Diagrama Entidade-Relacionamento (DER) do MySQL ou Diagrama de Classes UML]
+![Figura 1 - Diagrama estrutural de dados do sistema](imagens/figura1_der.png)
 **Figura 1** - Diagrama estrutural de dados do sistema
 Fonte: Elaborado pelo autor (2026).
 

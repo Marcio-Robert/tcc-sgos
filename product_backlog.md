@@ -9,8 +9,8 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 | Sprint | Foco Temático | Entregável Funcional | Evidência Acadêmica (TCC) | Status |
 | :---: | :--- | :--- | :--- | :---: |
 | **Sprint 1** | Engenharia de Dados & Persistência | Banco de dados MySQL modelado, script DDL/DML, massa de testes e suite CT-01 a CT-04. | **Figura 1:** Diagrama Entidade-Relacionamento (DER) | **CONCLUÍDA (100% PASS)** |
-| **Sprint 2** | Backend Core & Mapeamento ORM | Projeto Spring Boot estruturado, conexão ativa e entidades JPA mapeadas. | Base de código backend | **PRONTA P/ INÍCIO** |
-| **Sprint 3** | Lógica de Domínio & Endpoints REST | Endpoints de CRUD e transição de status com validações e testes Postman. | **Figuras 2 e 4:** Código da API e Teste Postman (200 OK) | *Pendente* |
+| **Sprint 2** | Backend Core & Mapeamento ORM | Projeto Spring Boot estruturado, conexão ativa, entidades JPA e testes CT-05 a CT-07. | Base de código backend | **CONCLUÍDA (100% PASS)** |
+| **Sprint 3** | Lógica de Domínio & Endpoints REST | Endpoints de CRUD e transição de status com validações e testes Postman. | **Figuras 2 e 4:** Código da API e Teste Postman (200 OK) | **PRONTA P/ INÍCIO** |
 | **Sprint 4** | Camada de Apresentação & UI/UX | Dashboard interativo e formulário em PHP consumindo a API Java via HTTP. | **Figura 3:** Interface gráfica consumidora (Dashboard) | *Pendente* |
 
 ---
@@ -34,19 +34,20 @@ Este documento estabelece o backlog oficial do produto e o planejamento de Sprin
 
 ---
 
-### SPRINT 2: Backend Core (Estrutura Java, Spring Boot e JPA)
+### SPRINT 2: Backend Core (Estrutura Java, Spring Boot e JPA) - [CONCLUÍDA]
 **Meta da Sprint:** Inicializar a arquitetura do servidor Spring Boot, configurar as propriedades de conexão com o banco de dados MySQL e construir o mapeamento objeto-relacional (ORM).
+**Validação de Qualidade:** Bateria de testes CT-05 a CT-07 aprovada com 100% PASS (conforme `documentacao/politica_testes.md`).
 
-* [ ] **Task 2.1:** Configurar o projeto Spring Boot com dependências essenciais: Spring Web, Spring Data JPA, MySQL Connector e Lombok.
-* [ ] **Task 2.2:** Configurar o arquivo `sgos-api/src/main/resources/application.properties` com a URL JDBC, credenciais locais e dialeto Hibernate.
-* [ ] **Task 2.3:** Criar as entidades Java no pacote `com.tcc.sgos.models` (`Usuario.java`, `Cliente.java`, `OrdemServico.java`) utilizando anotações Jakarta (`@Entity`, `@Table`, `@ManyToOne`, `@Enumerated`).
-* [ ] **Task 2.4:** Criar as interfaces de repositório no pacote `com.tcc.sgos.repositories` (`UsuarioRepository`, `ClienteRepository`, `OrdemServicoRepository`) estendendo `JpaRepository`.
-* [ ] **Task 2.5:** Executar a aplicação e confirmar nos logs de inicialização a conexão bem-sucedida com o banco MySQL local sem erros de *schema*.
+* [x] **Task 2.1:** Configurar o projeto Spring Boot com dependências essenciais: Spring Web, Spring Data JPA, MySQL Connector e Lombok.
+* [x] **Task 2.2:** Configurar o arquivo `sgos-api/src/main/resources/application.properties` com a URL JDBC, credenciais locais e dialeto Hibernate.
+* [x] **Task 2.3:** Criar as entidades Java no pacote `com.tcc.sgos.models` (`Usuario.java`, `Cliente.java`, `OrdemServico.java`) utilizando anotações Jakarta (`@Entity`, `@Table`, `@ManyToOne`, `@Enumerated`).
+* [x] **Task 2.4:** Criar as interfaces de repositório no pacote `com.tcc.sgos.repositories` (`UsuarioRepository`, `ClienteRepository`, `OrdemServicoRepository`) estendendo `JpaRepository`.
+* [x] **Task 2.5:** Executar a aplicação e confirmar nos logs de inicialização a conexão bem-sucedida com o banco MySQL local sem erros de *schema*.
 
 **Critérios de Aceite (Definition of Done - DoD):**
-- [ ] Aplicação Spring Boot compila e sobe na porta 8080.
-- [ ] Conexão com o banco de dados `sgos_db` estabelecida com sucesso pelo pool HikariCP.
-- [ ] Entidades JPA mapeiam fielmente as tabelas do MySQL sem incompatibilidade de tipos.
+- [x] Aplicação Spring Boot compila e sobe na porta 8080.
+- [x] Conexão com o banco de dados `sgos_db` estabelecida com sucesso pelo pool HikariCP.
+- [x] Entidades JPA mapeiam fielmente as tabelas do MySQL sem incompatibilidade de tipos.
 
 ---
 

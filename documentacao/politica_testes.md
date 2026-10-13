@@ -50,9 +50,9 @@ A estratégia de testes do SGOS reflete a arquitetura desacoplada do projeto, se
 ### SPRINT 2: Backend Core (Mapeamento ORM & Pool de Conexão)
 | ID | Caso de Teste | Camada / Alvo | Ação Realizada | Resultado Esperado | Status |
 | :---: | :--- | :--- | :--- | :--- | :---: |
-| **CT-05** | Inicialização do Spring Boot | Java / Spring Boot | Execução da aplicação na porta `8080`. | Boot limpo com log `Started SgosApiApplication in X seconds`. | *A Executar* |
-| **CT-06** | Conexão Ativa com o Pool HikariCP | Spring Data JPA | Handshake automático com o banco `sgos_db` via JDBC. | Conexão estabelecida sem exceções de *driver* ou credenciais. | *A Executar* |
-| **CT-07** | Mapeamento das Entidades JPA | Hibernate / ORM | Mapeamento das classes `@Entity` com validação de esquema (`validate`). | Entidades Java mapeiam perfeitamente os tipos e relacionamentos das tabelas. | *A Executar* |
+| **CT-05** | Inicialização do Spring Boot | Java / Spring Boot | Execução da aplicação na porta `8080`. | Boot limpo com log `Started SgosApiApplication in X seconds`. | **PASS** |
+| **CT-06** | Conexão Ativa com o Pool HikariCP | Spring Data JPA | Handshake automático com o banco `sgos_db` via JDBC. | Conexão estabelecida sem exceções de *driver* ou credenciais. | **PASS** |
+| **CT-07** | Mapeamento das Entidades JPA | Hibernate / ORM | Mapeamento das classes `@Entity` com validação de esquema (`validate`). | Entidades Java mapeiam perfeitamente os tipos e relacionamentos das tabelas. | **PASS** |
 
 ---
 
@@ -121,4 +121,38 @@ Ao final de cada Sprint:
 * **Comando:** `chcp 65001 && mysql --default-character-set=utf8mb4 -u root -e "USE sgos_db; SELECT id, descricao FROM ordens_servico LIMIT 3;"`
 * **Evidência:** Textos exibidos com perfeição: *"Manutenção preventiva"*, *"Substituição de placa-mãe"*, *"rack do 2º andar"*.
 * **Veredito:** **PASS**
+
+---
+
+## 5. Registro de Evidências e Logs de Execução: SPRINT 2
+* **Data da Execução:** 12/10/2026 23:37:05
+* **Executor:** Agente IA (Engenheiro de Sistemas)
+* **Resultado Consolidado:** **3 de 3 Testes Aprovados (100% PASS)**
+
+### CT-05: Inicialização do Spring Boot & Bootstrapping
+* **Comando:** `mvnw test -Dtest=SgosApiApplicationTests#contextLoads`
+* **Evidência:**
+  * `Found 3 JPA repository interfaces.`
+  * `Started SgosApiApplicationTests in 4.233 seconds`
+* **Veredito:** **PASS**
+
+### CT-06: Conexão Ativa com o Pool HikariCP
+* **Evidência nos Logs:**
+  * `com.zaxxer.hikari.HikariDataSource : SgosHikariPool - Starting...`
+  * `com.zaxxer.hikari.pool.HikariPool : SgosHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@ff0e6d4`
+  * `com.zaxxer.hikari.HikariDataSource : SgosHikariPool - Start completed.`
+* **Veredito:** **PASS**
+
+### CT-07: Mapeamento ORM e Consultas Relacionais JPA
+* **Comando:** `mvnw test -Dtest=SgosApiApplicationTests#deveMapearEntidadesEConsultarDadosDoBanco`
+* **Evidência nos Logs:**
+  * Execução com sucesso das queries geradas pelo Hibernate:
+    `select count(*) from usuarios` -> $\ge$ 3
+    `select count(*) from clientes` -> $\ge$ 3
+    `select count(*) from ordens_servico` -> $\ge$ 5
+    `select ... from ordens_servico where status = 'ABERTA'` -> Associação `@ManyToOne` com `Cliente` e `Tecnico` navegada com sucesso sem lazy initialization exception.
+  * `Tests run: 2, Failures: 0, Errors: 0, Skipped: 0`
+  * `BUILD SUCCESS`
+* **Veredito:** **PASS**
+
 

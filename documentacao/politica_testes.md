@@ -84,3 +84,41 @@ Ao final de cada Sprint:
 2. **Atualização da Matriz de Testes:** Os casos de teste correspondentes à Sprint concluída são marcados como **PASS** ou **FAIL** neste documento.
 3. **Guia de Homologação do Usuário:** É fornecido um passo a passo curto e objetivo para que você possa abrir o navegador ou ferramenta (Postman/phpMyAdmin) e ver o resultado funcionando com seus próprios olhos.
 4. **Critério de Gate (Passagem de Fase):** Uma Sprint só é considerada encerrada se **100% dos Casos de Teste daquela fase estiverem com status PASS**.
+
+---
+
+## 4. Registro de Evidências e Logs de Execução: SPRINT 1
+* **Data da Execução:** 12/10/2026 23:18:45
+* **Executor:** Agente IA (Engenheiro de Sistemas)
+* **Resultado Consolidado:** **4 de 4 Testes Aprovados (100% PASS)**
+
+### CT-01: Validação de Chaves Primárias e Estrutura DDL
+* **Comando:** `mysql -u root -e "USE sgos_db; DESCRIBE usuarios; DESCRIBE clientes; DESCRIBE ordens_servico;"`
+* **Evidência:**
+  * `usuarios.id`: `int(11) PRI auto_increment`
+  * `usuarios.email`: `varchar(100) UNI`
+  * `clientes.id`: `int(11) PRI auto_increment`
+  * `ordens_servico.id`: `int(11) PRI auto_increment`
+  * `ordens_servico.cliente_id`: `int(11) MUL` (Chave Estrangeira)
+  * `ordens_servico.tecnico_id`: `int(11) MUL` (Chave Estrangeira)
+* **Veredito:** **PASS**
+
+### CT-02: Integridade Referencial (Foreign Key Constraint)
+* **Comando:** `mysql -u root -e "USE sgos_db; INSERT INTO ordens_servico (descricao, cliente_id, tecnico_id) VALUES ('Teste Integridade', 9999, 1);"`
+* **Evidência de Rejeição pelo MySQL:**
+  `ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (sgos_db.ordens_servico, CONSTRAINT fk_ordem_cliente FOREIGN KEY (cliente_id) REFERENCES clientes (id) ON UPDATE CASCADE)`
+* **Veredito:** **PASS**
+
+### CT-03: Carga Inicial de Dados (Seed Data)
+* **Comando:** `mysql -u root -e "USE sgos_db; SELECT 'usuarios' AS tab, COUNT(*) FROM usuarios ..."`
+* **Evidência de Contagens e Distribuição:**
+  * `usuarios`: 3 registros
+  * `clientes`: 3 registros
+  * `ordens_servico`: 5 registros (1 `ABERTA`, 2 `EM_ANDAMENTO`, 1 `CONCLUIDA`, 1 `CANCELADA`)
+* **Veredito:** **PASS**
+
+### CT-04: Codificação de Caracteres (UTF-8)
+* **Comando:** `chcp 65001 && mysql --default-character-set=utf8mb4 -u root -e "USE sgos_db; SELECT id, descricao FROM ordens_servico LIMIT 3;"`
+* **Evidência:** Textos exibidos com perfeição: *"Manutenção preventiva"*, *"Substituição de placa-mãe"*, *"rack do 2º andar"*.
+* **Veredito:** **PASS**
+

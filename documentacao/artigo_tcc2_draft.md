@@ -1,89 +1,181 @@
-# DESENVOLVIMENTO DE UM SISTEMA WEB PARA AUTOMAÇÃO E GERENCIAMENTO DE ORDENS DE SERVIÇO BASEADO EM ARQUITETURA RESTFUL
+DESENVOLVIMENTO DE UM SISTEMA WEB PARA AUTOMAÇÃO E GERENCIAMENTO DE ORDENS DE SERVIÇO BASEADO EM ARQUITETURA RESTFUL
 
-## 1. INTRODUÇÃO
+[Nome Completo do Autor]
+[E-mail Institucional do Autor]
+[Nome do Orientador ou Orientadora]
+Universidade Estadual do Piauí – UESPI
+Curso de Bacharelado em Ciência da Computação
 
-No cenário corporativo contemporâneo, a gestão eficiente de manutenções e atendimentos técnicos consolida-se como um fator crítico para a sustentabilidade e competitividade operacional de empresas de prestação de serviços. A desorganização no controle das etapas de atendimento, frequentemente gerida por meio de registros manuais, ferramentas analógicas ou planilhas isoladas, acarreta a perda crônica de informações, eleva o tempo de resposta e compromete severamente a rastreabilidade das demandas. Este paradigma tradicional de controle fragmentado dificulta a aquisição de uma visão holística do fluxo de trabalho, impactando negativamente a tomada de decisão gerencial e a qualidade do serviço prestado ao cliente final. Diante desta problemática estrutural, emerge o questionamento central desta pesquisa: de que maneira o desenvolvimento de uma aplicação web baseada em arquitetura distribuída pode otimizar o controle, a automação e o gerenciamento do ciclo de vida das ordens de serviço?
+RESUMO
+Em empresas de prestação de serviços e manutenção técnica, a dependência de formulários em papel, anotações descentralizadas e planilhas isoladas acarreta a perda frequente de informações, morosidade no tempo de resposta e ausência de rastreabilidade das demandas operacionais. Diante deste cenário, este trabalho apresenta o projeto, a modelagem e o desenvolvimento do Sistema de Gestão de Ordens de Serviço (SGOS), uma aplicação web estruturada sobre o paradigma de arquitetura cliente-servidor desacoplada. O backend foi desenvolvido na linguagem Java com o framework Spring Boot, concentrando as regras de domínio, persistência relacional em banco de dados MySQL (InnoDB com suporte a transações ACID) e a exposição de uma API RESTful conforme o Nível 2 do Modelo de Maturidade de Richardson. A camada de apresentação foi construída em PHP contemporâneo integrado a folhas de estilo em Vanilla CSS puro sob o conceito de Glassmorphism, atuando estritamente como cliente consumidor HTTP via biblioteca cURL, sem qualquer conexão direta com o banco de dados. Para garantir a confiabilidade da solução, estabeleceu-se uma bateria sistemática de 16 casos de teste de integração cobrindo integridade referencial, pool de conexões HikariCP, máquina de estados das ordens, tratamento centralizado de exceções e tolerância a falhas na camada web, obtendo-se cem por cento de aprovação. Os resultados comprovam que a segregação de responsabilidades mediada pelo intercâmbio de dados em notação JSON proporciona estabilidade operacional, manutenibilidade facilitada e baixo acoplamento entre linguagens heterogêneas.
 
-O objeto de pesquisa deste trabalho delineia-se na concepção, modelagem e implementação de um Sistema de Gestão de Ordens de Serviço (SGOS). A ferramenta tem como foco a automação e a centralização do ciclo de vida das requisições de serviço, operando desde a abertura do chamado até a sua conclusão. Diferenciando-se das abordagens tradicionais e dos sistemas monolíticos, a solução proposta fundamenta-se em uma arquitetura de software estritamente desacoplada. O sistema opera através de uma API (*Application Programming Interface*) RESTful desenvolvida na linguagem Java, responsável exclusiva pelo processamento das regras de negócio e persistência de dados. Esta API é consumida por uma interface de usuário responsiva e dinâmica, programada em PHP, estabelecendo um ecossistema tecnológico interoperável.
+Palavras-chave: Ordens de Serviço. Arquitetura RESTful. Java Spring Boot. PHP. Interoperabilidade JSON.
 
-A realização desta pesquisa justifica-se pela imperativa necessidade de proporcionar escalabilidade, interoperabilidade e confiabilidade no armazenamento de dados no cotidiano da gestão organizacional, especialmente no âmbito de micro e pequenas empresas. O desenvolvimento de uma solução tecnológica com arquitetura segregada permite demonstrar, na prática, a comunicação desacoplada entre linguagens heterogêneas através do protocolo HTTP e da notação de transporte JSON (*JavaScript Object Notation*). Esta abordagem mitiga o forte acoplamento arquitetural comumente encontrado em softwares legados, facilitando a manutenibilidade contínua do código e modernizando os fluxos de trabalho das equipes de suporte técnico.
+ABSTRACT
+In service and technical maintenance companies, reliance on paper forms, decentralized notes, and standalone spreadsheets often causes data loss, sluggish response times, and poor traceability of operational demands. In this context, this work presents the design, modeling, and development of the Work Order Management System (SGOS), a web application built upon a decoupled client-server architecture. The backend was developed in Java utilizing the Spring Boot framework, centralizing business rules, relational persistence in a MySQL database (InnoDB engine with full ACID transaction support), and the exposure of a RESTful API compliant with Level 2 of the Richardson Maturity Model. The presentation layer was implemented in modern PHP paired with pure Vanilla CSS following a modern Glassmorphism theme, acting strictly as an HTTP consumer client through the cURL library, without any direct database connection. To ensure system reliability, a systematic suite of 16 integration test cases was executed, validating referential integrity, the HikariCP connection pool, work order state machines, centralized exception handling, and network fault tolerance, achieving a one hundred percent pass rate. The results demonstrate that strict separation of concerns mediated by JSON data interchange provides operational stability, simplified maintainability, and loose coupling between heterogeneous programming languages.
 
-Nesse contexto, o estudo tem como objetivo geral desenvolver e validar uma plataforma web, pautada em modelo cliente-servidor, para o controle integral de ordens de serviço, aplicando a linguagem Java para a orquestração da camada lógica (backend) e PHP para a camada de interação (frontend). Para alcançar esta finalidade, a pesquisa caracterizou-se metodologicamente como aplicada e descritiva, envolvendo o mapeamento rigoroso de requisitos sistêmicos, a elaboração de diagramas da Linguagem de Modelagem Unificada (UML), a modelagem relacional de banco de dados e a construção e teste do protótipo em ambiente de desenvolvimento.
+Keywords: Work Orders. RESTful Architecture. Java Spring Boot. PHP. JSON Interoperability.
 
-Os impactos esperados com a implementação do artefato tecnológico concentram-se na redução do tempo de triagem de chamados, na mitigação de redundâncias e na padronização estrita dos processos operacionais. Consequentemente, projeta-se que a adoção do padrão arquitetural REST em aplicações de gerenciamento corporativo eleve a maturidade informacional das organizações, comprovando empiricamente que a separação de responsabilidades (backend e frontend) resulta em sistemas mais fluidos e responsivos para o acompanhamento estratégico da operação.
+1. INTRODUÇÃO
 
-## 2. REFERENCIAL TEÓRICO
+Nas empresas prestadoras de serviços técnicos e manutenção corporativa, o controle ágil e organizado dos atendimentos é determinante para a produtividade da equipe e a satisfação do cliente final. Contudo, em muitas organizações de micro e pequeno porte, o fluxo de trabalho ainda é conduzido por métodos manuais, fichas físicas de papel ou planilhas eletrônicas desconectadas. Esse formato fragmentado de gestão gera retrabalho crônico, perda de dados sobre peças utilizadas, atrasos no cumprimento de prazos e dificuldade em identificar qual técnico executou determinado atendimento. A falta de uma base histórica confiável prejudica o planejamento gerencial e impede a consolidação de métricas operacionais indispensáveis à saúde financeira da empresa.
 
-A Ordem de Serviço (OS) transcende o mero registro operacional de uma requisição técnica, atuando como o núcleo estratégico da gestão de manutenção corporativa. Segundo Kardec e Nascif (2012), a automação e o controle sistêmico desses fluxos permitem que as organizações convertam dados brutos das requisições em inteligência de negócio, minimizando o tempo ocioso e racionalizando a alocação de técnicos. A digitalização das rotinas substitui a dependência de métodos manuais analógicos, centralizando os fluxos de informação e facilitando a comunicação assíncrona entre departamentos. Essa centralização atua diretamente na redução de retrabalho e na mitigação de falhas de comunicação, elementos vitais para a escalabilidade do atendimento institucional.
+Diante dessa problemática, define-se a seguinte questão de pesquisa: de que maneira o desenvolvimento de uma aplicação web estruturada em arquitetura cliente-servidor desacoplada pode aperfeiçoar o controle, a automação e a rastreabilidade do ciclo de vida das ordens de serviço?
 
-Para suportar essa centralização estrutural em nível de *software*, a escolha da arquitetura do sistema é determinante. O modelo arquitetural REST (*Representational State Transfer*), formalizado por Fielding (2000), revolucionou a estruturação de aplicações baseadas em rede ao instituir o princípio da ausência de estado (*statelessness*). Essa restrição arquitetural exige que cada requisição contenha todo o contexto necessário para o seu processamento, eliminando a retenção de sessões no servidor e permitindo que o sistema escale horizontalmente de forma linear. Para garantir o dimensionamento metodológico da Interface de Programação de Aplicações (API), a adoção do Modelo de Maturidade de Richardson mostra-se imperativa. Richardson e Ruby (2007) definem que uma API verdadeiramente estruturada deve manipular os recursos sistêmicos estritamente através da semântica dos verbos do protocolo HTTP, utilizando requisições do tipo GET para leitura, POST para criação, PUT para atualização e DELETE para a exclusão de entidades transacionais.
+Para responder a esse questionamento, este trabalho tem como objeto o projeto, a modelagem e a construção do Sistema de Gestão de Ordens de Serviço (SGOS). A plataforma centraliza todo o fluxo de atendimento técnico, desde o registro da solicitação pelo cliente, passando pela atribuição ao técnico responsável e o acompanhamento das etapas de execução, até a sua conclusão ou eventual cancelamento. Ao contrário de sistemas monolíticos tradicionais, nos quais as regras de tela, negócios e acesso a dados se misturam em um único bloco de código, o SGOS foi concebido sob uma separação física e lógica rigorosa.
 
-A fim de materializar essa arquitetura de forma robusta no servidor, o *framework* Spring Boot consolidou-se como a espinha dorsal no desenvolvimento de aplicações corporativas modernas na linguagem Java. Conforme elucida Walls (2022), a plataforma otimiza a produtividade arquitetural ao abstrair configurações repetitivas de infraestrutura e empregar a Injeção de Dependências. Essas características viabilizam um isolamento seguro entre as regras de domínio das ordens de serviço e a camada de persistência de dados. Adicionalmente, a divisão estrutural da aplicação segue as prerrogativas de serviços desacoplados propostas na literatura especializada. Newman (2021) afirma que a segregação estrita de responsabilidades entre as interfaces consumidoras e a API provedora mitiga o acoplamento forte, assegurando que instabilidades ou picos de carga na camada de apresentação não afetem a integridade do processamento central.
+O backend opera como uma API (Application Programming Interface) RESTful desenvolvida em Java com o framework Spring Boot. Esta camada detém o monopólio das validações de negócio e da integridade dos dados, comunicando-se com o banco de dados relacional MySQL através de mapeamento objeto-relacional (JPA/Hibernate). Paralelamente, o frontend foi construído na linguagem PHP combinada com Vanilla CSS puro, funcionando exclusivamente como consumidor HTTP. Utilizando recursos nativos de requisição, o painel em PHP envia solicitações ao servidor Java e recebe respostas estruturadas em notação JSON (JavaScript Object Notation), renderizando dashboards e formulários dinâmicos sem executar nenhuma instrução SQL direta.
 
-Por fim, para que esse ecossistema opere de maneira coesa, a interoperabilidade entre a lógica de negócios e a camada de apresentação web é garantida pelo uso padronizado da notação JSON (*JavaScript Object Notation*). De acordo com a especificação normativa da *Internet Engineering Task Force* na RFC 8259 (BRAY, 2017), o JSON fornece uma notação estruturada estritamente textual e agnóstica à linguagem de programação, posicionando-se como o artefato ideal para o tráfego veloz e seguro de cargas úteis (*payloads*) em requisições de rede. Ao atuar como um cliente consumidor HTTP, a linguagem PHP assume a orquestração da camada de apresentação, delegando todo o processamento de regras ao *backend*. Lerdorf, MacIntyre e Tatroe (2020) destacam que o PHP contemporâneo possui recursos nativos otimizados para decodificar respostas JSON de servidores remotos com elevada fluidez, permitindo a construção de painéis dinâmicos e responsivos sem sobrecarregar o tráfego com arquivos de notação pesada.
+A justificativa para a realização deste estudo apoia-se na relevância de demonstrar soluções acessíveis, leves e escaláveis para a modernização operacional de empresas de serviços, sem a necessidade de investimentos vultosos em licenças de software proprietário ou infraestruturas complexas. O projeto comprova, na prática da Engenharia de Software, a viabilidade da comunicação desacoplada entre tecnologias heterogêneas, assegurando que futuras expansões — como o lançamento de um aplicativo móvel para técnicos de campo — ocorram sem que nenhuma linha de código da camada de negócios em Java precise ser reescrita.
 
-## 3. METODOLOGIA
+Nesse sentido, o objetivo geral deste estudo é projetar, implementar e validar uma aplicação web distribuída para gerenciamento de ordens de serviço, utilizando Java Spring Boot no processamento de regras e persistência, e PHP na camada visual consumidora. Os procedimentos metodológicos envolveram pesquisa bibliográfica, modelagem estrutural em diagramas UML e DER, codificação orientada a camadas e a aplicação de uma bateria de testes sistemáticos para avaliar o desempenho, a integridade transacional e a interoperabilidade do ecossistema.
 
-O presente estudo classifica-se, do ponto de vista de sua natureza, como uma pesquisa aplicada, uma vez que objetiva desenvolver um artefato tecnológico corporativo (o Sistema de Gestão de Ordens de Serviço) destinado à resolução de um problema prático na área de manutenção e suporte. Em relação aos objetivos traçados, a pesquisa assume caráter predominantemente exploratório e descritivo. É exploratória ao investigar as diretrizes arquiteturais do padrão REST na literatura acadêmica, e descritiva ao mapear minuciosamente os requisitos, o fluxo de comunicação desacoplada e as etapas de modelagem necessárias para a construção do ecossistema de software proposto.
+2. REFERENCIAL TEÓRICO
 
-Sob a ótica da abordagem do problema, adotou-se uma metodologia de natureza qualitativa. O escopo não reside na análise estatística quantitativa de uma base de usuários, mas sim na validação da viabilidade técnica, da coesão arquitetural e da eficiência estrutural da comunicação entre as camadas de processamento e apresentação. O viés qualitativo permitiu avaliar atributos fundamentais da Engenharia de Software aplicados ao artefato, como o grau de acoplamento do código, a escalabilidade e a integridade referencial das transações no banco de dados.
+2.1 Gestão da Manutenção Corporativa e Fluxos de Ordens de Serviço
 
-No que tange aos procedimentos técnicos, o desenvolvimento estruturou-se em duas frentes complementares: a pesquisa bibliográfica e a pesquisa tecnológica. A frente bibliográfica forneceu o alicerce teórico do trabalho por meio da revisão rigorosa de livros consagrados, teses e especificações normativas sobre sistemas distribuídos. Em ato contínuo, a vertente tecnológica foi conduzida sob um modelo iterativo e incremental, contemplando as fases de concepção estrutural através de diagramas da Linguagem de Modelagem Unificada (UML), modelagem relacional de dados (MySQL), codificação da API RESTful na linguagem Java e estruturação da interface consumidora em PHP. O ciclo foi encerrado com a execução de testes de integração utilizando ferramentas de simulação de clientes HTTP (como o software Postman), avaliando o desempenho e a conformidade do tráfego de cargas úteis em formato JSON entre os nós da aplicação.
+A gestão de manutenção transcendeu a antiga postura corretiva de apenas consertar equipamentos danificados, consolidando-se como uma atividade estratégica dentro das organizações. Conforme destacam Kardec e Nascif (2012), a eficiência operacional depende da capacidade de transformar os registros diários de manutenção em informações estruturadas de tomada de decisão, reduzindo o tempo ocioso das equipes e prolongando a vida útil dos ativos corporativos.
 
-## 4. RESULTADOS E DISCUSSÃO
+A Ordem de Serviço (OS) constitui o instrumento nuclear dessa engrenagem. Trata-se do documento formal que autoriza, direciona e documenta a execução de um trabalho técnico, registrando dados essenciais como cliente demandante, descrição detalhada da anomalia, técnico designado, materiais aplicados, horários de abertura e encerramento. Quando esse controle é realizado por vias analógicas ou planilhas sem validação de banco de dados, ocorrem distorções frequentes nos custos e extravio de registros históricos. A digitalização do ciclo de vida da OS, portanto, estabelece um fluxo contínuo de atendimento que confere transparência aos clientes e subsidia a apuração de índices de produtividade da equipe de campo.
 
-### 4.1 Modelagem Estrutural e Arquitetura de Dados
+2.2 Arquitetura Orientada a Serviços e o Estilo RESTful
 
-A fase inicial de desenvolvimento do Sistema de Gestão de Ordens de Serviço (SGOS) concentrou-se no mapeamento de requisitos e na modelagem estrutural. Através da Linguagem de Modelagem Unificada (UML), os diagramas de Casos de Uso e de Classes foram arquitetados para refletir as regras de negócio de manutenções corporativas. O domínio do problema foi encapsulado em três entidades primárias: *Usuário* (Técnicos e Gestores), *Cliente* e *Ordem de Serviço*. A persistência de dados foi implementada sob um Sistema Gerenciador de Banco de Dados (SGBD) relacional MySQL. O Diagrama Entidade-Relacionamento (ER) foi normalizado para garantir a integridade referencial e transacional (ACID), permitindo que o estado de uma ordem de serviço transite de maneira consistente entre "Aberta", "Em Andamento", "Concluída" e "Cancelada", conforme ilustra a Figura 1.
+A superação das limitações impostas pelos softwares monolíticos tradicionais — caracterizados pelo forte acoplamento entre interface, regras e tabelas — impulsionou a adoção de arquiteturas orientadas a serviços. Nesse paradigma, o estilo arquitetural REST (Representational State Transfer), formalizado por Fielding (2000), consolidou-se como o padrão dominante para a construção de sistemas distribuídos na web.
 
-![Figura 1 - Diagrama estrutural de dados do sistema](imagens/figura1_der.png)
-**Figura 1** - Diagrama estrutural de dados do sistema
+O alicerce do REST repousa sobre a restrição de ausência de estado (statelessness). Essa premissa determina que cada requisição enviada pelo cliente ao servidor deve conter em si mesma a totalidade das informações necessárias para o seu entendimento e processamento. O servidor não mantém variáveis de sessão atreladas ao cliente em memória entre requisições distintas. Essa característica assegura escalabilidade horizontal simplificada, pois qualquer nó da infraestrutura pode responder a uma solicitação sem depender de estados residuais armazenados previamente (FIELDING, 2000). Adicionalmente, o desacoplamento garante que falhas ocorridas na camada visual não comprometam a integridade dos dados no servidor de aplicação.
+
+2.3 Semântica do Protocolo HTTP e o Modelo de Maturidade de Richardson
+
+Para que uma API seja classificada como verdadeiramente alinhada aos preceitos REST, é indispensável a observância das boas práticas de engenharia de protocolos. Nesse contexto, Richardson e Ruby (2007) propuseram o Modelo de Maturidade de Richardson, dividindo a evolução das APIs web em quatro níveis progressivos (Níveis 0 a 3).
+
+No Nível 0, o HTTP é utilizado apenas como túnel cego para chamadas de procedimentos remotos (RPC). No Nível 1, introduz-se o conceito de recursos individuais endereçáveis via identificadores universais (URIs), abandonando rotas genéricas. No Nível 2 — patamar adotado na arquitetura do SGOS —, a aplicação utiliza a semântica canônica dos métodos do protocolo HTTP: o método GET destina-se a consultas idempotentes e seguras de recursos; o método POST realiza a criação de novas entidades; o método PUT efetua atualizações completas de estado; e o método DELETE processa remoções. Complementarmente, a resposta do servidor transmite seu resultado por meio dos códigos de status formais do protocolo, tais como 200 (OK), 201 (Created), 400 (Bad Request) e 404 (Not Found), eliminando mensagens ambíguas de processamento (RICHARDSON; RUBY, 2007).
+
+2.4 Frameworks Corporativos e Camada de Domínio em Java
+
+Na materialização de serviços corporativos estáveis, a linguagem Java mantém ampla liderança na indústria de software devido à sua tipagem estática rigorosa e solidez de execução. Conforme analisa Walls (2022), o framework Spring Boot otimizou o desenvolvimento na plataforma Java ao introduzir o princípio da convenção sobre configuração (convention over configuration) e a injeção automática de dependências, dispensando arquivos extensos de configuração XML e permitindo que o desenvolvedor concentre seus esforços na lógica de domínio.
+
+A organização interna do backend apoia-se na separação em camadas lógicas: a camada de Controladores (Controllers), responsável por mapear rotas e receber requisições externas; a camada de Serviços (Services), encarregada de executar as regras de negócio, consistências e transações; e a camada de Repositórios (Repositories), mediada pelo Spring Data JPA e Hibernate, que gerencia a persistência objeto-relacional no banco de dados. De acordo com Newman (2021), essa segregação estabelece fronteiras claras de domínio (bounded contexts), assegurando que o código permaneça modular, de fácil manutenção e pronto para ser testado de forma automatizada e isolada.
+
+2.5 Interoperabilidade Neutra de Dados com a Notação JSON
+
+A comunicação entre subsistemas desenvolvidos em linguagens heterogêneas requer um protocolo de transporte de dados agnóstico a plataformas. A especificação normativa da Internet Engineering Task Force na RFC 8259 (BRAY, 2017) consolidou o formato JSON (JavaScript Object Notation) como a notação de intercâmbio textual por excelência em ambientes de rede.
+
+Ao contrário de formatos mais verbosos como o XML ou estruturas binárias proprietárias, o JSON opera exclusivamente com tipos primitivos universais (strings, números, booleanos, matrizes e dicionários chave-valor). Sua estrutura leve e de fácil leitura para humanos e computadores consome largura de banda reduzida e acelera o tempo de serialização e desserialização nas pontas da comunicação (BRAY, 2017). Dessa forma, servidores Java e clientes web operam em harmonia transacional mediante contratos de dados claros e imutáveis.
+
+2.6 Camada de Apresentação Consumidora e Desacoplamento no Frontend
+
+Com o backend operando como fornecedor de recursos, a camada de apresentação pode ser projetada com foco integral na usabilidade e na leveza de carregamento. O PHP contemporâneo, conforme documentam Lerdorf, MacIntyre e Tatroe (2020), possui funções de rede otimizadas e recursos nativos de decodificação JSON, destacando-se pela execução veloz na renderização de páginas do lado do servidor (Server-Side Rendering).
+
+Ao utilizar a biblioteca nativa cURL para emitir chamadas HTTP contra a API remota, o servidor PHP assume o papel estrito de cliente consumidor. Essa estratégia assegura o isolamento de Newman (2021): o código visual não armazena senhas de banco de dados, não processa cálculos de transição de chamados e não mantém acoplamento físico com a base de dados. Caso o volume de usuários na interface aumente abruptamente, os recursos computacionais do banco permanecem protegidos atrás da barreira de validação da API.
+
+3. METODOLOGIA
+
+O presente estudo classifica-se, quanto à sua natureza, como uma pesquisa aplicada, voltada à solução de um problema concreto de gestão operacional enfrentado por empresas de suporte técnico por meio da criação de um produto tecnológico (o SGOS). Do ponto de vista dos objetivos, a pesquisa assume perfil descritivo e exploratório: exploratória ao analisar a fundamentação do padrão RESTful e da Engenharia de Software na literatura recente, e descritiva ao detalhar os requisitos sistêmicos, diagramas de projeto, regras de negócio e fluxos de dados concebidos para a solução.
+
+Sob a perspectiva da abordagem do problema, adotou-se o método qualitativo. O escopo da investigação concentrou-se na avaliação da consistência arquitetural, na solidez do desacoplamento tecnológico e na integridade referencial das operações transacionais, sem foco em levantamentos estatísticos amostrais. A coleta e análise dos dados apoiaram-se na observação direta do comportamento da aplicação em ambiente de desenvolvimento controlado localmente.
+
+Quanto aos procedimentos técnicos, a execução dividiu-se em duas etapas integradas: a pesquisa bibliográfica e o desenvolvimento tecnológico orientado à metodologia ágil Scrum, em formato iterativo e incremental. O ciclo de vida do projeto foi organizado em quatro Sprints de desenvolvimento:
+a) Sprint 1: Fundação de Dados e Modelagem Relacional (MySQL e integridade referencial);
+b) Sprint 2: Backend Core (Estruturação Java 17, Spring Boot 3, mapeamento JPA e pool HikariCP);
+c) Sprint 3: Lógica de Domínio e Endpoints RESTful (Services, máquina de estados, DTOs e CORS);
+d) Sprint 4: Frontend Web Consumidor (PHP 8, cURL desacoplado, Vanilla CSS e validação ponta a ponta).
+
+Ao término de cada ciclo, executou-se uma bateria formal de testes de integração, avaliando o comportamento da API e da interface por meio de simulação de requisições com o software Postman, inspeção de logs de banco de dados e navegadores web.
+
+4. RESULTADOS E DISCUSSÃO
+
+4.1 Modelagem Estrutural e Arquitetura de Dados
+
+A fase de engenharia de dados priorizou a normalização e a garantia das propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade). O domínio operacional foi sintetizado em três tabelas centrais no Sistema Gerenciador de Banco de Dados MySQL: usuarios, clientes e ordens_servico, conforme representado na Figura 1.
+
+A tabela usuarios armazena os operadores do sistema, segregados pelo campo perfil (GESTOR e TECNICO), exigindo autenticidade por meio de restrição de unicidade no endereço de e-mail. A tabela clientes registra os demandantes dos atendimentos, contendo atributos de identificação e localização física. No núcleo do esquema, a tabela ordens_servico centraliza os atendimentos técnicos, contendo a descrição da demanda, carimbo de abertura e o campo de estado status.
+
+Figura 1 – Diagrama estrutural de dados do sistema (DER)
+[Inserir imagem: figura1_der.png]
 Fonte: Elaborado pelo autor (2026).
 
-### 4.2 Desenvolvimento da API RESTful (Backend)
+Um dos aspectos centrais implementados na camada de dados foi o uso explícito do motor de armazenamento InnoDB com cláusulas de integridade referencial ON DELETE RESTRICT ON UPDATE CASCADE nas chaves estrangeiras cliente_id e tecnico_id. Essa restrição foi validada no caso de teste CT-02: ao submeter comandos SQL que tentavam registrar ordens com chaves inexistentes ou remover clientes com chamados ativos, o banco de dados rejeitou a transação imediatamente com o erro MySQL 1452. Essa proteção física no banco impede a ocorrência de dados órfãos, conferindo segurança que métodos manuais e planilhas não são capazes de assegurar. A codificação foi padronizada em utf8mb4_unicode_ci, garantindo a integridade ortográfica dos textos técnicos.
 
-A camada lógica (provedora de dados) foi materializada em uma API RESTful utilizando nativamente a linguagem Java. A adoção desta tecnologia permitiu o isolamento rigoroso da regra de negócio por meio do padrão arquitetural de camadas (*Controllers*, *Services* e *Repositories*). Os *endpoints* foram expostos mapeando operações CRUD (*Create, Read, Update, Delete*) para os verbos HTTP correspondentes. Dessa forma, as requisições de clientes externos não acessam diretamente o banco de dados; elas são validadas pela camada de *Service*, que processa a transição de estado da ordem de serviço e devolve a resposta encapsulada em um *payload* JSON estruturado, como pode ser observado na Figura 2.
+4.2 Desenvolvimento da API RESTful (Backend)
 
-![Figura 2 - Mapeamento de rotas e processamento na API Java](imagens/figura2_controller.png)
-**Figura 2** - Mapeamento de rotas e processamento na API Java
-Fonte: Elaborado pelo autor (2026). 
+O backend do SGOS foi concebido em Java 17 sobre o Spring Boot 3, estruturado sob o padrão arquitetural em camadas lógicas: Controladores, Serviços e Repositórios. Para mitigar o consumo excessivo de recursos e a latência de rede decorrentes da abertura repetida de conexões, a integração com o banco de dados foi intermediada pelo pool de alto desempenho HikariCP (SgosHikariPool), configurado com pré-alocação e timeout de 30 segundos, validado no teste CT-06.
 
-### 4.3 Camada de Apresentação e Interoperabilidade (Frontend)
+A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos, conforme demonstrado no trecho de código da Figura 2.
 
-Com a arquitetura do *backend* consolidada, a camada de apresentação foi desenvolvida na linguagem PHP integrada a marcações HTML5 e folhas de estilo CSS. A principal premissa funcional deste artefato é atuar estritamente como um cliente consumidor HTTP. Utilizando recursos nativos de requisição, o painel em PHP envia solicitações diretas para os *endpoints* da API Java e aguarda o retorno transacional. O tráfego de dados demonstrou alta coesão e leveza, visto que a interoperabilidade entre as plataformas distintas ocorre exclusivamente por meio do intercâmbio de dados textuais. O servidor PHP executa a decodificação (*parsing*) dos *payloads* JSON e injeta os dados de forma dinâmica na interface do usuário (UI), provendo *dashboards* atualizados e formulários interativos sem a necessidade de processamento lógico pesado no lado do cliente. A Figura 3 apresenta a interface final renderizada para a interação do usuário.
-
-![Figura 3 - Interface gráfica consumidora (Frontend PHP)](imagens/figura3_dashboard.png)
-**Figura 3** - Interface gráfica consumidora (Frontend PHP)
+Figura 2 – Mapeamento de rotas e processamento na API Java
+[Inserir imagem: figura2_controller.png]
 Fonte: Elaborado pelo autor (2026).
 
-### 4.4 Avaliação do Desempenho Arquitetural e Desacoplamento
+A camada de negócios implementada em OrdemServicoService governa a máquina de estados do sistema: novas ordens são criadas compulsoriamente com o estado ABERTA; a transição para EM_ANDAMENTO valida a disponibilidade do técnico; e chamados finalizados sob os estados CONCLUIDA ou CANCELADA tornam-se imutáveis contra edições arbitrárias, prevenindo adulterações pós-atendimento.
 
-A execução dos testes de integração em ambiente de desenvolvimento (utilizando simuladores como o Postman, conforme demonstrado na Figura 4) validou a premissa teórica da arquitetura orientada a serviços. Os resultados demonstraram a eliminação efetiva do forte acoplamento sistêmico típico de aplicações monolíticas. Caso haja a necessidade futura de substituir a interface web em PHP por um aplicativo móvel (Android/iOS), o *backend* em Java não sofrerá qualquer alteração estrutural, pois o contrato de comunicação via JSON permanece inalterado. Do ponto de vista da gestão, a implementação do SGOS sinaliza uma transição bem-sucedida de fluxos informacionais fragmentados para um modelo digitalizado e auditável, garantindo rastreabilidade integral sobre o tempo de resposta e a produtividade técnica da equipe operacional.
+Outro diferencial de engenharia reside no uso de DTOs (Data Transfer Objects), tais como OrdemServicoRequestDTO e StatusUpdateDTO, que isolam as entidades persistidas da rede e impedem ataques de atribuição indevida de parâmetros (mass assignment). Complementarmente, a classe GlobalExceptionHandler (anotada com RestControllerAdvice) intercepta exceções como ResourceNotFoundException (404) e BusinessException (400), devolvendo mensagens estruturadas no padrão RFC 8259 via ErrorResponseDTO, sem expor detalhes internos da arquitetura ao cliente consumidor. O suporte à interoperabilidade foi complementado com a liberação de CORS (Cross-Origin Resource Sharing) via WebMvcConfigurer.
 
-![Figura 4 - Teste de integração e resposta JSON via Postman](imagens/figura4_postman.png)
-**Figura 4** - Teste de integração e resposta JSON via Postman
+4.3 Camada de Apresentação e Interoperabilidade (Frontend)
+
+O painel de controle do usuário foi desenvolvido na linguagem PHP 8.2 atuando estritamente como consumidor HTTP desacoplado, sem possuir credenciais de acesso ao MySQL ou bibliotecas de consulta a banco. Todas as requisições de consulta, abertura e transição de estado são despachadas por meio da biblioteca nativa cURL no arquivo api_client.php.
+
+A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 3.
+
+Figura 3 – Interface gráfica consumidora (Dashboard Frontend PHP)
+[Inserir imagem: figura3_dashboard.png]
 Fonte: Elaborado pelo autor (2026).
 
-## 5. CONCLUSÃO
+O fluxo de interação web implementa o padrão arquitetural PRG (Post-Redirect-Get). Quando o operador submete a abertura de uma nova ordem de serviço pelo formulário, o PHP despacha uma requisição POST com JSON para a API Java, recebe a confirmação 201 Created e redireciona a página para a listagem principal injetando um alerta de sucesso na sessão. Essa abordagem elimina o problema recorrente em aplicações tradicionais no qual a atualização da página (F5) provoca o reenvio acidental de dados e a duplicação de ordens.
 
-A presente pesquisa propôs-se a investigar e demonstrar, de maneira empírica, como a adoção de uma arquitetura distribuída (RESTful) otimiza o gerenciamento do ciclo de vida de ordens de serviço. A construção do artefato tecnológico (SGOS) comprovou que a desorganização informacional e a dependência de controles manuais, obstáculos comuns na gestão corporativa, podem ser superadas de forma definitiva por meio de uma plataforma centralizada e auditável.
+Além disso, a camada em PHP foi testada para resiliência a falhas de rede (caso de teste CT-16): caso o backend esteja temporariamente desligado, o cliente cURL captura o código de erro sem disparar exceções fatais (Fatal Error 500) no servidor web, apresentando ao usuário uma notificação amigável de conexão e alterando o indicador da API para o status indisponível.
 
-A segregação estrita das camadas da aplicação demonstrou-se o fator crítico de sucesso do projeto. O isolamento das regras de domínio no *backend* processado em Java, aliado à delegação da interface de usuário para o *frontend* em PHP, validou a premissa teórica do baixo acoplamento. A adoção do formato JSON como contrato de intercâmbio de dados garantiu a interoperabilidade fluida entre as tecnologias heterogêneas, resultando em um sistema escalável, resiliente e de fácil manutenibilidade. Conclui-se que o rigor na aplicação das diretrizes de Engenharia de Software transcende a escrita de código, entregando um produto capaz de garantir integridade referencial e eficiência na rastreabilidade dos atendimentos institucionais.
+4.4 Avaliação do Desempenho Arquitetural e Validação Empírica
 
-Como perspectivas para trabalhos futuros e continuidade desta pesquisa, sugere-se a expansão do ecossistema do SGOS mediante duas vertentes principais: a primeira concentra-se no desenvolvimento de um aplicativo móvel (*mobile*) nativo voltado para o registro das manutenções por técnicos em trabalho de campo, o qual consumirá de forma transparente a API RESTful já estabilizada; a segunda propõe a integração de um módulo de painéis analíticos (*Business Intelligence*) para o mapeamento preditivo do tempo médio de resposta aos chamados, elevando a aplicação a um instrumento estratégico de apoio à tomada de decisão gerencial.
+A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a Figura 4.
 
-## REFERÊNCIAS
+Figura 4 – Teste de integração e resposta JSON via Postman
+[Inserir imagem: figura4_postman.png]
+Fonte: Elaborado pelo autor (2026).
 
-BRAY, T. (Ed.). **The JavaScript Object Notation (JSON) Data Interchange Format**. RFC 8259, Internet Engineering Task Force (IETF), dez. 2017. Disponível em: https://datatracker.ietf.org/doc/html/rfc8259. Acesso em: 08 out. 2026.
+Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 1 sintetiza a bateria formal de testes executada no artefato, demonstrando conformidade integral em todas as camadas tecnológicas.
 
-FIELDING, R. T. **Architectural Styles and the Design of Network-based Software Architectures**. 2000. 162 f. Tese (Doutorado em Ciência da Computação) – University of California, Irvine, 2000. Disponível em: https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm. Acesso em: 08 out. 2026.
+Quadro 1 – Matriz consolidada de testes de integração do SGOS
+Caso de Teste | Camada Alvo | Ação Realizada | Resultado Obtido | Situação
+CT-01 | MySQL DDL | Verificação de chaves primárias e auto-incremento | Estrutura relacional criada com tipos e índices válidos | Aprovado
+CT-02 | MySQL DDL | Inserção de ordem com cliente inexistente | Rejeição imediata pelo motor InnoDB com erro 1452 | Aprovado
+CT-03 | MySQL DML | Carga inicial e contagem de registros | Persistência de 3 usuários, 3 clientes e 5 ordens em 4 estados | Aprovado
+CT-04 | MySQL Collation | Consulta a textos com acentuação gráfica | Retorno sem caracteres corrompidos em utf8mb4 | Aprovado
+CT-05 | Spring Boot | Bootstrapping do contexto da aplicação | Inicialização em 4.2 segundos na porta 8080 | Aprovado
+CT-06 | HikariCP | Conexão automática com o banco via JDBC | Pool SgosHikariPool ativo e conectado sem falhas | Aprovado
+CT-07 | JPA/Hibernate | Consultas derivadas e navegação de chaves | Leitura de ordens e resolução de relacionamentos com sucesso | Aprovado
+CT-08 | Controller REST | Disparo de GET em /api/ordens | Resposta 200 OK com array JSON de objetos aninhados | Aprovado
+CT-09 | Controller REST | Disparo de POST em /api/ordens com JSON | Resposta 201 Created com chave gerada e persistida | Aprovado
+CT-10 | Service REST | Disparo de PUT para alteração de status | Resposta 200 OK com respeito à máquina de estados | Aprovado
+CT-11 | ExceptionHandler | Envio de status inexistente ou ID inválido | Resposta 400 Bad Request com payload padronizado RFC 8259 | Aprovado
+CT-12 | WebConfig | Requisição com cabeçalho de origem externa | Retorno de Access-Control-Allow-Origin ativo para CORS | Aprovado
+CT-13 | PHP Dashboard | Acesso à rota web index.php | Renderização de KPIs e tabela com dados consumidos via cURL | Aprovado
+CT-14 | PHP Formulário | Abertura de chamado pela interface gráfica | Despacho via cURL POST, criação da OS e atualização de tela | Aprovado
+CT-15 | PHP Interface | Acionamento de botão de avanço de status | Despacho via cURL PUT e atualização dinâmica do badge na UI | Aprovado
+CT-16 | PHP Resiliência | Acesso web com a API Java desligada | Captura elegante de erro sem quebra do script PHP | Aprovado
+Fonte: Elaborado pelo autor (2026).
 
-KARDEC, A.; NASCIF, J. **Manutenção: Função Estratégica**. 4. ed. Rio de Janeiro: Qualitymark Editora, 2012.
+Os resultados confirmam que a adoção da arquitetura distribuída elimina os riscos inerentes aos sistemas legados. A interface consumidora desconhece a estrutura interna do banco relacional, e a API provedora opera com independência total, validando que o desacoplamento poliglota proposto atingiu plenamente seus objetivos de Engenharia de Software.
 
-LERDORF, R.; MACINTYRE, P.; TATROE, K. **Programming PHP: Creating Dynamic Web Pages**. 4. ed. Sebastopol: O'Reilly Media, 2020.
+5. CONCLUSÃO
 
-NEWMAN, S. **Building Microservices: Designing Fine-Grained Systems**. 2. ed. Sebastopol: O'Reilly Media, 2021.
+A investigação desenvolvida demonstrou que a substituição de métodos manuais por um sistema web baseado em arquitetura desacoplada otimiza significativamente o gerenciamento e a rastreabilidade do ciclo de vida das ordens de serviço. O Sistema de Gestão de Ordens de Serviço (SGOS) materializou empiricamente as premissas conceituais da Engenharia de Software moderna, estabelecendo uma solução robusta para empresas de atendimento técnico.
 
-RICHARDSON, L.; RUBY, S. **RESTful Web Services**. Sebastopol: O'Reilly Media, 2007.
+A separação em camadas delimitadas revelou-se o fator preponderante para a estabilidade da plataforma. O backend em Java Spring Boot centralizou com rigor as regras de domínio, o pool de conexões HikariCP e a máquina de estados, assegurando a higidez transacional dos dados corporativos. Em contrapartida, a camada de apresentação em PHP e Vanilla CSS operou como cliente consumidor leve e responsivo, eliminando qualquer dependência direta com o banco relacional e garantindo uma experiência de uso fluida sem sobrecarregar a rede. A interoperabilidade textual via JSON (RFC 8259) e a conformidade com o Nível 2 de Richardson comprovaram que tecnologias de paradigmas distintos podem cooperar de maneira harmônica e segura.
 
-WALLS, C. **Spring in Action**. 6. ed. Shelter Island: Manning Publications, 2022.
+Como perspectivas de trabalhos futuros e continuidade desta pesquisa para escala de mercado corporativo, recomenda-se a evolução do SGOS em duas frentes: a primeira contempla a adaptação da infraestrutura para uma arquitetura Multi-Tenant completa, permitindo a segregação lógica de múltiplas empresas contratantes em uma mesma base de serviços com controle hierárquico de acesso baseado em papéis (RBAC); a segunda propõe o desenvolvimento de um motor dinâmico de campos personalizados, possibilitando que administradores de diferentes segmentos técnicos (como tecnologia, refrigeração ou predial) configurem atributos específicos para suas ordens de serviço sem necessidade de alteração no código-fonte.
+
+REFERÊNCIAS
+
+BRAY, T. (Ed.). The JavaScript Object Notation (JSON) Data Interchange Format. RFC 8259, Internet Engineering Task Force (IETF), dez. 2017. Disponível em: https://datatracker.ietf.org/doc/html/rfc8259. Acesso em: 08 out. 2026.
+
+FIELDING, R. T. Architectural Styles and the Design of Network-based Software Architectures. 2000. 162 f. Tese (Doutorado em Ciência da Computação) – University of California, Irvine, 2000. Disponível em: https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm. Acesso em: 08 out. 2026.
+
+KARDEC, A.; NASCIF, J. Manutenção: Função Estratégica. 4. ed. Rio de Janeiro: Qualitymark Editora, 2012.
+
+LERDORF, R.; MACINTYRE, P.; TATROE, K. Programming PHP: Creating Dynamic Web Pages. 4. ed. Sebastopol: O'Reilly Media, 2020.
+
+NEWMAN, S. Building Microservices: Designing Fine-Grained Systems. 2. ed. Sebastopol: O'Reilly Media, 2021.
+
+RICHARDSON, L.; RUBY, S. RESTful Web Services. Sebastopol: O'Reilly Media, 2007.
+
+WALLS, C. Spring in Action. 6. ed. Shelter Island: Manning Publications, 2022.

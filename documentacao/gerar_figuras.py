@@ -99,7 +99,7 @@ def render_figura2():
 
 def render_figura4():
     width = 1100
-    height = 840
+    height = 540
     bg_color = (13, 17, 23)
     card_bg = (24, 26, 31)
     border_color = (48, 54, 61)
@@ -109,7 +109,7 @@ def render_figura4():
     draw = ImageDraw.Draw(img)
 
     mx = 30
-    my = 30
+    my = 25
     cw = width - 2 * mx
     ch = height - 2 * my
 
@@ -150,55 +150,40 @@ def render_figura4():
     draw.text((mx + cw - 90, ub_y + 10), "Send", fill=(255, 255, 255), font=font_ui_bold)
 
     # Response Header
-    rb_y = ub_y + 55
-    draw.rectangle([mx + 20, rb_y, mx + cw - 20, rb_y + 40], fill=(30, 34, 42))
-    draw.line([mx + 20, rb_y + 40, mx + cw - 20, rb_y + 40], fill=border_color, width=1)
+    rb_y = ub_y + 52
+    draw.rectangle([mx + 20, rb_y, mx + cw - 20, rb_y + 38], fill=(30, 34, 42))
+    draw.line([mx + 20, rb_y + 38, mx + cw - 20, rb_y + 38], fill=border_color, width=1)
 
-    draw.text((mx + 35, rb_y + 11), "Body     Cookies     Headers (8)     Test Results", fill=(171, 178, 191), font=font_ui)
-    draw.text((mx + cw - 360, rb_y + 11), "Status: 200 OK", fill=(12, 187, 82), font=font_bold)
-    draw.text((mx + cw - 210, rb_y + 11), "Time: 24 ms", fill=(152, 195, 121), font=font_ui)
-    draw.text((mx + cw - 110, rb_y + 11), "Size: 1.84 KB", fill=(152, 195, 121), font=font_ui)
+    draw.text((mx + 35, rb_y + 10), "Body     Cookies     Headers (8)     Test Results", fill=(171, 178, 191), font=font_ui)
+    draw.text((mx + cw - 360, rb_y + 10), "Status: 200 OK", fill=(12, 187, 82), font=font_bold)
+    draw.text((mx + cw - 210, rb_y + 10), "Time: 24 ms", fill=(152, 195, 121), font=font_ui)
+    draw.text((mx + cw - 110, rb_y + 10), "Size: 1.84 KB", fill=(152, 195, 121), font=font_ui)
 
     # JSON Body
     json_lines = [
         "[",
         "  {",
         "    \"id\": 1,",
-        "    \"descricao\": \"Manutencao preventiva no servidor de arquivos principal e verificacao do volume RAID 5.\",",
+        "    \"descricao\": \"Manutencao preventiva no servidor de arquivos principal (RAID 5)\",",
         "    \"dataAbertura\": \"2026-10-10T09:30:00\",",
         "    \"status\": \"EM_ANDAMENTO\",",
-        "    \"cliente\": {",
-        "      \"id\": 1,",
-        "      \"nome\": \"Tech Solutions Informatica Ltda\",",
-        "      \"telefone\": \"(11) 98765-4321\",",
-        "      \"endereco\": \"Av. Paulista, 1000 - Bela Vista, Sao Paulo - SP\"",
-        "    },",
-        "    \"tecnico\": {",
-        "      \"id\": 2,",
-        "      \"nome\": \"Lucas Oliveira (Tecnico)\",",
-        "      \"email\": \"lucas.tecnico@sgos.com.br\",",
-        "      \"perfil\": \"TECNICO\"",
-        "    }",
+        "    \"cliente\": { \"id\": 1, \"nome\": \"Tech Solutions Informatica Ltda\", \"telefone\": \"(11) 98765-4321\" },",
+        "    \"tecnico\": { \"id\": 2, \"nome\": \"Lucas Oliveira (Tecnico)\", \"perfil\": \"TECNICO\" }",
         "  },",
-        "  {",
-        "    \"id\": 2,",
-        "    \"descricao\": \"Substituicao de placa-mae e fonte na estacao de trabalho da triagem medica.\",",
-        "    \"dataAbertura\": \"2026-10-11T11:15:00\",",
-        "    \"status\": \"EM_ANDAMENTO\",",
-        "    \"cliente\": { \"id\": 2, \"nome\": \"Hospital Santa Clara\", \"telefone\": \"(11) 97654-3210\" },",
-        "    \"tecnico\": { \"id\": 3, \"nome\": \"Mariana Costa (Tecnica)\", \"perfil\": \"TECNICO\" }",
-        "  }",
+        "  { \"id\": 2, \"descricao\": \"Reparo emergencial no nobreak da sala de servidores\", \"status\": \"EM_ANDAMENTO\", ... }",
         "]"
     ]
 
-    jy = rb_y + 55
+    jy = rb_y + 50
     for line in json_lines:
         draw.text((mx + 35, jy), line, fill=(205, 214, 244), font=font_code)
-        jy += 22
+        jy += 21
 
     out_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman.png"
+    crop_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman_crop.png"
     img.save(out_path, "PNG")
-    print(f"Figura 4 refinada salva em: {out_path}")
+    img.save(crop_path, "PNG")
+    print(f"Figura 4 focada salva em: {out_path} e {crop_path}")
 
 if __name__ == "__main__":
     render_figura2()

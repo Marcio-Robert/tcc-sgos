@@ -151,10 +151,10 @@ Além disso, a camada em PHP foi testada para resiliência a falhas de rede (cas
 
 4.4 Avaliação do Desempenho Arquitetural e Validação Empírica
 
-A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a Figura 4.4.
+A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata o recorte focado na Figura 4.4.
 
-Figura 4.4 – Teste de integração e resposta JSON via Postman
-[Inserir imagem: figura4_postman.png]
+Figura 4.4 – Teste de integração da API e medição de latência via Postman
+[Inserir imagem: figura4_postman_crop.png]
 Fonte: Elaborado pelo autor (2026).
 
 Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de testes executada no artefato, demonstrando conformidade integral em todas as camadas tecnológicas.

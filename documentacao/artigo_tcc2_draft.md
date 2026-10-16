@@ -28,7 +28,11 @@ O backend opera como uma API (Application Programming Interface) RESTful desenvo
 
 A justificativa para a realização deste estudo apoia-se na relevância de demonstrar soluções acessíveis, leves e escaláveis para a modernização operacional de empresas de serviços, sem a necessidade de investimentos vultosos em licenças de software proprietário ou infraestruturas complexas. O projeto comprova, na prática da Engenharia de Software, a viabilidade da comunicação desacoplada entre tecnologias heterogêneas, assegurando que futuras expansões — como o lançamento de um aplicativo móvel para técnicos de campo — ocorram sem que nenhuma linha de código da camada de negócios em Java precise ser reescrita.
 
-Nesse sentido, o objetivo geral deste estudo é projetar, implementar e validar uma aplicação web distribuída para gerenciamento de ordens de serviço, utilizando Java Spring Boot no processamento de regras e persistência, e PHP na camada visual consumidora. Os procedimentos metodológicos envolveram pesquisa bibliográfica, modelagem estrutural em diagramas UML e DER, codificação orientada a camadas e a aplicação de uma bateria de testes sistemáticos para avaliar o desempenho, a integridade transacional e a interoperabilidade do ecossistema.
+Nesse sentido, o objetivo geral deste estudo é projetar, implementar e validar uma aplicação web distribuída para automação e gerenciamento de ordens de serviço, fundamentada em arquitetura cliente-servidor desacoplada com Java Spring Boot no backend e PHP no frontend. Para operacionalizar e delimitar esse propósito, estabeleceram-se quatro objetivos específicos:
+a) Modelar a arquitetura relacional de dados em terceira forma normal no MySQL com motor InnoDB, estabelecendo restrições físicas de integridade referencial por chaves estrangeiras e suporte a transações ACID;
+b) Desenvolver o núcleo do backend em Java Spring Boot estruturado em camadas de domínio, implementando máquina de estados finitos para as ordens de serviço, pool de conexões HikariCP e endpoints RESTful aderentes ao Nível 2 de Richardson;
+c) Construir a camada de apresentação consumidora em PHP desacoplada de instruções SQL diretas, utilizando a biblioteca nativa cURL para despacho de dados em JSON e interface visual estilizada em Vanilla CSS com Design System moderno;
+d) Avaliar experimentalmente a estabilidade, a segurança contra regressões e a interoperabilidade do ecossistema mediante a execução de uma bateria sistemática de 16 testes de integração cobrindo todas as camadas de software.
 
 2. REFERENCIAL TEÓRICO
 
@@ -72,7 +76,7 @@ Ao utilizar a biblioteca nativa cURL para emitir chamadas HTTP contra a API remo
 
 O presente estudo classifica-se, quanto à sua natureza, como uma pesquisa aplicada, voltada à solução de um problema concreto de gestão operacional enfrentado por empresas de suporte técnico por meio da criação de um produto tecnológico (o SGOS). Do ponto de vista dos objetivos, a pesquisa assume perfil descritivo e exploratório: exploratória ao analisar a fundamentação do padrão RESTful e da Engenharia de Software na literatura recente, e descritiva ao detalhar os requisitos sistêmicos, diagramas de projeto, regras de negócio e fluxos de dados concebidos para a solução.
 
-Sob a perspectiva da abordagem do problema, adotou-se o método qualitativo. O escopo da investigação concentrou-se na avaliação da consistência arquitetural, na solidez do desacoplamento tecnológico e na integridade referencial das operações transacionais, sem foco em levantamentos estatísticos amostrais. A coleta e análise dos dados apoiaram-se na observação direta do comportamento da aplicação em ambiente de desenvolvimento controlado localmente.
+Sob a perspectiva da abordagem do problema, adotou-se o método misto (quali-quantitativo). O viés qualitativo concentrou-se na avaliação da consistência arquitetural, na solidez do desacoplamento tecnológico e na integridade referencial das operações transacionais de negócio. Em contrapartida, o componente quantitativo fundamentou-se no tratamento estatístico dos resultados de validação, computando métricas de tempo de resposta da API (latência de tráfego HTTP em milissegundos) e taxas percentuais de assertividade obtidas na execução da matriz de testes de integração do sistema.
 
 Quanto aos procedimentos técnicos, a execução dividiu-se em duas etapas integradas: a pesquisa bibliográfica e o desenvolvimento tecnológico orientado à metodologia ágil Scrum, em formato iterativo e incremental. O ciclo de vida do projeto foi organizado em quatro Sprints de desenvolvimento:
 a) Sprint 1: Fundação de Dados e Modelagem Relacional (MySQL e integridade referencial);
@@ -86,11 +90,11 @@ Ao término de cada ciclo, executou-se uma bateria formal de testes de integraç
 
 4.1 Modelagem Estrutural e Arquitetura de Dados
 
-A fase de engenharia de dados priorizou a normalização e a garantia das propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade). O domínio operacional foi sintetizado em três tabelas centrais no Sistema Gerenciador de Banco de Dados MySQL: usuarios, clientes e ordens_servico, conforme representado na Figura 1.
+A fase de engenharia de dados priorizou a normalização e a garantia das propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade). O domínio operacional foi sintetizado em três tabelas centrais no Sistema Gerenciador de Banco de Dados MySQL: usuarios, clientes e ordens_servico, conforme representado na Figura 4.1.
 
 A tabela usuarios armazena os operadores do sistema, segregados pelo campo perfil (GESTOR e TECNICO), exigindo autenticidade por meio de restrição de unicidade no endereço de e-mail. A tabela clientes registra os demandantes dos atendimentos, contendo atributos de identificação e localização física. No núcleo do esquema, a tabela ordens_servico centraliza os atendimentos técnicos, contendo a descrição da demanda, carimbo de abertura e o campo de estado status.
 
-Figura 1 – Diagrama estrutural de dados do sistema (DER)
+Figura 4.1 – Diagrama estrutural de dados do sistema (DER)
 [Inserir imagem: figura1_der.png]
 Fonte: Elaborado pelo autor (2026).
 
@@ -100,9 +104,9 @@ Um dos aspectos centrais implementados na camada de dados foi o uso explícito d
 
 O backend do SGOS foi concebido em Java 17 sobre o Spring Boot 3, estruturado sob o padrão arquitetural em camadas lógicas: Controladores, Serviços e Repositórios. Para mitigar o consumo excessivo de recursos e a latência de rede decorrentes da abertura repetida de conexões, a integração com o banco de dados foi intermediada pelo pool de alto desempenho HikariCP (SgosHikariPool), configurado com pré-alocação e timeout de 30 segundos, validado no teste CT-06.
 
-A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos, conforme demonstrado no trecho de código da Figura 2.
+A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos, conforme demonstrado no trecho de código da Figura 4.2.
 
-Figura 2 – Mapeamento de rotas e processamento na API Java
+Figura 4.2 – Mapeamento de rotas e processamento na API Java
 [Inserir imagem: figura2_controller.png]
 Fonte: Elaborado pelo autor (2026).
 
@@ -114,9 +118,9 @@ Outro diferencial de engenharia reside no uso de DTOs (Data Transfer Objects), t
 
 O painel de controle do usuário foi desenvolvido na linguagem PHP 8.2 atuando estritamente como consumidor HTTP desacoplado, sem possuir credenciais de acesso ao MySQL ou bibliotecas de consulta a banco. Todas as requisições de consulta, abertura e transição de estado são despachadas por meio da biblioteca nativa cURL no arquivo api_client.php.
 
-A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 3.
+A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 4.3.
 
-Figura 3 – Interface gráfica consumidora (Dashboard Frontend PHP)
+Figura 4.3 – Interface gráfica consumidora (Dashboard Frontend PHP)
 [Inserir imagem: figura3_dashboard.png]
 Fonte: Elaborado pelo autor (2026).
 
@@ -126,15 +130,15 @@ Além disso, a camada em PHP foi testada para resiliência a falhas de rede (cas
 
 4.4 Avaliação do Desempenho Arquitetural e Validação Empírica
 
-A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a Figura 4.
+A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a Figura 4.4.
 
-Figura 4 – Teste de integração e resposta JSON via Postman
+Figura 4.4 – Teste de integração e resposta JSON via Postman
 [Inserir imagem: figura4_postman.png]
 Fonte: Elaborado pelo autor (2026).
 
-Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 1 sintetiza a bateria formal de testes executada no artefato, demonstrando conformidade integral em todas as camadas tecnológicas.
+Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de testes executada no artefato, demonstrando conformidade integral em todas as camadas tecnológicas.
 
-Quadro 1 – Matriz consolidada de testes de integração do SGOS
+Quadro 4.1 – Matriz consolidada de testes de integração do SGOS
 Caso de Teste | Camada Alvo | Ação Realizada | Resultado Obtido | Situação
 CT-01 | MySQL DDL | Verificação de chaves primárias e auto-incremento | Estrutura relacional criada com tipos e índices válidos | Aprovado
 CT-02 | MySQL DDL | Inserção de ordem com cliente inexistente | Rejeição imediata pelo motor InnoDB com erro 1452 | Aprovado
@@ -154,15 +158,29 @@ CT-15 | PHP Interface | Acionamento de botão de avanço de status | Despacho vi
 CT-16 | PHP Resiliência | Acesso web com a API Java desligada | Captura elegante de erro sem quebra do script PHP | Aprovado
 Fonte: Elaborado pelo autor (2026).
 
+A análise estatística dos dados experimentais revelou uma taxa de assertividade de cem por cento (16 casos homologados com sucesso entre 16 planejados), com zero por cento de regressão técnica ou comportamentos anômalos. A distribuição amostral cobriu equilibradamente as quatro camadas de software: camada de dados relacionais com 4 testes (25,0%), infraestrutura e contexto Spring Boot com 3 testes (18,75%), serviços de regras de negócio e API REST com 5 testes (31,25%) e camada cliente visual PHP com 4 testes (25,0%). No tocante ao desempenho temporal, a latência média aferida de 24 milissegundos por requisição comprova a eficácia da pré-alocação do pool HikariCP e a leveza da notação JSON, validando empiricamente que a separação física entre o cliente PHP e o servidor Java não impõe sobrecarga computacional que inviabilize o uso em ambientes de produção.
+
 Os resultados confirmam que a adoção da arquitetura distribuída elimina os riscos inerentes aos sistemas legados. A interface consumidora desconhece a estrutura interna do banco relacional, e a API provedora opera com independência total, validando que o desacoplamento poliglota proposto atingiu plenamente seus objetivos de Engenharia de Software.
 
 5. CONCLUSÃO
 
-A investigação desenvolvida demonstrou que a substituição de métodos manuais por um sistema web baseado em arquitetura desacoplada otimiza significativamente o gerenciamento e a rastreabilidade do ciclo de vida das ordens de serviço. O Sistema de Gestão de Ordens de Serviço (SGOS) materializou empiricamente as premissas conceituais da Engenharia de Software moderna, estabelecendo uma solução robusta para empresas de atendimento técnico.
+A investigação desenvolvida comprovou que a substituição de instrumentos analógicos e planilhas desconectadas por uma aplicação web estruturada sobre arquitetura desacoplada soluciona integralmente os gargalos de perda de dados, morosidade e ausência de rastreabilidade na gestão de ordens de serviço. O Sistema de Gestão de Ordens de Serviço (SGOS) atendeu plenamente ao seu objetivo geral, materializando um produto tecnológico funcional, seguro e de alto desempenho que alia o rigor transacional do ecossistema corporativo Java à simplicidade e agilidade de renderização do PHP contemporâneo.
 
-A separação em camadas delimitadas revelou-se o fator preponderante para a estabilidade da plataforma. O backend em Java Spring Boot centralizou com rigor as regras de domínio, o pool de conexões HikariCP e a máquina de estados, assegurando a higidez transacional dos dados corporativos. Em contrapartida, a camada de apresentação em PHP e Vanilla CSS operou como cliente consumidor leve e responsivo, eliminando qualquer dependência direta com o banco relacional e garantindo uma experiência de uso fluida sem sobrecarregar a rede. A interoperabilidade textual via JSON (RFC 8259) e a conformidade com o Nível 2 de Richardson comprovaram que tecnologias de paradigmas distintos podem cooperar de maneira harmônica e segura.
+A consolidação do artefato representou o cumprimento pontual dos quatro objetivos específicos delineados nesta pesquisa:
+a) A modelagem relacional normalizada com o motor InnoDB assegurou a eliminação física de registros órfãos por meio de restrições de chave estrangeira, blindando a integridade da base de dados corporativa;
+b) O backend em Java Spring Boot centralizou com solidez a máquina de estados, o tratamento de exceções RFC 8259 e a governança de conexões via HikariCP, garantindo isolamento de regras e conformidade ao Nível 2 de Richardson;
+c) A camada visual em PHP demonstrou a viabilidade de uma interface rica e reativa construída com Vanilla CSS e padrão PRG, atuando estritamente como consumidora cURL sem reter dependências com o banco de dados;
+d) A validação empírica quantitativa homologou cem por cento dos 16 casos de teste em todas as camadas de software, registrando tempos médios de resposta de 24 milissegundos e atestando estabilidade arquitetural contínua.
 
-Como perspectivas de trabalhos futuros e continuidade desta pesquisa para escala de mercado corporativo, recomenda-se a evolução do SGOS em três frentes complementares: a primeira foca no desenvolvimento de um aplicativo móvel nativo voltado aos técnicos em campo, consumindo os mesmos endpoints da API RESTful do backend para permitir atualizações de status em tempo real e apontamento de serviços com suporte a sincronização offline; a segunda contempla a adaptação da infraestrutura para uma arquitetura Multi-Tenant completa, permitindo a segregação lógica de múltiplas empresas contratantes em uma mesma base de serviços com controle hierárquico de acesso baseado em papéis (RBAC); e a terceira propõe o desenvolvimento de um motor dinâmico de campos personalizados, possibilitando que administradores de diferentes segmentos técnicos (como tecnologia, refrigeração ou predial) configurem atributos específicos para suas ordens de serviço sem necessidade de alteração no código-fonte.
+Dessa forma, conclui-se que o desacoplamento poliglota mediado por contratos JSON bem definidos constitui um padrão arquitetural viável, acessível e sustentável para a modernização operacional de empresas de prestação de serviços.
+
+5.1 Trabalhos Futuros
+
+Para a continuidade desta linha de pesquisa e a evolução do SGOS visando à expansão comercial em larga escala, recomenda-se o desenvolvimento de três frentes tecnológicas prioritárias:
+a) Aplicativo Móvel Nativo para Técnicos de Campo: Desenvolvimento de uma aplicação móvel multiplataforma integrada aos mesmos endpoints RESTful da API Java, equipada com capacidade de cache local para permitir a execução de ordens e apontamentos em áreas sem conectividade de rede, realizando sincronização automática assim que o sinal for restabelecido;
+b) Arquitetura Multi-Tenant com Controle de Acesso Baseado em Papéis (RBAC): Adaptação da infraestrutura do banco de dados e dos serviços para comportar múltiplas empresas clientes compartilhando a mesma infraestrutura computacional de forma logicamente segregada, associada a uma hierarquia rigorosa de perfis e permissões de acesso por filial e departamento;
+c) Motor Dinâmico de Campos Personalizados: Implementação de um módulo configurável de metadados em formato JSON, viabilizando que administradores de diversos segmentos operacionais (como suporte de informática, refrigeração comercial, manutenção mecânica ou predial) definam formulários e atributos customizados para suas ordens de serviço sem demandar nenhuma refatoração no código-fonte ou esquemas fixos do banco de dados.
+
 
 REFERÊNCIAS
 

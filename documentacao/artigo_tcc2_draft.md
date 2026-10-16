@@ -104,10 +104,31 @@ Na camada de dados, configurou-se o motor de armazenamento InnoDB com restriçõ
 
 O backend do SGOS foi concebido em Java 17 sobre o Spring Boot 3, estruturado sob o padrão arquitetural em camadas lógicas: Controladores, Serviços e Repositórios. Para mitigar o consumo excessivo de recursos e a latência de rede decorrentes da abertura repetida de conexões, a integração com o banco de dados foi intermediada pelo pool de alto desempenho HikariCP (SgosHikariPool), configurado com pré-alocação e timeout de 30 segundos, validado no teste CT-06.
 
-A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos, conforme demonstrado no trecho de código da Figura 4.2.
+A estrutura orientada a objetos das entidades de domínio e suas associações mapeadas pelo Spring Data JPA é apresentada no diagrama de classes da Figura 4.2.
 
-Figura 4.2 – Mapeamento de rotas e processamento na API Java
-[Inserir imagem: figura2_controller.png]
+Figura 4.2 – Diagrama de classes UML do modelo de domínio backend
+[Inserir imagem: figura2_uml_classes.png]
+Fonte: Elaborado pelo autor (2026).
+
+A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos. O padrão de implementação das rotas e a injeção dos serviços de domínio são sintetizados no Código 4.1.
+
+Código 4.1 – Mapeamento de rotas e processamento de status na API Java
+@RestController
+@RequestMapping("/api/ordens")
+@CrossOrigin(origins = "http://localhost:8000")
+public class OrdemServicoController {
+    private final OrdemServicoService service;
+
+    @PostMapping
+    public ResponseEntity<OrdemServicoResponseDTO> criar(@RequestBody @Valid OrdemServicoRequestDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto));
+    }
+
+    @PutMapping("/{id}/status")
+    public ResponseEntity<OrdemServicoResponseDTO> atualizarStatus(@PathVariable Integer id, @RequestBody StatusUpdateDTO dto) {
+        return ResponseEntity.ok(service.atualizarStatus(id, dto.getStatus()));
+    }
+}
 Fonte: Elaborado pelo autor (2026).
 
 A camada de negócios implementada em OrdemServicoService governa a máquina de estados do sistema: novas ordens são criadas compulsoriamente com o estado ABERTA; a transição para EM_ANDAMENTO valida a disponibilidade do técnico; e chamados finalizados sob os estados CONCLUIDA ou CANCELADA tornam-se imutáveis contra edições arbitrárias, prevenindo alterações indevidas pós-atendimento.
@@ -118,10 +139,10 @@ Para proteger o modelo de domínio e evitar vulnerabilidades como a atribuição
 
 O painel de controle do usuário foi desenvolvido na linguagem PHP 8.2 atuando estritamente como consumidor HTTP desacoplado, sem possuir credenciais de acesso ao MySQL ou bibliotecas de consulta a banco. Todas as requisições de consulta, abertura e transição de estado são despachadas por meio da biblioteca nativa cURL no arquivo api_client.php.
 
-A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 4.3.
+A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 4.3, evidenciando o recorte focado dos cartões de métricas (KPIs) e da listagem operacional com seus respectivos badges de status e botões de fluxo.
 
-Figura 4.3 – Interface gráfica consumidora (Dashboard Frontend PHP)
-[Inserir imagem: figura3_dashboard.png]
+Figura 4.3 – Interface gráfica consumidora (Recorte focado do Dashboard PHP)
+[Inserir imagem: figura3_dashboard_crop.png]
 Fonte: Elaborado pelo autor (2026).
 
 O fluxo de interação web implementa o padrão arquitetural PRG (Post-Redirect-Get). Quando o operador submete a abertura de uma nova ordem de serviço pelo formulário, o PHP despacha uma requisição POST com JSON para a API Java, recebe a confirmação 201 Created e redireciona a página para a listagem principal injetando um alerta de sucesso na sessão. Essa abordagem elimina o problema recorrente em aplicações tradicionais no qual a atualização da página (F5) provoca o reenvio acidental de dados e a duplicação de ordens.

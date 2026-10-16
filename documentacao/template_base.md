@@ -31,9 +31,23 @@ nuances.
 Escolher o melhor tipo de pesquisa para o desenvolvimento do artigo.
 
 4. Resultados e Discussão
-Ainda não foi explicado esta etapa
+- resultados e discursões devem estar concatenados com os objetivos.
+- o que foi falado nos objetivos da introdução, devem ser apresentados nos resultados e discursões. 
+- na metodologia não se discute nada. apenas deve ser descrito a etapa metodológica. sem o porque de nada.
+
+ele resumiu em 3:
+1 - fechamento dos objetivos com resultados e discursão
+2 - tratamento estatísticos para validar resultados
+3 - pode fundamentar se quiser para justificar uma discursão
+
+- sobre tabelas, melhor pratica de numeração é numerando de acordo com o capitulo. 
+- sem necessidade de detalhar fonte de imagens feitas por mim mesmo
 
 5. Conclusões
-Ainda não foi explicado esta etapa
+- levar em consideração os objetivos específicos.
+- dica do professor: "amarrem os resultados e discursões aos objetivos específicos e faça a conclusão de acordo com esses objetivos"
+- separar em subtópicos os trabalhos futuros da conclusão de fato (se tiver)
+- na conclusão a banca não "Bota Banca" se tiver tudo 'amarrado' de acordo com a dica do professor.
 
 REFERÊNCIAS
+

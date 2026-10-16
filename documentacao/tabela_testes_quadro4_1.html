@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quadro 4.1 - Matriz de Testes de Integração (Pronto para Word/Docs)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 30px 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 22px;
+      color: #1e293b;
+      margin-top: 0;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+    .alert-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 24px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1e40af;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: background 0.2s;
+    }
+    .btn-copy:hover {
+      background: #1d4ed8;
+    }
+    .caption-title {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #000;
+    }
+    .source-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      margin-top: 6px;
+      color: #000;
+    }
+    
+    /* ESTILO ABNT DO QUADRO (Bordas fechadas em todas as celulas) */
+    table.abnt-quadro {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      color: #000000;
+      background-color: #ffffff;
+      margin-bottom: 4px;
+    }
+    table.abnt-quadro th,
+    table.abnt-quadro td {
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      vertical-align: middle;
+    }
+    table.abnt-quadro th {
+      background-color: #f2f2f2;
+      font-weight: bold;
+      text-align: center;
+    }
+    table.abnt-quadro td.center {
+      text-align: center;
+    }
+    table.abnt-quadro td.bold {
+      font-weight: bold;
+    }
+
+    .section-divider {
+      margin: 40px 0;
+      border-top: 2px dashed #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Quadro 4.1 – Formatação ABNT Pronta para Copiar e Colar</h1>
+  
+  <div class="alert-box">
+    <strong>Dica ABNT (IBGE / NBR 14724):</strong> Esta estrutura é tecnicamente um <strong>Quadro</strong> (e não Tabela) porque contém dados qualitativos e descritivos em texto, devendo possuir <strong>todas as bordas fechadas</strong>. Selecione a tabela com o mouse ou use o botão para copiar e colar diretamente no Word ou Google Docs mantendo a formatação completa.
+  </div>
+
+  <!-- OPÇÃO 1: VERSÃO CONSOLIDADA -->
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="font-size: 16px; margin: 0; color: #334155;">Opção 1: Versão Sintética por Camadas (Altamente Recomendada para Artigo)</h2>
+    <button class="btn-copy" onclick="copyTable('tabela-sintetica', 'Quadro Sintético')">Copiar Tabela Sintética</button>
+  </div>
+  <p style="font-size: 13px; color: #64748b; margin-top: 4px; margin-bottom: 12px;">
+    Condensa os 16 testes nas 4 camadas fundamentais da arquitetura. Ocupa apenas meia página, ideal para artigos com limite de páginas.
+  </p>
+
+  <div id="tabela-sintetica-wrapper">
+    <div class="caption-title">Quadro 4.1 – Síntese da bateria de testes de integração por camada arquitetural</div>
+    <table id="tabela-sintetica" class="abnt-quadro">
+      <thead>
+        <tr>
+          <th style="width: 14%;">Camada Alvo</th>
+          <th style="width: 12%;">Bateria</th>
+          <th style="width: 32%;">Escopo e Objetivos da Validação</th>
+          <th style="width: 32%;">Resultados Obtidos e Evidências</th>
+          <th style="width: 10%;">Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="bold">Camada Relacional (MySQL)</td>
+          <td class="center">CT-01 a CT-04 (4 testes)</td>
+          <td>DDL de integridade referencial, foreign keys estritas, carga inicial (DML) e acentuação gráfica UTF-8.</td>
+          <td>Bloqueio de orfandade com erro 1452, persistência de registros de teste e collation utf8mb4 íntegro.</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="bold">Infraestrutura Backend (Spring Boot)</td>
+          <td class="center">CT-05 a CT-07 (3 testes)</td>
+          <td>Bootstrapping do framework, inicialização do pool HikariCP e mapeamento relacional JPA/Hibernate.</td>
+          <td>Inicialização em 4.2s na porta 8080, conexão pool SgosHikariPool ativa e navegação de chaves sem falhas.</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="bold">Regras de Negócio e API REST (Java)</td>
+          <td class="center">CT-08 a CT-12 (5 testes)</td>
+          <td>Contratos JSON (GET/POST/PUT), máquina de transição de estados da OS, tratamento global RFC 8259 e CORS.</td>
+          <td>Respostas 200/201, transições estritas respeitadas, captura de dados inválidos em 400 Bad Request e CORS ativo.</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="bold">Apresentação Web e Resiliência (PHP)</td>
+          <td class="center">CT-13 a CT-16 (4 testes)</td>
+          <td>Consumo de rotas via cURL, abertura de chamado PRG, atualização dinâmica de status e tolerância à falha de rede.</td>
+          <td>Renderização dos KPIs, prevenção de duplicidade por F5, atualização de badges e tolerância a backend offline.</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="source-text">Fonte: Elaborado pelo autor (2026).</div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- OPÇÃO 2: VERSÃO COMPLETA (16 LINHAS) -->
+  <div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="font-size: 16px; margin: 0; color: #334155;">Opção 2: Versão Completa (16 Casos de Teste Detalhados)</h2>
+    <button class="btn-copy" onclick="copyTable('tabela-completa', 'Quadro Completo')">Copiar Quadro Completo</button>
+  </div>
+  <p style="font-size: 13px; color: #64748b; margin-top: 4px; margin-bottom: 12px;">
+    Exibe cada caso de teste individualmente (CT-01 a CT-16). Excelente para compor o corpo do artigo ou a seção de Apêndice.
+  </p>
+
+  <div id="tabela-completa-wrapper">
+    <div class="caption-title">Quadro 4.1 – Matriz consolidada de testes de integração do SGOS</div>
+    <table id="tabela-completa" class="abnt-quadro">
+      <thead>
+        <tr>
+          <th style="width: 10%;">Caso de Teste</th>
+          <th style="width: 16%;">Camada Alvo</th>
+          <th style="width: 32%;">Ação Realizada</th>
+          <th style="width: 32%;">Resultado Obtido</th>
+          <th style="width: 10%;">Situação</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="center bold">CT-01</td>
+          <td>MySQL DDL</td>
+          <td>Verificação de chaves primárias e auto-incremento</td>
+          <td>Estrutura relacional criada com tipos e índices válidos</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-02</td>
+          <td>MySQL DDL</td>
+          <td>Inserção de ordem com cliente inexistente</td>
+          <td>Rejeição imediata pelo motor InnoDB com erro 1452</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-03</td>
+          <td>MySQL DML</td>
+          <td>Carga inicial e contagem de registros</td>
+          <td>Persistência de 3 usuários, 3 clientes e 5 ordens em 4 estados</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-04</td>
+          <td>MySQL Collation</td>
+          <td>Consulta a textos com acentuação gráfica</td>
+          <td>Retorno sem caracteres corrompidos em utf8mb4</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-05</td>
+          <td>Spring Boot</td>
+          <td>Bootstrapping do contexto da aplicação</td>
+          <td>Inicialização em 4.2 segundos na porta 8080</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-06</td>
+          <td>HikariCP</td>
+          <td>Conexão automática com o banco via JDBC</td>
+          <td>Pool SgosHikariPool ativo e conectado sem falhas</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-07</td>
+          <td>JPA/Hibernate</td>
+          <td>Consultas derivadas e navegação de chaves</td>
+          <td>Leitura de ordens e resolução de relacionamentos com sucesso</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-08</td>
+          <td>Controller REST</td>
+          <td>Disparo de GET em /api/ordens</td>
+          <td>Resposta 200 OK com array JSON de objetos aninhados</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-09</td>
+          <td>Controller REST</td>
+          <td>Disparo de POST em /api/ordens com JSON</td>
+          <td>Resposta 201 Created com chave gerada e persistida</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-10</td>
+          <td>Service REST</td>
+          <td>Disparo de PUT para alteração de status</td>
+          <td>Resposta 200 OK com respeito à máquina de estados</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-11</td>
+          <td>ExceptionHandler</td>
+          <td>Envio de status inexistente ou ID inválido</td>
+          <td>Resposta 400 Bad Request com payload padronizado RFC 8259</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-12</td>
+          <td>WebConfig</td>
+          <td>Requisição com cabeçalho de origem externa</td>
+          <td>Retorno de Access-Control-Allow-Origin ativo para CORS</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-13</td>
+          <td>PHP Dashboard</td>
+          <td>Acesso à rota web index.php</td>
+          <td>Renderização de KPIs e tabela com dados consumidos via cURL</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-14</td>
+          <td>PHP Formulário</td>
+          <td>Abertura de chamado pela interface gráfica</td>
+          <td>Despacho via cURL POST, criação da OS e atualização de tela</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-15</td>
+          <td>PHP Interface</td>
+          <td>Acionamento de botão de avanço de status</td>
+          <td>Despacho via cURL PUT e atualização dinâmica do badge na UI</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+        <tr>
+          <td class="center bold">CT-16</td>
+          <td>PHP Resiliência</td>
+          <td>Acesso web com a API Java desligada</td>
+          <td>Captura elegante de erro sem quebra do script PHP</td>
+          <td class="center bold">Aprovado</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="source-text">Fonte: Elaborado pelo autor (2026).</div>
+  </div>
+
+</div>
+
+<script>
+function copyTable(tableId, titleName) {
+  const table = document.getElementById(tableId);
+  const range = document.createRange();
+  range.selectNode(table);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+  try {
+    document.execCommand('copy');
+    alert(titleName + ' copiado com sucesso! Agora basta dar Ctrl+V no Word ou Google Docs.');
+  } catch (err) {
+    alert('Não foi possível copiar automaticamente. Selecione a tabela com o mouse e aperte Ctrl+C.');
+  }
+  window.getSelection().removeAllRanges();
+}
+</script>
+
+</body>
+</html>

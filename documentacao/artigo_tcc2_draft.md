@@ -157,26 +157,14 @@ Figura 4.4 – Teste de integração da API e medição de latência via Postman
 [Inserir imagem: figura4_postman_crop.png]
 Fonte: Elaborado pelo autor (2026).
 
-Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de testes executada no artefato, demonstrando conformidade integral em todas as camadas tecnológicas.
+Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de 16 testes de integração executada no artefato, agrupada de acordo com as quatro camadas fundamentais da arquitetura.
 
-Quadro 4.1 – Matriz consolidada de testes de integração do SGOS
-Caso de Teste | Camada Alvo | Ação Realizada | Resultado Obtido | Situação
-CT-01 | MySQL DDL | Verificação de chaves primárias e auto-incremento | Estrutura relacional criada com tipos e índices válidos | Aprovado
-CT-02 | MySQL DDL | Inserção de ordem com cliente inexistente | Rejeição imediata pelo motor InnoDB com erro 1452 | Aprovado
-CT-03 | MySQL DML | Carga inicial e contagem de registros | Persistência de 3 usuários, 3 clientes e 5 ordens em 4 estados | Aprovado
-CT-04 | MySQL Collation | Consulta a textos com acentuação gráfica | Retorno sem caracteres corrompidos em utf8mb4 | Aprovado
-CT-05 | Spring Boot | Bootstrapping do contexto da aplicação | Inicialização em 4.2 segundos na porta 8080 | Aprovado
-CT-06 | HikariCP | Conexão automática com o banco via JDBC | Pool SgosHikariPool ativo e conectado sem falhas | Aprovado
-CT-07 | JPA/Hibernate | Consultas derivadas e navegação de chaves | Leitura de ordens e resolução de relacionamentos com sucesso | Aprovado
-CT-08 | Controller REST | Disparo de GET em /api/ordens | Resposta 200 OK com array JSON de objetos aninhados | Aprovado
-CT-09 | Controller REST | Disparo de POST em /api/ordens com JSON | Resposta 201 Created com chave gerada e persistida | Aprovado
-CT-10 | Service REST | Disparo de PUT para alteração de status | Resposta 200 OK com respeito à máquina de estados | Aprovado
-CT-11 | ExceptionHandler | Envio de status inexistente ou ID inválido | Resposta 400 Bad Request com payload padronizado RFC 8259 | Aprovado
-CT-12 | WebConfig | Requisição com cabeçalho de origem externa | Retorno de Access-Control-Allow-Origin ativo para CORS | Aprovado
-CT-13 | PHP Dashboard | Acesso à rota web index.php | Renderização de KPIs e tabela com dados consumidos via cURL | Aprovado
-CT-14 | PHP Formulário | Abertura de chamado pela interface gráfica | Despacho via cURL POST, criação da OS e atualização de tela | Aprovado
-CT-15 | PHP Interface | Acionamento de botão de avanço de status | Despacho via cURL PUT e atualização dinâmica do badge na UI | Aprovado
-CT-16 | PHP Resiliência | Acesso web com a API Java desligada | Captura elegante de erro sem quebra do script PHP | Aprovado
+Quadro 4.1 – Síntese da bateria de testes de integração por camada arquitetural
+Camada Alvo | Bateria | Escopo e Objetivos da Validação | Resultados Obtidos e Evidências | Situação
+Camada Relacional (MySQL) | CT-01 a CT-04 (4 testes) | DDL de integridade referencial, foreign keys estritas, carga inicial (DML) e acentuação gráfica UTF-8 | Bloqueio de orfandade com erro 1452, persistência de registros e collation utf8mb4 íntegro | Aprovado
+Infraestrutura Backend (Spring Boot) | CT-05 a CT-07 (3 testes) | Bootstrapping do framework, inicialização do pool HikariCP e mapeamento relacional JPA/Hibernate | Inicialização em 4.2 segundos na porta 8080, pool SgosHikariPool ativo e navegação de chaves sem falhas | Aprovado
+Regras de Negócio e API REST (Java) | CT-08 a CT-12 (5 testes) | Contratos JSON (GET, POST e PUT), máquina de transição de estados da OS, tratamento global RFC 8259 e CORS | Respostas 200 e 201, transições estritas respeitadas, captura de dados inválidos em 400 Bad Request e CORS ativo | Aprovado
+Apresentação Web e Resiliência (PHP) | CT-13 a CT-16 (4 testes) | Consumo de rotas via cURL, abertura de chamado PRG, atualização dinâmica de status e tolerância a falha de rede | Renderização dos KPIs, prevenção de duplicidade por F5, atualização de badges e tolerância a backend offline | Aprovado
 Fonte: Elaborado pelo autor (2026).
 
 A análise estatística dos testes registrou taxa de assertividade de 100% (16 casos homologados com sucesso entre os 16 planejados, sem ocorrência de falhas ou regressões). A distribuição dos testes cobriu as quatro camadas da arquitetura: camada de dados relacionais (4 testes, representando 25,0%), infraestrutura Spring Boot (3 testes, 18,75%), regras de negócio e API REST (5 testes, 31,25%) e interface consumidora PHP (4 testes, 25,0%). Em relação ao tempo de resposta, a latência média de 24 milissegundos nas requisições da API comprova a agilidade do pool de conexões HikariCP e a eficiência da notação JSON, atestando que o desacoplamento físico entre o frontend PHP e o backend Java opera com alto rendimento sem gerar gargalos perceptíveis.

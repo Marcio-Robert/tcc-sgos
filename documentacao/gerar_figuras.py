@@ -99,91 +99,103 @@ def render_figura2():
 
 def render_figura4():
     width = 1100
-    height = 540
-    bg_color = (13, 17, 23)
-    card_bg = (24, 26, 31)
-    border_color = (48, 54, 61)
-    header_bg = (33, 37, 43)
+    height = 560
+    bg_color = (255, 255, 255)       # Fundo branco puro
+    card_bg = (255, 255, 255)        # Card branco
+    border_color = (203, 213, 225)   # Slate 300
+    header_bg = (241, 245, 249)      # Slate 100
 
     img = Image.new("RGBA", (width, height), bg_color)
     draw = ImageDraw.Draw(img)
 
-    mx = 30
-    my = 25
+    mx = 25
+    my = 20
     cw = width - 2 * mx
     ch = height - 2 * my
 
-    draw.rounded_rectangle([mx, my, mx + cw, my + ch], radius=10, fill=card_bg, outline=border_color, width=1)
+    # Window Card (Borda e cantos arredondados)
+    draw.rounded_rectangle([mx, my, mx + cw, my + ch], radius=10, fill=card_bg, outline=border_color, width=2)
 
     # Window Header
     draw.rounded_rectangle([mx, my, mx + cw, my + 44], radius=10, fill=header_bg)
     draw.rectangle([mx, my + 30, mx + cw, my + 44], fill=header_bg)
     draw.line([mx, my + 44, mx + cw, my + 44], fill=border_color, width=1)
 
+    # Window Dots (Bolinhas do sistema operacional)
     draw.ellipse([mx + 16, my + 16, mx + 28, my + 28], fill=(255, 95, 86))
     draw.ellipse([mx + 36, my + 16, mx + 48, my + 28], fill=(255, 189, 46))
     draw.ellipse([mx + 56, my + 16, mx + 68, my + 28], fill=(39, 201, 63))
 
-    font_code, font_bold, font_ui, font_ui_bold = get_fonts()
+    font_code = ImageFont.truetype("C:/Windows/Fonts/consola.ttf", 17)
+    font_bold = ImageFont.truetype("C:/Windows/Fonts/consolab.ttf", 18)
+    font_ui = ImageFont.truetype("C:/Windows/Fonts/arial.ttf", 15)
+    font_ui_bold = ImageFont.truetype("C:/Windows/Fonts/arialbd.ttf", 15)
 
-    draw.text((mx + 90, my + 13), "Postman - SGOS REST API Simulation Environment (Interoperability Test)", fill=(171, 178, 191), font=font_ui)
+    draw.text((mx + 90, my + 12), "Postman - Simulacao e Validacao da API SGOS (GET /api/ordens)", fill=(71, 85, 105), font=font_ui_bold)
 
     # Tab Bar
     tab_y = my + 45
-    draw.rectangle([mx, tab_y, mx + cw, tab_y + 36], fill=(30, 34, 42))
-    draw.line([mx, tab_y + 36, mx + cw, tab_y + 36], fill=border_color, width=1)
+    draw.rectangle([mx, tab_y, mx + cw, tab_y + 40], fill=(248, 250, 252))
+    draw.line([mx, tab_y + 40, mx + cw, tab_y + 40], fill=border_color, width=1)
+    
     # Active Tab
-    draw.rectangle([mx + 15, tab_y + 4, mx + 240, tab_y + 36], fill=card_bg)
-    draw.rectangle([mx + 15, tab_y + 4, mx + 240, tab_y + 6], fill=(255, 108, 55)) # Orange Postman accent
-    draw.text((mx + 25, tab_y + 12), "GET", fill=(12, 187, 82), font=font_bold)
-    draw.text((mx + 65, tab_y + 12), "Listar Ordens de Servico", fill=(205, 214, 244), font=font_ui)
+    draw.rectangle([mx + 15, tab_y + 4, mx + 260, tab_y + 40], fill=(255, 255, 255))
+    draw.rectangle([mx + 15, tab_y + 4, mx + 260, tab_y + 7], fill=(255, 108, 55)) # Orange Postman accent
+    draw.text((mx + 25, tab_y + 13), "GET", fill=(21, 128, 61), font=font_bold)
+    draw.text((mx + 70, tab_y + 13), "Listar Ordens de Servico", fill=(30, 41, 59), font=font_ui_bold)
 
     # URL Bar
-    ub_y = tab_y + 48
-    draw.rounded_rectangle([mx + 20, ub_y, mx + 100, ub_y + 38], radius=6, fill=(33, 37, 43), outline=(75, 82, 99))
-    draw.text((mx + 38, ub_y + 10), "GET", fill=(12, 187, 82), font=font_bold)
+    ub_y = tab_y + 52
+    draw.rounded_rectangle([mx + 20, ub_y, mx + 110, ub_y + 44], radius=6, fill=(241, 245, 249), outline=(203, 213, 225))
+    draw.text((mx + 42, ub_y + 11), "GET", fill=(21, 128, 61), font=font_bold)
 
-    draw.rounded_rectangle([mx + 110, ub_y, mx + cw - 130, ub_y + 38], radius=6, fill=(33, 37, 43), outline=(75, 82, 99))
-    draw.text((mx + 125, ub_y + 10), "http://localhost:8080/api/ordens", fill=(220, 223, 228), font=font_code)
+    draw.rounded_rectangle([mx + 120, ub_y, mx + cw - 140, ub_y + 44], radius=6, fill=(255, 255, 255), outline=(203, 213, 225))
+    draw.text((mx + 135, ub_y + 11), "http://localhost:8080/api/ordens", fill=(15, 23, 42), font=font_code)
 
-    draw.rounded_rectangle([mx + cw - 120, ub_y, mx + cw - 20, ub_y + 38], radius=6, fill=(9, 123, 237))
-    draw.text((mx + cw - 90, ub_y + 10), "Send", fill=(255, 255, 255), font=font_ui_bold)
+    draw.rounded_rectangle([mx + cw - 130, ub_y, mx + cw - 20, ub_y + 44], radius=6, fill=(37, 99, 235))
+    draw.text((mx + cw - 95, ub_y + 12), "Send", fill=(255, 255, 255), font=font_ui_bold)
 
     # Response Header
-    rb_y = ub_y + 52
-    draw.rectangle([mx + 20, rb_y, mx + cw - 20, rb_y + 38], fill=(30, 34, 42))
-    draw.line([mx + 20, rb_y + 38, mx + cw - 20, rb_y + 38], fill=border_color, width=1)
+    rb_y = ub_y + 58
+    draw.rectangle([mx + 20, rb_y, mx + cw - 20, rb_y + 42], fill=(248, 250, 252))
+    draw.line([mx + 20, rb_y + 42, mx + cw - 20, rb_y + 42], fill=border_color, width=1)
 
-    draw.text((mx + 35, rb_y + 10), "Body     Cookies     Headers (8)     Test Results", fill=(171, 178, 191), font=font_ui)
-    draw.text((mx + cw - 360, rb_y + 10), "Status: 200 OK", fill=(12, 187, 82), font=font_bold)
-    draw.text((mx + cw - 210, rb_y + 10), "Time: 24 ms", fill=(152, 195, 121), font=font_ui)
-    draw.text((mx + cw - 110, rb_y + 10), "Size: 1.84 KB", fill=(152, 195, 121), font=font_ui)
+    draw.text((mx + 35, rb_y + 11), "Body       Cookies       Headers (8)       Test Results", fill=(100, 116, 139), font=font_ui)
 
-    # JSON Body
+    # Badges de desempenho em destaque
+    draw.rounded_rectangle([mx + cw - 380, rb_y + 7, mx + cw - 260, rb_y + 35], radius=4, fill=(220, 252, 231))
+    draw.text((mx + cw - 370, rb_y + 11), "Status: 200 OK", fill=(21, 128, 61), font=font_ui_bold)
+
+    draw.rounded_rectangle([mx + cw - 250, rb_y + 7, mx + cw - 150, rb_y + 35], radius=4, fill=(219, 234, 254))
+    draw.text((mx + cw - 240, rb_y + 11), "Time: 24 ms", fill=(29, 78, 216), font=font_ui_bold)
+
+    draw.rounded_rectangle([mx + cw - 140, rb_y + 7, mx + cw - 30, rb_y + 35], radius=4, fill=(241, 245, 249))
+    draw.text((mx + cw - 130, rb_y + 11), "Size: 1.84 KB", fill=(71, 85, 105), font=font_ui)
+
+    # JSON Body (Fonte ampliada, alto contraste e texto enxuto)
     json_lines = [
-        "[",
-        "  {",
-        "    \"id\": 1,",
-        "    \"descricao\": \"Manutencao preventiva no servidor de arquivos principal (RAID 5)\",",
-        "    \"dataAbertura\": \"2026-10-10T09:30:00\",",
-        "    \"status\": \"EM_ANDAMENTO\",",
-        "    \"cliente\": { \"id\": 1, \"nome\": \"Tech Solutions Informatica Ltda\", \"telefone\": \"(11) 98765-4321\" },",
-        "    \"tecnico\": { \"id\": 2, \"nome\": \"Lucas Oliveira (Tecnico)\", \"perfil\": \"TECNICO\" }",
-        "  },",
-        "  { \"id\": 2, \"descricao\": \"Reparo emergencial no nobreak da sala de servidores\", \"status\": \"EM_ANDAMENTO\", ... }",
-        "]"
+        ("[", (15, 23, 42)),
+        ("  {", (15, 23, 42)),
+        ("    \"id\": 1,", (3, 105, 161)),
+        ("    \"descricao\": \"Manutencao preventiva no servidor (RAID 5)\",", (15, 23, 42)),
+        ("    \"dataAbertura\": \"2026-10-10T09:30:00\",", (15, 23, 42)),
+        ("    \"status\": \"EM_ANDAMENTO\",", (21, 128, 61)),
+        ("    \"cliente\": { \"id\": 1, \"nome\": \"Tech Solutions Informatica\" },", (71, 85, 105)),
+        ("    \"tecnico\": { \"id\": 2, \"nome\": \"Lucas Oliveira (Tecnico)\" }", (71, 85, 105)),
+        ("  }", (15, 23, 42)),
+        ("]", (15, 23, 42))
     ]
 
-    jy = rb_y + 50
-    for line in json_lines:
-        draw.text((mx + 35, jy), line, fill=(205, 214, 244), font=font_code)
-        jy += 21
+    jy = rb_y + 52
+    for line_text, color in json_lines:
+        draw.text((mx + 35, jy), line_text, fill=color, font=font_code)
+        jy += 23
 
     out_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman.png"
     crop_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman_crop.png"
     img.save(out_path, "PNG")
     img.save(crop_path, "PNG")
-    print(f"Figura 4 focada salva em: {out_path} e {crop_path}")
+    print(f"Figura 4 (Fundo Branco, Fonte Ampliada) salva em: {out_path} e {crop_path}")
 
 if __name__ == "__main__":
     render_figura2()

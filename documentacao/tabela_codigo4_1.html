@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Código 4.1 - Formatação em Tabela com Linhas (Pronto para Word/Docs)</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 30px 20px;
+      margin: 0;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 {
+      font-size: 20px;
+      color: #1e293b;
+      margin-top: 0;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+    .alert-box {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 12px 16px;
+      border-radius: 6px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #1e40af;
+    }
+    .btn-copy {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 16px;
+      transition: background 0.2s;
+    }
+    .btn-copy:hover {
+      background: #1d4ed8;
+    }
+    .caption-title {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 12pt;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #000;
+    }
+    .source-text {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 10pt;
+      margin-top: 6px;
+      color: #000;
+    }
+    
+    /* ESTILO DA TABELA DE CODIGO (Bordas finas ABNT e fonte mono) */
+    table.code-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 9.5pt;
+      color: #0f172a;
+      background-color: #ffffff;
+      margin-bottom: 4px;
+    }
+    table.code-table th,
+    table.code-table td {
+      border: 1px solid #000000;
+      padding: 4px 8px;
+      vertical-align: middle;
+    }
+    table.code-table th {
+      background-color: #f2f2f2;
+      font-family: "Times New Roman", Times, serif;
+      font-weight: bold;
+      text-align: center;
+      font-size: 10pt;
+    }
+    table.code-table td.line-num {
+      width: 8%;
+      text-align: center;
+      font-weight: bold;
+      color: #64748b;
+      background-color: #f8fafc;
+      user-select: none;
+    }
+    table.code-table td.code-content {
+      white-space: pre;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Código 4.1 Formatado em Tabela com Numeração de Linhas</h1>
+  
+  <div class="alert-box">
+    <strong>Instrução:</strong> Clique no botão azul abaixo para copiar a tabela formatada. Em seguida, cole diretamente no Word ou Google Docs com <code>Ctrl+V</code>. O Word manterá as colunas separadas (número da linha à esquerda e o código à direita), sem quebras automáticas indesejadas.
+  </div>
+
+  <button class="btn-copy" onclick="copyTable('tabela-codigo', 'Tabela de Código 4.1')">Copiar Código como Tabela (para Word/Docs)</button>
+
+  <div id="tabela-codigo-wrapper">
+    <div class="caption-title">Código 4.1 – Mapeamento de rotas e processamento de status na API Java</div>
+    <table id="tabela-codigo" class="code-table">
+      <thead>
+        <tr>
+          <th style="width: 8%;">Linha</th>
+          <th style="width: 92%; text-align: left; padding-left: 12px;">Instrução de Código-fonte (Java Spring Boot)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="line-num">1</td>
+          <td class="code-content">@RestController</td>
+        </tr>
+        <tr>
+          <td class="line-num">2</td>
+          <td class="code-content">@RequestMapping("/api/ordens")</td>
+        </tr>
+        <tr>
+          <td class="line-num">3</td>
+          <td class="code-content">@CrossOrigin(origins = "http://localhost:8000")</td>
+        </tr>
+        <tr>
+          <td class="line-num">4</td>
+          <td class="code-content">public class OrdemServicoController {</td>
+        </tr>
+        <tr>
+          <td class="line-num">5</td>
+          <td class="code-content">    private final OrdemServicoService service;</td>
+        </tr>
+        <tr>
+          <td class="line-num">6</td>
+          <td class="code-content"></td>
+        </tr>
+        <tr>
+          <td class="line-num">7</td>
+          <td class="code-content">    @PostMapping</td>
+        </tr>
+        <tr>
+          <td class="line-num">8</td>
+          <td class="code-content">    public ResponseEntity&lt;OrdemServicoResponseDTO&gt; criar(@RequestBody @Valid OrdemServicoRequestDTO dto) {</td>
+        </tr>
+        <tr>
+          <td class="line-num">9</td>
+          <td class="code-content">        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(dto));</td>
+        </tr>
+        <tr>
+          <td class="line-num">10</td>
+          <td class="code-content">    }</td>
+        </tr>
+        <tr>
+          <td class="line-num">11</td>
+          <td class="code-content"></td>
+        </tr>
+        <tr>
+          <td class="line-num">12</td>
+          <td class="code-content">    @PutMapping("/{id}/status")</td>
+        </tr>
+        <tr>
+          <td class="line-num">13</td>
+          <td class="code-content">    public ResponseEntity&lt;OrdemServicoResponseDTO&gt; atualizarStatus(@PathVariable Integer id, @RequestBody StatusUpdateDTO dto) {</td>
+        </tr>
+        <tr>
+          <td class="line-num">14</td>
+          <td class="code-content">        return ResponseEntity.ok(service.atualizarStatus(id, dto.getStatus()));</td>
+        </tr>
+        <tr>
+          <td class="line-num">15</td>
+          <td class="code-content">    }</td>
+        </tr>
+        <tr>
+          <td class="line-num">16</td>
+          <td class="code-content">}</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="source-text">Fonte: Elaborado pelo autor (2026).</div>
+  </div>
+
+</div>
+
+<script>
+function copyTable(tableId, titleName) {
+  const table = document.getElementById(tableId);
+  const range = document.createRange();
+  range.selectNode(table);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(range);
+  try {
+    document.execCommand('copy');
+    alert(titleName + ' copiado com sucesso! Agora basta dar Ctrl+V no Word ou Google Docs.');
+  } catch (err) {
+    alert('Selecione a tabela com o mouse e aperte Ctrl+C para copiar.');
+  }
+  window.getSelection().removeAllRanges();
+}
+</script>
+
+</body>
+</html>

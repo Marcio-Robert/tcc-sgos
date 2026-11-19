@@ -111,7 +111,7 @@ Fonte: Elaborado pelo autor (2026).
 A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos. O padrão de implementação das rotas e a injeção dos serviços de domínio são sintetizados no Código 4.1.
 
 Código 4.1 – Mapeamento de rotas e processamento de status na API Java
-Linha | Código-fonte (Java Spring Boot)
+Linha | Mapeamento de rotas e processamento de status na API Java (Linguagem: Java)
 1 | @RestController
 2 | @RequestMapping("/api/ordens")
 3 | @CrossOrigin(origins = "http://localhost:8000")

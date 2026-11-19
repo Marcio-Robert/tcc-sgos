@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Figura 4.1 - Diagrama Entidade-Relacionamento (DER - Fundo Branco)</title>
+  <title>Figura 4.1 - Diagrama Entidade-Relacionamento (DER - Foco e Fontes Ampliadas)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -11,81 +11,70 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 10px;
+      padding: 0;
+      margin: 0;
     }
     .diagram-container {
-      width: 1280px;
-      height: 640px;
+      width: 1040px;
+      height: 520px;
       background: #ffffff;
-      border: 1.5px solid #cbd5e1;
+      border: 2px solid #94a3b8;
       border-radius: 8px;
       position: relative;
       overflow: hidden;
     }
-    .header-bar {
-      height: 40px;
-      background: #f8fafc;
-      border-bottom: 1.5px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      padding: 0 16px;
-    }
-    .title {
-      color: #334155;
-      font-size: 14px;
-      font-family: 'Consolas', monospace;
-      font-weight: 700;
-    }
     svg {
       width: 100%;
-      height: calc(100% - 40px);
+      height: 100%;
       display: block;
       background: #ffffff;
     }
     .table-box {
       fill: #ffffff;
-      stroke-width: 2px;
+      stroke-width: 2.5px;
       rx: 6px;
       ry: 6px;
     }
     .table-header {
-      font-family: Arial, sans-serif;
-      font-weight: 700;
-      font-size: 16px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-weight: 800;
+      font-size: 19px;
       text-anchor: middle;
+      letter-spacing: 0.5px;
     }
     .attr-name {
-      font-family: 'Consolas', monospace;
-      font-size: 14px;
-      font-weight: 700;
-      fill: #0f172a;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 16px;
+      font-weight: 800;
+      fill: #090d16;
     }
     .attr-type {
-      font-family: 'Consolas', monospace;
-      font-size: 13px;
-      font-weight: 600;
-      fill: #64748b;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14.5px;
+      font-weight: 700;
+      fill: #334155;
     }
     .key-badge {
       font-family: 'Consolas', monospace;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-anchor: middle;
     }
     .rel-line {
-      stroke-width: 2px;
+      stroke-width: 3px;
       fill: none;
     }
     .rel-label {
-      font-family: Arial, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      fill: #1e40af;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 800;
+      fill: #1d4ed8;
       text-anchor: middle;
     }
     .card-label {
       font-family: 'Consolas', monospace;
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       fill: #b45309;
     }
   </style>
@@ -93,141 +82,140 @@
 <body>
 
 <div class="diagram-container">
-  <div class="header-bar">
-    <div class="title">SGOS - Camada de Dados Relacional MySQL (Engine InnoDB) :: Diagrama Estrutural (DER)</div>
-  </div>
-
-  <svg viewBox="0 0 1280 600">
+  <svg viewBox="0 0 1040 520">
     <defs>
       <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
       </marker>
     </defs>
 
-    <!-- ==================== TABELA USUARIOS ==================== -->
-    <g transform="translate(60, 40)">
-      <rect class="table-box" width="340" height="230" stroke="#d97706" />
-      <rect x="0" y="0" width="340" height="38" fill="#fef3c7" rx="6" ry="6" />
-      <rect x="0" y="28" width="340" height="10" fill="#fef3c7" />
-      <line x1="0" y1="38" x2="340" y2="38" stroke="#d97706" stroke-width="2" />
-      <text class="table-header" x="170" y="25" fill="#92400e">usuarios</text>
+    <!-- ==================== TABELA USUARIOS (ESQUERDA - SUPERIOR) ==================== -->
+    <g transform="translate(20, 20)">
+      <rect class="table-box" width="370" height="225" stroke="#d97706" />
+      <rect x="0" y="0" width="370" height="40" fill="#fef3c7" rx="6" ry="6" />
+      <rect x="0" y="30" width="370" height="10" fill="#fef3c7" />
+      <line x1="0" y1="40" x2="370" y2="40" stroke="#d97706" stroke-width="2.5" />
+      <text class="table-header" x="185" y="27" fill="#92400e">usuarios</text>
       
       <!-- id (PK) -->
-      <rect x="18" y="56" width="28" height="16" fill="#fef3c7" rx="3" stroke="#d97706" />
-      <text class="key-badge" x="23" y="68" fill="#92400e">PK</text>
-      <text class="attr-name" x="55" y="69">id</text>
-      <text class="attr-type" x="180" y="69">INT AUTO_INC</text>
+      <rect x="15" y="52" width="32" height="20" fill="#fef3c7" rx="4" stroke="#d97706" stroke-width="1.5" />
+      <text class="key-badge" x="31" y="67" fill="#92400e">PK</text>
+      <text class="attr-name" x="58" y="68">id</text>
+      <text class="attr-type" x="200" y="68">INT AUTO_INC</text>
 
       <!-- nome -->
-      <text class="attr-name" x="55" y="98">nome</text>
-      <text class="attr-type" x="180" y="98">VARCHAR(100)</text>
+      <text class="attr-name" x="58" y="97">nome</text>
+      <text class="attr-type" x="200" y="97">VARCHAR(100)</text>
 
       <!-- email (UK) -->
-      <rect x="18" y="115" width="28" height="16" fill="#e0e7ff" rx="3" stroke="#4f46e5" />
-      <text class="key-badge" x="23" y="127" fill="#3730a3">UK</text>
-      <text class="attr-name" x="55" y="127">email</text>
-      <text class="attr-type" x="180" y="127">VARCHAR(120)</text>
+      <rect x="15" y="111" width="32" height="20" fill="#e0e7ff" rx="4" stroke="#4f46e5" stroke-width="1.5" />
+      <text class="key-badge" x="31" y="126" fill="#3730a3">UK</text>
+      <text class="attr-name" x="58" y="126">email</text>
+      <text class="attr-type" x="200" y="126">VARCHAR(120)</text>
 
       <!-- senha -->
-      <text class="attr-name" x="55" y="156">senha</text>
-      <text class="attr-type" x="180" y="156">VARCHAR(255)</text>
+      <text class="attr-name" x="58" y="155">senha</text>
+      <text class="attr-type" x="200" y="155">VARCHAR(255)</text>
 
       <!-- perfil -->
-      <text class="attr-name" x="55" y="185">perfil</text>
-      <text class="attr-type" x="180" y="185">ENUM(GESTOR,TECNICO)</text>
+      <text class="attr-name" x="58" y="184">perfil</text>
+      <text class="attr-type" x="200" y="184">ENUM(GESTOR,TECNICO)</text>
 
       <!-- criado_em -->
-      <text class="attr-name" x="55" y="214">criado_em</text>
-      <text class="attr-type" x="180" y="214">DATETIME</text>
+      <text class="attr-name" x="58" y="213">criado_em</text>
+      <text class="attr-type" x="200" y="213">DATETIME</text>
     </g>
 
-    <!-- ==================== TABELA CLIENTES ==================== -->
-    <g transform="translate(60, 330)">
-      <rect class="table-box" width="340" height="200" stroke="#2563eb" />
-      <rect x="0" y="0" width="340" height="38" fill="#dbeafe" rx="6" ry="6" />
-      <rect x="0" y="28" width="340" height="10" fill="#dbeafe" />
-      <line x1="0" y1="38" x2="340" y2="38" stroke="#2563eb" stroke-width="2" />
-      <text class="table-header" x="170" y="25" fill="#1e40af">clientes</text>
+    <!-- ==================== TABELA CLIENTES (ESQUERDA - INFERIOR) ==================== -->
+    <g transform="translate(20, 265)">
+      <rect class="table-box" width="370" height="235" stroke="#2563eb" />
+      <rect x="0" y="0" width="370" height="40" fill="#dbeafe" rx="6" ry="6" />
+      <rect x="0" y="30" width="370" height="10" fill="#dbeafe" />
+      <line x1="0" y1="40" x2="370" y2="40" stroke="#2563eb" stroke-width="2.5" />
+      <text class="table-header" x="185" y="27" fill="#1e40af">clientes</text>
       
       <!-- id (PK) -->
-      <rect x="18" y="56" width="28" height="16" fill="#dbeafe" rx="3" stroke="#2563eb" />
-      <text class="key-badge" x="23" y="68" fill="#1e40af">PK</text>
-      <text class="attr-name" x="55" y="69">id</text>
-      <text class="attr-type" x="180" y="69">INT AUTO_INC</text>
+      <rect x="15" y="55" width="32" height="20" fill="#dbeafe" rx="4" stroke="#2563eb" stroke-width="1.5" />
+      <text class="key-badge" x="31" y="70" fill="#1e40af">PK</text>
+      <text class="attr-name" x="58" y="71">id</text>
+      <text class="attr-type" x="200" y="71">INT AUTO_INC</text>
 
       <!-- nome -->
-      <text class="attr-name" x="55" y="98">nome</text>
-      <text class="attr-type" x="180" y="98">VARCHAR(120)</text>
+      <text class="attr-name" x="58" y="103">nome</text>
+      <text class="attr-type" x="200" y="103">VARCHAR(120)</text>
 
       <!-- telefone -->
-      <text class="attr-name" x="55" y="127">telefone</text>
-      <text class="attr-type" x="180" y="127">VARCHAR(20)</text>
+      <text class="attr-name" x="58" y="135">telefone</text>
+      <text class="attr-type" x="200" y="135">VARCHAR(20)</text>
 
       <!-- endereco -->
-      <text class="attr-name" x="55" y="156">endereco</text>
-      <text class="attr-type" x="180" y="156">VARCHAR(255)</text>
+      <text class="attr-name" x="58" y="167">endereco</text>
+      <text class="attr-type" x="200" y="167">VARCHAR(255)</text>
 
       <!-- criado_em -->
-      <text class="attr-name" x="55" y="185">criado_em</text>
-      <text class="attr-type" x="180" y="185">DATETIME</text>
+      <text class="attr-name" x="58" y="199">criado_em</text>
+      <text class="attr-type" x="200" y="199">DATETIME</text>
     </g>
 
-    <!-- ==================== TABELA ORDENS DE SERVICO ==================== -->
-    <g transform="translate(680, 160)">
-      <rect class="table-box" width="480" height="270" stroke="#16a34a" />
-      <rect x="0" y="0" width="480" height="38" fill="#dcfce7" rx="6" ry="6" />
-      <rect x="0" y="28" width="480" height="10" fill="#dcfce7" />
-      <line x1="0" y1="38" x2="480" y2="38" stroke="#16a34a" stroke-width="2" />
-      <text class="table-header" x="240" y="25" fill="#15803d">ordens_servico</text>
+    <!-- ==================== TABELA ORDENS DE SERVICO (DIREITA - CENTRAL) ==================== -->
+    <g transform="translate(530, 90)">
+      <rect class="table-box" width="490" height="340" stroke="#16a34a" />
+      <rect x="0" y="0" width="490" height="44" fill="#dcfce7" rx="6" ry="6" />
+      <rect x="0" y="34" width="490" height="10" fill="#dcfce7" />
+      <line x1="0" y1="44" x2="490" y2="44" stroke="#16a34a" stroke-width="2.5" />
+      <text class="table-header" x="245" y="30" fill="#15803d">ordens_servico</text>
       
       <!-- id (PK) -->
-      <rect x="18" y="56" width="28" height="16" fill="#dcfce7" rx="3" stroke="#16a34a" />
-      <text class="key-badge" x="23" y="68" fill="#15803d">PK</text>
-      <text class="attr-name" x="55" y="69">id</text>
-      <text class="attr-type" x="220" y="69">INT AUTO_INCREMENT</text>
+      <rect x="18" y="58" width="32" height="20" fill="#dcfce7" rx="4" stroke="#16a34a" stroke-width="1.5" />
+      <text class="key-badge" x="34" y="73" fill="#15803d">PK</text>
+      <text class="attr-name" x="62" y="74">id</text>
+      <text class="attr-type" x="235" y="74">INT AUTO_INCREMENT</text>
 
       <!-- descricao -->
-      <text class="attr-name" x="55" y="98">descricao</text>
-      <text class="attr-type" x="220" y="98">TEXT NOT NULL</text>
+      <text class="attr-name" x="62" y="108">descricao</text>
+      <text class="attr-type" x="235" y="108">TEXT NOT NULL</text>
 
       <!-- data_abertura -->
-      <text class="attr-name" x="55" y="127">data_abertura</text>
-      <text class="attr-type" x="220" y="127">DATETIME NOT NULL</text>
+      <text class="attr-name" x="62" y="142">data_abertura</text>
+      <text class="attr-type" x="235" y="142">DATETIME NOT NULL</text>
 
       <!-- status -->
-      <text class="attr-name" x="55" y="156">status</text>
-      <text class="attr-type" x="220" y="156">ENUM(ABERTA, EM_ANDAMENTO, ...)</text>
+      <text class="attr-name" x="62" y="176">status</text>
+      <text class="attr-type" x="235" y="176">ENUM(ABERTA, EM_ANDAMENTO, ...)</text>
 
       <!-- cliente_id (FK) -->
-      <rect x="18" y="173" width="28" height="16" fill="#fee2e2" rx="3" stroke="#dc2626" />
-      <text class="key-badge" x="23" y="185" fill="#991b1b">FK</text>
-      <text class="attr-name" x="55" y="185">cliente_id</text>
-      <text class="attr-type" x="220" y="185">INT (FK -> clientes.id)</text>
+      <rect x="18" y="196" width="32" height="20" fill="#fee2e2" rx="4" stroke="#dc2626" stroke-width="1.5" />
+      <text class="key-badge" x="34" y="211" fill="#991b1b">FK</text>
+      <text class="attr-name" x="62" y="211">cliente_id</text>
+      <text class="attr-type" x="235" y="211">INT (FK -> clientes.id)</text>
 
       <!-- tecnico_id (FK) -->
-      <rect x="18" y="202" width="28" height="16" fill="#fee2e2" rx="3" stroke="#dc2626" />
-      <text class="key-badge" x="23" y="214" fill="#991b1b">FK</text>
-      <text class="attr-name" x="55" y="214">tecnico_id</text>
-      <text class="attr-type" x="220" y="214">INT (FK -> usuarios.id)</text>
+      <rect x="18" y="230" width="32" height="20" fill="#fee2e2" rx="4" stroke="#dc2626" stroke-width="1.5" />
+      <text class="key-badge" x="34" y="245" fill="#991b1b">FK</text>
+      <text class="attr-name" x="62" y="245">tecnico_id</text>
+      <text class="attr-type" x="235" y="245">INT (FK -> usuarios.id)</text>
 
-      <!-- Observacao de integridade -->
-      <line x1="15" y1="234" x2="465" y2="234" stroke="#e2e8f0" stroke-width="1.5" />
-      <text x="25" y="253" font-family="Consolas" font-size="12" fill="#15803d" font-weight="bold">Integridade: ON DELETE RESTRICT ON UPDATE CASCADE</text>
+      <!-- Linha divisória de integridade referencial -->
+      <line x1="15" y1="272" x2="475" y2="272" stroke="#cbd5e1" stroke-width="2" />
+      <rect x="20" y="285" width="450" height="40" fill="#f8fafc" rx="6" stroke="#94a3b8" stroke-dasharray="3 3" />
+      <text x="245" y="310" font-family="Arial, sans-serif" font-size="13.5" fill="#166534" font-weight="800" text-anchor="middle">Regra: ON DELETE RESTRICT ON UPDATE CASCADE</text>
     </g>
 
+    <!-- ==================== RELACIONAMENTOS (LINHAS E LABELS) ==================== -->
+
     <!-- Linha Relacional: usuarios -> ordens_servico (1 : N) -->
-    <path class="rel-line" d="M 400, 160 C 540, 160 540, 240 680, 240" stroke="#2563eb" marker-end="url(#arrow)" />
-    <text class="card-label" x="415" y="152">1</text>
-    <rect x="470" y="185" width="130" height="22" fill="#ffffff" rx="4" stroke="#cbd5e1" />
-    <text class="rel-label" x="535" y="200">atende / alocado</text>
-    <text class="card-label" x="650" y="232">0..*</text>
+    <path class="rel-line" d="M 390, 140 C 465, 140 465, 185 530, 185" stroke="#2563eb" marker-end="url(#arrow)" />
+    <text class="card-label" x="405" y="132">1</text>
+    <rect x="420" y="145" width="85" height="24" fill="#ffffff" rx="5" stroke="#93c5fd" stroke-width="1.5" />
+    <text class="rel-label" x="462" y="162">atende</text>
+    <text class="card-label" x="500" y="177">0..*</text>
 
     <!-- Linha Relacional: clientes -> ordens_servico (1 : N) -->
-    <path class="rel-line" d="M 400, 420 C 540, 420 540, 340 680, 340" stroke="#2563eb" marker-end="url(#arrow)" />
-    <text class="card-label" x="415" y="412">1</text>
-    <rect x="480" y="375" width="110" height="22" fill="#ffffff" rx="4" stroke="#cbd5e1" />
-    <text class="rel-label" x="535" y="390">solicita / vincula</text>
-    <text class="card-label" x="650" y="332">0..*</text>
+    <path class="rel-line" d="M 390, 380 C 465, 380 465, 330 530, 330" stroke="#2563eb" marker-end="url(#arrow)" />
+    <text class="card-label" x="405" y="372">1</text>
+    <rect x="420" y="340" width="85" height="24" fill="#ffffff" rx="5" stroke="#93c5fd" stroke-width="1.5" />
+    <text class="rel-label" x="462" y="357">solicita</text>
+    <text class="card-label" x="500" y="322">0..*</text>
 
   </svg>
 </div>

@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Figura 4.3 - Teste Postman com Fontes Dobradas e Tabela de Código</title>
+  <title>Figura 4.3 - Teste Postman com Indicadores Ajustados</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -28,41 +28,43 @@
     /* Top Bar */
     .top-bar {
       background: #f1f5f9;
-      height: 72px;
+      height: 68px;
       padding: 0 24px;
       display: flex;
       align-items: center;
       border-bottom: 2.5px solid #cbd5e1;
+      white-space: nowrap;
     }
     .dots { display: flex; gap: 12px; }
-    .dot { width: 20px; height: 20px; border-radius: 50%; }
+    .dot { width: 18px; height: 18px; border-radius: 50%; }
     .dot.r { background: #ef4444; }
     .dot.y { background: #f59e0b; }
     .dot.g { background: #22c55e; }
     .app-title {
       margin-left: 24px;
       color: #0f172a;
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 800;
     }
 
     /* URL Request Bar */
     .url-section {
       background: #ffffff;
-      height: 110px;
+      height: 104px;
       padding: 0 24px;
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
       border-bottom: 2.5px solid #cbd5e1;
+      white-space: nowrap;
     }
     .method-badge {
       background: #dcfce7;
       color: #15803d;
       font-family: 'Consolas', monospace;
       font-weight: 800;
-      font-size: 50px;
-      padding: 10px 32px;
+      font-size: 46px;
+      padding: 8px 28px;
       border-radius: 10px;
       border: 3px solid #16a34a;
     }
@@ -71,10 +73,10 @@
       background: #f8fafc;
       border: 3px solid #64748b;
       border-radius: 10px;
-      padding: 10px 24px;
+      padding: 8px 22px;
       color: #0f172a;
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 50px;
+      font-size: 46px;
       font-weight: 800;
       letter-spacing: 0.5px;
     }
@@ -82,54 +84,58 @@
       background: #2563eb;
       color: #ffffff;
       font-weight: 800;
-      font-size: 46px;
-      padding: 14px 44px;
+      font-size: 42px;
+      padding: 12px 40px;
       border-radius: 10px;
       border: none;
     }
 
-    /* Response Header & Metrics Bar */
+    /* Response Header & Compact Indicators */
     .response-header {
       background: #f8fafc;
-      height: 90px;
+      height: 78px;
       padding: 0 24px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       border-bottom: 2.5px solid #cbd5e1;
+      white-space: nowrap;
     }
     .response-title {
-      font-size: 38px;
+      font-size: 32px;
       font-weight: 800;
       color: #0f172a;
+      white-space: nowrap;
     }
     .response-metrics {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       align-items: center;
+      white-space: nowrap;
     }
     .metric-badge {
-      padding: 10px 24px;
+      padding: 6px 18px;
       border-radius: 8px;
-      font-size: 40px;
+      font-size: 28px;
       font-weight: 800;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      white-space: nowrap;
     }
     .badge-status {
       background: #dcfce7;
       color: #15803d;
-      border: 2.5px solid #16a34a;
+      border: 2px solid #16a34a;
     }
     .badge-time {
       background: #dbeafe;
       color: #1d4ed8;
-      border: 2.5px solid #2563eb;
+      border: 2px solid #2563eb;
     }
     .badge-size {
       background: #f1f5f9;
       color: #334155;
-      border: 2.5px solid #94a3b8;
+      border: 2px solid #94a3b8;
     }
 
     /* Code Table Container */
@@ -149,17 +155,18 @@
     table.json-table th {
       background: #f1f5f9;
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 800;
       color: #0f172a;
       border: 2px solid #94a3b8;
-      padding: 10px 16px;
+      padding: 8px 16px;
+      white-space: nowrap;
     }
     table.json-table td {
       border: 2px solid #cbd5e1;
-      padding: 6px 18px;
+      padding: 7px 18px;
       vertical-align: middle;
-      font-size: 48px;
+      font-size: 47px;
       font-weight: 800;
       line-height: 1.35;
       white-space: pre;
@@ -183,7 +190,7 @@
       background-color: #f8fafc;
     }
 
-    /* High-contrast Syntax Colors */
+    /* Syntax Highlighting */
     .j-key { color: #0369a1; }
     .j-str { color: #15803d; }
     .j-num { color: #b45309; }
@@ -216,7 +223,7 @@
     <div class="send-btn">Send</div>
   </div>
 
-  <!-- Response Header & Metrics -->
+  <!-- Response Header & Compact Badges -->
   <div class="response-header">
     <div class="response-title">Corpo da Resposta (Response Body - JSON)</div>
     <div class="response-metrics">
@@ -226,7 +233,7 @@
     </div>
   </div>
 
-  <!-- Code Table with Explicit Borders and Doubled Fonts -->
+  <!-- Code Table with Explicit Borders -->
   <div class="code-table-container">
     <table class="json-table">
       <thead>

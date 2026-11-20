@@ -193,9 +193,13 @@ def render_figura4():
 
     out_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman.png"
     crop_path = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura4_postman_crop.png"
+    out_path3 = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura3_postman.png"
+    crop_path3 = r"c:\Users\marci\Downloads\TCC\tcc_sgos\documentacao\imagens\figura3_postman_crop.png"
     img.save(out_path, "PNG")
     img.save(crop_path, "PNG")
-    print(f"Figura 4 (Fundo Branco, Fonte Ampliada) salva em: {out_path} e {crop_path}")
+    img.save(out_path3, "PNG")
+    img.save(crop_path3, "PNG")
+    print(f"Figura 3 Postman salva em: {crop_path3}")
 
 if __name__ == "__main__":
     render_figura2()

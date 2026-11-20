@@ -138,11 +138,7 @@ Para proteger o modelo de domínio e evitar vulnerabilidades como a atribuição
 
 O painel de controle do usuário foi desenvolvido na linguagem PHP 8.2 atuando estritamente como consumidor HTTP desacoplado, sem possuir credenciais de acesso ao MySQL ou bibliotecas de consulta a banco. Todas as requisições de consulta, abertura e transição de estado são despachadas por meio da biblioteca nativa cURL no arquivo api_client.php.
 
-A interface visual adota um Design System moderno em Vanilla CSS puro fundamentado nos preceitos de Glassmorphism e tema Dark Slate, utilizando transparências com filtro de desfoque (backdrop-filter: blur), tipografia corporativa Inter e cartões de indicadores em tempo real. A tela principal do sistema renderizada no navegador é apresentada na Figura 4.3, evidenciando o recorte focado dos cartões de métricas (KPIs) e da listagem operacional com seus respectivos badges de status e botões de fluxo.
-
-Figura 4.3 – Interface gráfica consumidora (Recorte focado do Dashboard PHP)
-[Inserir imagem: figura3_dashboard_crop.png]
-Fonte: Elaborado pelo autor (2026).
+A interface visual adota um Design System em Vanilla CSS puro fundamentado na hierarquia visual e na clareza operacional, utilizando tipografia corporativa Inter, componentes visuais com efeitos de transparência e cartões de métricas em tempo real. A tela principal do painel consolida a contagem de ordens abertas, em andamento e finalizadas no topo da aplicação, integrando uma listagem central estruturada com sinalização visual por cores para cada estado operacional e atalhos rápidos para que o técnico ou gestor promova a transição do chamado sem necessidade de recarregar páginas intermediárias.
 
 O fluxo de interação web implementa o padrão arquitetural PRG (Post-Redirect-Get). Quando o operador submete a abertura de uma nova ordem de serviço pelo formulário, o PHP despacha uma requisição POST com JSON para a API Java, recebe a confirmação 201 Created e redireciona a página para a listagem principal injetando um alerta de sucesso na sessão. Essa abordagem elimina o problema recorrente em aplicações tradicionais no qual a atualização da página (F5) provoca o reenvio acidental de dados e a duplicação de ordens.
 
@@ -150,10 +146,10 @@ Além disso, a camada em PHP foi testada para resiliência a falhas de rede (cas
 
 4.4 Avaliação do Desempenho Arquitetural e Validação Empírica
 
-A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata o recorte focado na Figura 4.4.
+A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a simulação registrada na Figura 4.3.
 
-Figura 4.4 – Teste de integração da API e medição de latência via Postman
-[Inserir imagem: figura4_postman_crop.png]
+Figura 4.3 – Teste de integração da API e medição de latência via Postman
+[Inserir imagem: figura3_postman_crop.png]
 Fonte: Elaborado pelo autor (2026).
 
 Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de 16 testes de integração executada no artefato, agrupada de acordo com as quatro camadas fundamentais da arquitetura.

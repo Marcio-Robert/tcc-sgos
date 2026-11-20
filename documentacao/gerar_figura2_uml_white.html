@@ -2,12 +2,12 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Figura 4.2 - Diagrama de Classes UML (Foco e Fontes Ampliadas)</title>
+  <title>Figura 4.2 - Diagrama de Classes UML (com Linhas de Tabela e Fontes Grandes)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -15,10 +15,10 @@
       margin: 0;
     }
     .diagram-container {
-      width: 1040px;
-      height: 520px;
+      width: 1180px;
+      height: 640px;
       background: #ffffff;
-      border: 2px solid #94a3b8;
+      border: 2px solid #64748b;
       border-radius: 8px;
       position: relative;
       overflow: hidden;
@@ -38,44 +38,48 @@
     .box-header {
       font-family: Arial, Helvetica, sans-serif;
       font-weight: 800;
-      font-size: 19px;
+      font-size: 24px;
       text-anchor: middle;
       letter-spacing: 0.5px;
     }
     .box-sub {
       font-family: 'Consolas', monospace;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 14.5px;
+      font-weight: 800;
       font-style: italic;
       text-anchor: middle;
       fill: #475569;
     }
+    .row-line {
+      stroke: #cbd5e1;
+      stroke-width: 1.5px;
+    }
     .attr-text {
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 15px;
+      font-size: 19px;
       font-weight: 800;
-      fill: #090d16;
+      fill: #020617;
     }
     .method-text {
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 14px;
+      font-size: 18px;
       font-weight: 800;
       fill: #15803d;
     }
     .rel-line {
-      stroke-width: 3px;
+      stroke-width: 3.5px;
       fill: none;
     }
     .rel-label {
       font-family: Arial, Helvetica, sans-serif;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 800;
       fill: #1d4ed8;
       text-anchor: middle;
     }
     .card-label {
       font-family: 'Consolas', monospace;
-      font-size: 16px;
+      font-size: 22px;
       font-weight: 800;
       fill: #b45309;
     }
@@ -84,131 +88,195 @@
 <body>
 
 <div class="diagram-container">
-  <svg viewBox="0 0 1040 520">
+  <svg viewBox="0 0 1180 640">
     <defs>
-      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb" />
       </marker>
-      <marker id="dash-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <marker id="dash-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
         <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569" />
       </marker>
     </defs>
 
     <!-- ==================== CLASSE USUARIO (ESQUERDA - SUPERIOR) ==================== -->
-    <g transform="translate(20, 20)">
-      <rect class="uml-box" width="330" height="225" stroke="#d97706" />
-      <rect x="0" y="0" width="330" height="40" fill="#fef3c7" rx="6" ry="6" />
-      <rect x="0" y="30" width="330" height="10" fill="#fef3c7" />
-      <line x1="0" y1="40" x2="330" y2="40" stroke="#d97706" stroke-width="2.5" />
-      <text class="box-header" x="165" y="27" fill="#92400e">Usuario</text>
+    <g transform="translate(25, 20)">
+      <rect class="uml-box" width="330" height="276" stroke="#d97706" />
+      <!-- Cabecalho -->
+      <rect x="0" y="0" width="330" height="48" fill="#fef3c7" rx="6" ry="6" />
+      <rect x="0" y="38" width="330" height="10" fill="#fef3c7" />
+      <line x1="0" y1="48" x2="330" y2="48" stroke="#d97706" stroke-width="2.5" />
+      <text class="box-header" x="165" y="33" fill="#92400e">Usuario</text>
       
-      <text class="attr-text" x="18" y="70">- Integer id</text>
-      <text class="attr-text" x="18" y="99">- String nome</text>
-      <text class="attr-text" x="18" y="128">- String email</text>
-      <text class="attr-text" x="18" y="157">- String senha</text>
-      <text class="attr-text" x="18" y="186">- PerfilUsuario perfil</text>
-      <text class="attr-text" x="18" y="215">- LocalDateTime criadoEm</text>
+      <!-- Linhas zebradas de fundo -->
+      <rect x="1" y="86" width="328" height="38" fill="#f8fafc" />
+      <rect x="1" y="162" width="328" height="38" fill="#f8fafc" />
+      <rect x="1" y="238" width="328" height="37" fill="#f8fafc" />
+
+      <!-- Linhas horizontais separadoras (Grid da tabela) -->
+      <line class="row-line" x1="0" y1="86" x2="330" y2="86" />
+      <line class="row-line" x1="0" y1="124" x2="330" y2="124" />
+      <line class="row-line" x1="0" y1="162" x2="330" y2="162" />
+      <line class="row-line" x1="0" y1="200" x2="330" y2="200" />
+      <line class="row-line" x1="0" y1="238" x2="330" y2="238" />
+
+      <!-- Atributos -->
+      <text class="attr-text" x="14" y="73">- id: Integer</text>
+      <text class="attr-text" x="14" y="111">- nome: String</text>
+      <text class="attr-text" x="14" y="149">- email: String</text>
+      <text class="attr-text" x="14" y="187">- senha: String</text>
+      <text class="attr-text" x="14" y="225">- perfil: PerfilUsuario</text>
+      <text class="attr-text" x="14" y="263">- criadoEm: LocalDateTime</text>
     </g>
 
     <!-- ==================== CLASSE CLIENTE (ESQUERDA - INFERIOR) ==================== -->
-    <g transform="translate(20, 270)">
-      <rect class="uml-box" width="330" height="230" stroke="#2563eb" />
-      <rect x="0" y="0" width="330" height="40" fill="#dbeafe" rx="6" ry="6" />
-      <rect x="0" y="30" width="330" height="10" fill="#dbeafe" />
-      <line x1="0" y1="40" x2="330" y2="40" stroke="#2563eb" stroke-width="2.5" />
-      <text class="box-header" x="165" y="27" fill="#1e40af">Cliente</text>
+    <g transform="translate(25, 335)">
+      <rect class="uml-box" width="330" height="248" stroke="#2563eb" />
+      <!-- Cabecalho -->
+      <rect x="0" y="0" width="330" height="48" fill="#dbeafe" rx="6" ry="6" />
+      <rect x="0" y="38" width="330" height="10" fill="#dbeafe" />
+      <line x1="0" y1="48" x2="330" y2="48" stroke="#2563eb" stroke-width="2.5" />
+      <text class="box-header" x="165" y="33" fill="#1e40af">Cliente</text>
       
-      <text class="attr-text" x="18" y="72">- Integer id</text>
-      <text class="attr-text" x="18" y="103">- String nome</text>
-      <text class="attr-text" x="18" y="134">- String telefone</text>
-      <text class="attr-text" x="18" y="165">- String endereco</text>
-      <text class="attr-text" x="18" y="196">- LocalDateTime criadoEm</text>
+      <!-- Linhas zebradas de fundo -->
+      <rect x="1" y="88" width="328" height="40" fill="#f8fafc" />
+      <rect x="1" y="168" width="328" height="40" fill="#f8fafc" />
+
+      <!-- Linhas horizontais separadoras (Grid da tabela) -->
+      <line class="row-line" x1="0" y1="88" x2="330" y2="88" />
+      <line class="row-line" x1="0" y1="128" x2="330" y2="128" />
+      <line class="row-line" x1="0" y1="168" x2="330" y2="168" />
+      <line class="row-line" x1="0" y1="208" x2="330" y2="208" />
+
+      <!-- Atributos -->
+      <text class="attr-text" x="14" y="74">- id: Integer</text>
+      <text class="attr-text" x="14" y="114">- nome: String</text>
+      <text class="attr-text" x="14" y="154">- telefone: String</text>
+      <text class="attr-text" x="14" y="194">- endereco: String</text>
+      <text class="attr-text" x="14" y="234">- criadoEm: LocalDateTime</text>
     </g>
 
     <!-- ==================== ENUM PERFIL USUARIO (CENTRO - SUPERIOR) ==================== -->
-    <g transform="translate(410, 25)">
-      <rect class="uml-box" width="220" height="135" stroke="#7c3aed" stroke-dasharray="5 4" />
-      <rect x="0" y="0" width="220" height="46" fill="#f3e8ff" rx="6" ry="6" />
-      <rect x="0" y="36" width="220" height="10" fill="#f3e8ff" />
-      <line x1="0" y1="46" x2="220" y2="46" stroke="#7c3aed" stroke-width="2.5" />
-      <text class="box-sub" x="110" y="18">&laquo;enumeration&raquo;</text>
-      <text class="box-header" x="110" y="38" fill="#6b21a8" font-size="17">PerfilUsuario</text>
+    <g transform="translate(445, 20)">
+      <rect class="uml-box" width="245" height="136" stroke="#7c3aed" stroke-dasharray="5 4" />
+      <rect x="0" y="0" width="245" height="52" fill="#f3e8ff" rx="6" ry="6" />
+      <rect x="0" y="42" width="245" height="10" fill="#f3e8ff" />
+      <line x1="0" y1="52" x2="245" y2="52" stroke="#7c3aed" stroke-width="2.5" />
+      <text class="box-sub" x="122" y="20">&laquo;enumeration&raquo;</text>
+      <text class="box-header" x="122" y="43" fill="#6b21a8" font-size="20">PerfilUsuario</text>
       
-      <text class="attr-text" x="25" y="80" fill="#581c87">+ GESTOR</text>
-      <text class="attr-text" x="25" y="112" fill="#581c87">+ TECNICO</text>
+      <!-- Linhas de tabela -->
+      <line class="row-line" x1="0" y1="94" x2="245" y2="94" />
+
+      <text class="attr-text" x="20" y="80" fill="#581c87">+ GESTOR</text>
+      <text class="attr-text" x="20" y="122" fill="#581c87">+ TECNICO</text>
     </g>
 
     <!-- Linha Usuario -> PerfilUsuario (possui) -->
-    <path class="rel-line" d="M 350, 92 L 410, 92" stroke="#475569" stroke-dasharray="5 4" marker-end="url(#dash-arrow)" />
-    <rect x="355" y="80" width="50" height="22" fill="#ffffff" rx="4" stroke="#cbd5e1" stroke-width="1.2" />
-    <text class="rel-label" x="380" y="96" fill="#475569" font-size="12">possui</text>
+    <path class="rel-line" d="M 355, 88 L 445, 88" stroke="#475569" stroke-dasharray="5 4" marker-end="url(#dash-arrow)" />
 
     <!-- ==================== BADGE ARQUITETURAL SPRING BOOT (DIREITA - SUPERIOR) ==================== -->
-    <g transform="translate(685, 25)">
-      <rect class="uml-box" width="335" height="135" stroke="#0ea5e9" stroke-dasharray="4 3" fill="#f8fafc" />
-      <rect x="0" y="0" width="335" height="38" fill="#e0f2fe" rx="6" ry="6" />
-      <rect x="0" y="28" width="335" height="10" fill="#e0f2fe" />
-      <line x1="0" y1="38" x2="335" y2="38" stroke="#0ea5e9" stroke-width="2" />
-      <text class="box-header" x="167" y="26" fill="#0369a1" font-size="16">Spring Boot 3 / JPA Mappings</text>
+    <g transform="translate(725, 20)">
+      <rect class="uml-box" width="430" height="136" stroke="#0ea5e9" stroke-dasharray="4 3" fill="#f8fafc" />
+      <rect x="0" y="0" width="430" height="42" fill="#e0f2fe" rx="6" ry="6" />
+      <rect x="0" y="32" width="430" height="10" fill="#e0f2fe" />
+      <line x1="0" y1="42" x2="430" y2="42" stroke="#0ea5e9" stroke-width="2" />
+      <text class="box-header" x="215" y="29" fill="#0369a1" font-size="18">Spring Boot 3 / JPA Mappings</text>
       
-      <text class="attr-text" x="18" y="66" fill="#0369a1" font-size="13.5">&bull; Camada de Dominio: @Entity</text>
-      <text class="attr-text" x="18" y="93" fill="#0369a1" font-size="13.5">&bull; Enums: @Enumerated(STRING)</text>
-      <text class="attr-text" x="18" y="120" fill="#0369a1" font-size="13.5">&bull; Associacoes: @ManyToOne(LAZY)</text>
+      <!-- Linhas de tabela -->
+      <line class="row-line" x1="0" y1="73" x2="430" y2="73" />
+      <line class="row-line" x1="0" y1="104" x2="430" y2="104" />
+
+      <text class="attr-text" x="16" y="64" fill="#0369a1" font-size="15.5">&bull; Camada de Domínio: @Entity</text>
+      <text class="attr-text" x="16" y="95" fill="#0369a1" font-size="15.5">&bull; Enums: @Enumerated(STRING)</text>
+      <text class="attr-text" x="16" y="126" fill="#0369a1" font-size="15.5">&bull; Associações: @ManyToOne(LAZY)</text>
     </g>
 
     <!-- ==================== CLASSE ORDEM SERVICO (CENTRO - INFERIOR) ==================== -->
-    <g transform="translate(410, 195)">
-      <rect class="uml-box" width="370" height="305" stroke="#16a34a" />
-      <rect x="0" y="0" width="370" height="42" fill="#dcfce7" rx="6" ry="6" />
-      <rect x="0" y="32" width="370" height="10" fill="#dcfce7" />
-      <line x1="0" y1="42" x2="370" y2="42" stroke="#16a34a" stroke-width="2.5" />
-      <text class="box-header" x="185" y="29" fill="#15803d">OrdemServico</text>
+    <g transform="translate(445, 185)">
+      <rect class="uml-box" width="465" height="398" stroke="#16a34a" />
+      <!-- Cabecalho -->
+      <rect x="0" y="0" width="465" height="50" fill="#dcfce7" rx="6" ry="6" />
+      <rect x="0" y="40" width="465" height="10" fill="#dcfce7" />
+      <line x1="0" y1="50" x2="465" y2="50" stroke="#16a34a" stroke-width="2.5" />
+      <text class="box-header" x="232" y="35" fill="#15803d">OrdemServico</text>
       
-      <text class="attr-text" x="18" y="72">- Integer id</text>
-      <text class="attr-text" x="18" y="100">- String descricao</text>
-      <text class="attr-text" x="18" y="128">- LocalDateTime dataAbertura</text>
-      <text class="attr-text" x="18" y="156">- StatusOrdem status</text>
-      <text class="attr-text" x="18" y="184">- Cliente cliente</text>
-      <text class="attr-text" x="18" y="212">- Usuario tecnico</text>
+      <!-- Linhas zebradas de fundo -->
+      <rect x="1" y="88" width="463" height="38" fill="#f8fafc" />
+      <rect x="1" y="164" width="463" height="38" fill="#f8fafc" />
+      <rect x="1" y="240" width="463" height="38" fill="#f8fafc" />
+      <rect x="1" y="336" width="463" height="58" fill="#f8fafc" />
+
+      <!-- Linhas horizontais separadoras dos atributos -->
+      <line class="row-line" x1="0" y1="88" x2="465" y2="88" />
+      <line class="row-line" x1="0" y1="126" x2="465" y2="126" />
+      <line class="row-line" x1="0" y1="164" x2="465" y2="164" />
+      <line class="row-line" x1="0" y1="202" x2="465" y2="202" />
+      <line class="row-line" x1="0" y1="240" x2="465" y2="240" />
       
-      <line x1="12" y1="230" x2="358" y2="230" stroke="#cbd5e1" stroke-width="2" />
-      <text class="method-text" x="18" y="258">+ atualizarStatus(StatusOrdem): void</text>
-      <text class="method-text" x="18" y="286">+ validarTransicaoEstado(): boolean</text>
+      <!-- Atributos -->
+      <text class="attr-text" x="16" y="75">- id: Integer</text>
+      <text class="attr-text" x="16" y="113">- descricao: String</text>
+      <text class="attr-text" x="16" y="151">- dataAbertura: LocalDateTime</text>
+      <text class="attr-text" x="16" y="189">- status: StatusOrdem</text>
+      <text class="attr-text" x="16" y="227">- cliente: Cliente</text>
+      <text class="attr-text" x="16" y="265">- tecnico: Usuario</text>
+      
+      <!-- Divisória sólida entre Atributos e Métodos -->
+      <line x1="0" y1="285" x2="465" y2="285" stroke="#16a34a" stroke-width="2.5" />
+      <rect x="1" y="286" width="463" height="28" fill="#dcfce7" />
+      <text x="232" y="305" font-family="Arial, sans-serif" font-size="14.5" fill="#15803d" font-weight="800" text-anchor="middle">Regras de Negócio / Métodos de Domínio</text>
+      <line class="row-line" x1="0" y1="314" x2="465" y2="314" stroke-width="2" />
+
+      <!-- Linha entre os métodos -->
+      <line class="row-line" x1="0" y1="356" x2="465" y2="356" />
+
+      <!-- Métodos -->
+      <text class="method-text" x="16" y="342">+ atualizarStatus(StatusOrdem): void</text>
+      <text class="method-text" x="16" y="384">+ validarTransicaoEstado(): boolean</text>
     </g>
 
     <!-- ==================== ENUM STATUS ORDEM (DIREITA - INFERIOR) ==================== -->
-    <g transform="translate(830, 205)">
-      <rect class="uml-box" width="190" height="210" stroke="#16a34a" stroke-dasharray="5 4" />
-      <rect x="0" y="0" width="190" height="46" fill="#dcfce7" rx="6" ry="6" />
-      <rect x="0" y="36" width="190" height="10" fill="#dcfce7" />
-      <line x1="0" y1="46" x2="190" y2="46" stroke="#16a34a" stroke-width="2.5" />
-      <text class="box-sub" x="95" y="18">&laquo;enumeration&raquo;</text>
-      <text class="box-header" x="95" y="38" fill="#15803d" font-size="17">StatusOrdem</text>
+    <g transform="translate(945, 210)">
+      <rect class="uml-box" width="210" height="258" stroke="#16a34a" stroke-dasharray="5 4" />
+      <!-- Cabecalho -->
+      <rect x="0" y="0" width="210" height="52" fill="#dcfce7" rx="6" ry="6" />
+      <rect x="0" y="42" width="210" height="10" fill="#dcfce7" />
+      <line x1="0" y1="52" x2="210" y2="52" stroke="#16a34a" stroke-width="2.5" />
+      <text class="box-sub" x="105" y="20">&laquo;enumeration&raquo;</text>
+      <text class="box-header" x="105" y="43" fill="#15803d" font-size="20">StatusOrdem</text>
       
-      <text class="attr-text" x="20" y="80" fill="#166534">+ ABERTA</text>
-      <text class="attr-text" x="20" y="112" fill="#166534">+ EM_ANDAMENTO</text>
-      <text class="attr-text" x="20" y="144" fill="#166534">+ CONCLUIDA</text>
-      <text class="attr-text" x="20" y="176" fill="#166534">+ CANCELADA</text>
+      <!-- Linhas zebradas e de tabela -->
+      <rect x="1" y="103" width="208" height="51" fill="#f8fafc" />
+      <rect x="1" y="205" width="208" height="51" fill="#f8fafc" />
+
+      <line class="row-line" x1="0" y1="103" x2="210" y2="103" />
+      <line class="row-line" x1="0" y1="154" x2="210" y2="154" />
+      <line class="row-line" x1="0" y1="205" x2="210" y2="205" />
+
+      <text class="attr-text" x="16" y="88" fill="#166534">+ ABERTA</text>
+      <text class="attr-text" x="16" y="139" fill="#166534">+ EM_ANDAMENTO</text>
+      <text class="attr-text" x="16" y="190" fill="#166534">+ CONCLUIDA</text>
+      <text class="attr-text" x="16" y="241" fill="#166534">+ CANCELADA</text>
     </g>
 
     <!-- Linha OrdemServico -> StatusOrdem (estado) -->
-    <path class="rel-line" d="M 780, 310 L 830, 310" stroke="#475569" stroke-dasharray="5 4" marker-end="url(#dash-arrow)" />
-    <rect x="785" y="298" width="45" height="22" fill="#ffffff" rx="4" stroke="#cbd5e1" stroke-width="1.2" />
-    <text class="rel-label" x="807" y="314" fill="#475569" font-size="12">estado</text>
+    <path class="rel-line" d="M 910, 339 L 945, 339" stroke="#475569" stroke-dasharray="5 4" marker-end="url(#dash-arrow)" />
 
-    <!-- Linha Usuario -> OrdemServico (responsavelPor 1 : 0..*) -->
-    <path class="rel-line" d="M 350, 180 C 385, 180 385, 230 410, 230" stroke="#2563eb" marker-end="url(#arrow)" />
-    <text class="card-label" x="358" y="172">1</text>
-    <rect x="345" y="196" width="60" height="22" fill="#ffffff" rx="4" stroke="#93c5fd" stroke-width="1.2" />
-    <text class="rel-label" x="375" y="211" font-size="11.5">atende</text>
-    <text class="card-label" x="390" y="222">0..*</text>
+    <!-- ==================== RELACIONAMENTOS ASSOCIATIVOS ==================== -->
+
+    <!-- Linha Usuario -> OrdemServico (atende 1 : 0..*) -->
+    <path class="rel-line" d="M 355, 200 C 390, 200 400, 440 443, 440" stroke="#2563eb" marker-end="url(#arrow)" />
+    <text class="card-label" x="365" y="192">1</text>
+    <rect x="372" y="300" width="60" height="28" fill="#ffffff" rx="6" stroke="#2563eb" stroke-width="2" />
+    <text class="rel-label" x="402" y="319">atende</text>
+    <text class="card-label" x="415" y="432">0..*</text>
 
     <!-- Linha Cliente -> OrdemServico (solicita 1 : 0..*) -->
-    <path class="rel-line" d="M 350, 390 L 410, 390" stroke="#2563eb" marker-end="url(#arrow)" />
-    <text class="card-label" x="358" y="382">1</text>
-    <rect x="350" y="378" width="55" height="22" fill="#ffffff" rx="4" stroke="#93c5fd" stroke-width="1.2" />
-    <text class="rel-label" x="377" y="393" font-size="11.5">solicita</text>
-    <text class="card-label" x="388" y="382">0..*</text>
+    <path class="rel-line" d="M 355, 430 C 390, 430 400, 412 443, 412" stroke="#2563eb" marker-end="url(#arrow)" />
+    <text class="card-label" x="365" y="422">1</text>
+    <rect x="372" y="450" width="60" height="28" fill="#ffffff" rx="6" stroke="#2563eb" stroke-width="2" />
+    <text class="rel-label" x="402" y="469">solicita</text>
+    <text class="card-label" x="415" y="404">0..*</text>
 
   </svg>
 </div>

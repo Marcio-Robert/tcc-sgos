@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Figura 4.3 - Postman Ultra Zoom e Fontes Grandes</title>
+  <title>Figura 4.3 - Teste Postman com Tabela de Código e Linhas Explícitas</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -15,8 +15,8 @@
       margin: 0;
     }
     .postman-window {
-      width: 1100px;
-      height: 680px;
+      width: 1280px;
+      height: 760px;
       background: #ffffff;
       border: 3px solid #334155;
       border-radius: 12px;
@@ -24,56 +24,57 @@
       display: flex;
       flex-direction: column;
     }
-    /* Header Window */
+
+    /* Top Bar */
     .top-bar {
       background: #f1f5f9;
-      height: 52px;
-      padding: 0 20px;
+      height: 48px;
+      padding: 0 18px;
       display: flex;
       align-items: center;
-      border-bottom: 2.5px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
     }
-    .dots { display: flex; gap: 10px; }
-    .dot { width: 16px; height: 16px; border-radius: 50%; }
+    .dots { display: flex; gap: 8px; }
+    .dot { width: 14px; height: 14px; border-radius: 50%; }
     .dot.r { background: #ef4444; }
     .dot.y { background: #f59e0b; }
     .dot.g { background: #22c55e; }
     .app-title {
-      margin-left: 20px;
+      margin-left: 18px;
       color: #1e293b;
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
     }
 
     /* URL Request Bar */
     .url-section {
       background: #ffffff;
-      height: 86px;
-      padding: 0 20px;
+      height: 76px;
+      padding: 0 18px;
       display: flex;
       align-items: center;
       gap: 14px;
-      border-bottom: 2.5px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
     }
     .method-badge {
       background: #dcfce7;
       color: #15803d;
       font-family: 'Consolas', monospace;
       font-weight: 800;
-      font-size: 32px;
-      padding: 8px 24px;
+      font-size: 28px;
+      padding: 8px 22px;
       border-radius: 8px;
-      border: 2.5px solid #16a34a;
+      border: 2px solid #16a34a;
     }
     .url-input {
       flex: 1;
       background: #f8fafc;
-      border: 2.5px solid #64748b;
+      border: 2px solid #64748b;
       border-radius: 8px;
       padding: 8px 18px;
       color: #0f172a;
       font-family: 'Consolas', 'Courier New', monospace;
-      font-size: 32px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: 0.5px;
     }
@@ -81,46 +82,36 @@
       background: #2563eb;
       color: #ffffff;
       font-weight: 800;
-      font-size: 30px;
-      padding: 10px 32px;
+      font-size: 26px;
+      padding: 10px 30px;
       border-radius: 8px;
       border: none;
     }
 
-    /* Status & Performance Badges Bar */
+    /* Response Header & Metrics */
     .response-header {
       background: #f8fafc;
-      height: 72px;
-      padding: 0 20px;
+      height: 62px;
+      padding: 0 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 2.5px solid #cbd5e1;
+      border-bottom: 2px solid #cbd5e1;
     }
     .response-title {
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 800;
       color: #0f172a;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .response-title span {
-      background: #e2e8f0;
-      color: #334155;
-      font-size: 18px;
-      padding: 4px 10px;
-      border-radius: 6px;
     }
     .response-metrics {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
     }
     .metric-badge {
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-size: 26px;
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 23px;
       font-weight: 800;
       display: flex;
       align-items: center;
@@ -128,12 +119,12 @@
     .badge-status {
       background: #dcfce7;
       color: #15803d;
-      border: 2.5px solid #16a34a;
+      border: 2px solid #16a34a;
     }
     .badge-time {
       background: #dbeafe;
       color: #1d4ed8;
-      border: 2.5px solid #2563eb;
+      border: 2px solid #2563eb;
     }
     .badge-size {
       background: #f1f5f9;
@@ -141,44 +132,67 @@
       border: 2px solid #94a3b8;
     }
 
-    /* JSON Response Area */
-    .json-container {
+    /* TABELA DE CÓDIGO COM LINHAS EXPLÍCITAS */
+    .code-table-container {
       flex: 1;
       background: #ffffff;
-      padding: 24px 24px;
+      padding: 12px 18px;
       display: flex;
     }
-    .line-numbers {
-      width: 45px;
-      font-family: 'Consolas', monospace;
-      font-size: 33px;
-      line-height: 1.48;
-      color: #94a3b8;
-      font-weight: 700;
-      text-align: right;
-      padding-right: 18px;
-      border-right: 2.5px solid #cbd5e1;
-      user-select: none;
+    table.json-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 2px solid #64748b;
+      font-family: 'Consolas', 'Courier New', monospace;
+      background: #ffffff;
     }
-    .json-code {
-      flex: 1;
-      padding-left: 24px;
-      font-family: 'Consolas', monospace;
-      font-size: 33px;
+    table.json-table th {
+      background: #f1f5f9;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 19px;
       font-weight: 800;
-      line-height: 1.48;
-      color: #0f172a;
+      color: #1e293b;
+      border: 1.5px solid #94a3b8;
+      padding: 6px 12px;
+    }
+    table.json-table td {
+      border: 1.5px solid #cbd5e1;
+      padding: 6px 14px;
+      vertical-align: middle;
+      font-size: 26.5px;
+      font-weight: 800;
+      line-height: 1.4;
       white-space: pre;
     }
+    table.json-table td.col-line {
+      width: 65px;
+      text-align: center;
+      font-weight: 800;
+      color: #64748b;
+      background-color: #f8fafc;
+      border-right: 2.5px solid #94a3b8;
+      user-select: none;
+    }
+    table.json-table td.col-code {
+      color: #0f172a;
+    }
+    table.json-table tr.even {
+      background-color: #ffffff;
+    }
+    table.json-table tr.odd {
+      background-color: #f8fafc;
+    }
+
+    /* Cores de Sintaxe JSON */
     .j-key { color: #0369a1; }
     .j-str { color: #15803d; }
     .j-num { color: #b45309; }
-    .j-status {
+    .j-badge {
       background: #dcfce7;
       color: #15803d;
       padding: 2px 8px;
       border-radius: 4px;
-      border: 2px solid #16a34a;
+      border: 1.5px solid #16a34a;
     }
   </style>
 </head>
@@ -192,19 +206,19 @@
       <span class="dot y"></span>
       <span class="dot g"></span>
     </div>
-    <div class="app-title">Postman • Simulação de Requisição HTTP (SGOS API)</div>
+    <div class="app-title">Postman • Simulação e Validação da API RESTful (SGOS Backend)</div>
   </div>
 
-  <!-- URL Request Section -->
+  <!-- URL Request Bar -->
   <div class="url-section">
     <div class="method-badge">GET</div>
     <div class="url-input">http://localhost:8080/api/ordens</div>
     <div class="send-btn">Send</div>
   </div>
 
-  <!-- Status & Performance Metrics -->
+  <!-- Status & Latency Badges -->
   <div class="response-header">
-    <div class="response-title">Response Body <span>JSON</span></div>
+    <div class="response-title">Corpo da Resposta (Response Body - JSON)</div>
     <div class="response-metrics">
       <div class="metric-badge badge-status">Status: 200 OK</div>
       <div class="metric-badge badge-time">Time: 24 ms</div>
@@ -212,30 +226,58 @@
     </div>
   </div>
 
-  <!-- JSON Body (Font 33px Ultra Bold) -->
-  <div class="json-container">
-    <div class="line-numbers">
-1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-    </div>
-    <div class="json-code">[
-  {
-    <span class="j-key">"id"</span>: <span class="j-num">1</span>,
-    <span class="j-key">"descricao"</span>: <span class="j-str">"Manutenção preventiva no servidor (RAID 5)"</span>,
-    <span class="j-key">"dataAbertura"</span>: <span class="j-str">"2026-10-10T09:30:00"</span>,
-    <span class="j-key">"status"</span>: <span class="j-status">"EM_ANDAMENTO"</span>,
-    <span class="j-key">"cliente"</span>: { <span class="j-key">"id"</span>: <span class="j-num">1</span>, <span class="j-key">"nome"</span>: <span class="j-str">"Tech Solutions"</span> },
-    <span class="j-key">"tecnico"</span>: { <span class="j-key">"id"</span>: <span class="j-num">2</span>, <span class="j-key">"nome"</span>: <span class="j-str">"Lucas Oliveira"</span> }
-  }
-]</div>
+  <!-- Tabela de Código com Linhas e Numeração -->
+  <div class="code-table-container">
+    <table class="json-table">
+      <thead>
+        <tr>
+          <th style="width: 70px;">Linha</th>
+          <th style="text-align: left; padding-left: 16px;">Instrução de Código JSON Retornada pelo Backend</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="even">
+          <td class="col-line">1</td>
+          <td class="col-code">[</td>
+        </tr>
+        <tr class="odd">
+          <td class="col-line">2</td>
+          <td class="col-code">  {</td>
+        </tr>
+        <tr class="even">
+          <td class="col-line">3</td>
+          <td class="col-code">    <span class="j-key">"id"</span>: <span class="j-num">1</span>,</td>
+        </tr>
+        <tr class="odd">
+          <td class="col-line">4</td>
+          <td class="col-code">    <span class="j-key">"descricao"</span>: <span class="j-str">"Manutenção preventiva no servidor (RAID 5)"</span>,</td>
+        </tr>
+        <tr class="even">
+          <td class="col-line">5</td>
+          <td class="col-code">    <span class="j-key">"dataAbertura"</span>: <span class="j-str">"2026-10-10T09:30:00"</span>,</td>
+        </tr>
+        <tr class="odd">
+          <td class="col-line">6</td>
+          <td class="col-code">    <span class="j-key">"status"</span>: <span class="j-badge">"EM_ANDAMENTO"</span>,</td>
+        </tr>
+        <tr class="even">
+          <td class="col-line">7</td>
+          <td class="col-code">    <span class="j-key">"cliente"</span>: { <span class="j-key">"id"</span>: <span class="j-num">1</span>, <span class="j-key">"nome"</span>: <span class="j-str">"Tech Solutions Informática Ltda"</span> },</td>
+        </tr>
+        <tr class="odd">
+          <td class="col-line">8</td>
+          <td class="col-code">    <span class="j-key">"tecnico"</span>: { <span class="j-key">"id"</span>: <span class="j-num">2</span>, <span class="j-key">"nome"</span>: <span class="j-str">"Lucas Oliveira (Técnico)"</span> }</td>
+        </tr>
+        <tr class="even">
+          <td class="col-line">9</td>
+          <td class="col-code">  }</td>
+        </tr>
+        <tr class="odd">
+          <td class="col-line">10</td>
+          <td class="col-code">]</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </div>
 

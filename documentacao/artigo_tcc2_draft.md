@@ -34,39 +34,39 @@ Dessa maneira, este estudo tem como objetivo projetar, implementar e validar uma
 
 2.1 Gestão da Manutenção Corporativa e Fluxos de Ordens de Serviço
 
-A gestão de manutenção transcendeu a postura puramente corretiva de reparo de equipamentos e consolidou-se como atividade estratégica voltada à redução do tempo ocioso e ampliação da vida útil dos ativos corporativos. (KARDEC; NASCIF, 2012).
+A gestão de manutenção transcendeu a postura puramente corretiva de reparo de equipamentos e consolidou-se como atividade estratégica voltada à redução do tempo ocioso e à ampliação da vida útil dos ativos corporativos. (KARDEC; NASCIF, 2012).
 
-A Ordem de Serviço (OS) constitui o documento formal encarregado de autorizar, direcionar e registrar as demandas técnicas, dados do demandante, materiais e horários de atendimento. (KARDEC; NASCIF, 2012). A ausência de validações transacionais em registros manuais ou planilhas provoca distorções de custos e extravio histórico, tornando a digitalização indispensável à transparência operacional. (KARDEC; NASCIF, 2012).
+No âmbito do planejamento e controle da manutenção, a Ordem de Serviço (OS) constitui o instrumento formal encarregado de autorizar, priorizar, direcionar e documentar os serviços técnicos executados, vinculando solicitantes, recursos humanos e prazos de atendimento. (VIANA, 2002). A padronização dos procedimentos de registro e a manutenção de um histórico consistente de intervenções são essenciais para identificar causas recorrentes de falhas e eliminar desvios operacionais provocados por controles informais. (XENOS, 2014). Nesse cenário, a adoção de sistemas de informação gerenciais estruturados substitui controles manuais e planilhas desconectadas por fluxos digitais confiáveis, fornecendo rastreabilidade e suporte efetivo à tomada de decisão organizacional. (LAUDON; LAUDON, 2014).
 
 2.2 Arquitetura Orientada a Serviços e o Estilo RESTful
 
-A superação dos acoplamentos rígidos característicos de sistemas monolíticos tradicionais impulsionou a adoção de arquiteturas orientadas a serviços distribuídos. (FIELDING, 2000).
+A arquitetura REST (Representational State Transfer) define um conjunto de restrições para sistemas distribuídos em hipermídia, com destaque para a ausência de estado (statelessness), segundo a qual cada requisição contém todos os elementos necessários ao seu processamento sem dependência de sessões residuais no servidor. (FIELDING, 2000).
 
-O estilo arquitetural REST fundamenta-se na restrição obrigatória de ausência de estado (statelessness), na qual cada requisição contém a totalidade dos elementos necessários para seu processamento sem dependência de sessões residuais no servidor. (FIELDING, 2000). Essa independência de estado assegura escalabilidade horizontal e impede que falhas na camada visual afetem a consistência transacional do servidor de aplicação. (FIELDING, 2000).
+Sob a perspectiva da arquitetura orientada a serviços, o desacoplamento entre provedores e consumidores reduz dependências rígidas e favorece a reutilização de capacidades de negócio por meio de contratos explícitos e bem definidos. (ERL, 2008). Essa segmentação de serviços distribuídos promove a evolução independente dos módulos e impede que falhas localizadas na camada de interface comprometam a estabilidade do núcleo transacional da aplicação. (NEWMAN, 2021). Ao contrastar arquiteturas monolíticas e distribuídas, destaca-se que a decomposição modular eleva a manutenibilidade e a capacidade de escala de sistemas sujeitos a constantes evoluções de requisitos. (RICHARDS; FORD, 2020). Complementarmente, a padronização de serviços web RESTful viabiliza a interoperabilidade entre plataformas heterogêneas e simplifica a verificação automatizada de contratos de comunicação em ambientes distribuídos. (EHSAN et al., 2022).
 
 2.3 Semântica do Protocolo HTTP e o Modelo de Maturidade de Richardson
 
-A avaliação da aderência aos princípios arquiteturais de rede estrutura-se formalmente no Modelo de Maturidade de Richardson, o qual categoriza a evolução das APIs web em quatro níveis progressivos de maturidade. (RICHARDSON; RUBY, 2007).
+A construção de serviços orientados a recursos pressupõe o endereçamento inequívoco das entidades de negócio por meio de identificadores uniformes (URIs) operados sobre uma interface padronizada e previsível. (RICHARDSON; RUBY, 2007).
 
-O Nível 2 de Richardson estabelece o uso canônico dos métodos HTTP (GET para consultas seguras, POST para criação, PUT para atualização de estado e DELETE para remoção), combinados a códigos de status padronizados como 200, 201, 400 e 404 para eliminar ambiguidades de processamento. (RICHARDSON; RUBY, 2007).
+A aderência prática a esses princípios é sistematizada no Modelo de Maturidade de Richardson, cujo Nível 2 caracteriza-se pela combinação de múltiplos recursos endereçáveis com a utilização semântica dos verbos HTTP e dos códigos de resposta do protocolo. (WEBBER; PARASTATIDIS; ROBINSON, 2010). Na especificação do protocolo HTTP, métodos como GET, POST, PUT e DELETE expressam intenções distintas de consulta, criação, atualização e remoção, enquanto códigos padronizados como 200, 201, 400 e 404 comunicam com precisão o desfecho de cada transação entre cliente e servidor. (GOURLEY; TOTTY, 2002). Adicionalmente, boas práticas de design de APIs recomendam o uso de substantivos no plural para representar coleções de recursos e respostas estruturadas de erro, eliminando ambiguidades de integração para os clientes consumidores. (MASSÉ, 2011).
 
 2.4 Frameworks Corporativos e Camada de Domínio em Java
 
-A plataforma Java mantém liderança corporativa impulsionada pelo framework Spring Boot, o qual introduz convenção sobre configuração (convention over configuration) e injeção de dependências para dispensar arquivos XML verbosos. (WALLS, 2022).
+No ecossistema corporativo Java, o framework Spring Boot acelera a entrega de serviços web ao adotar convenção sobre configuração, autoconfiguração de componentes e injeção de dependências, dispensando extensas declarações manuais em XML. (WALLS, 2022).
 
-A arquitetura interna do backend organiza-se na segregação de controladores, serviços e repositórios mediada pelo Spring Data JPA e Hibernate. (WALLS, 2022). Essa divisão estabelece fronteiras claras de domínio (bounded contexts), garantindo modularidade, manutenibilidade e isolamento em testes automatizados. (NEWMAN, 2021).
+A modelagem orientada ao domínio recomenda concentrar as entidades, regras de negócio e invariantes operacionais em fronteiras bem delimitadas (bounded contexts), assegurando que o código reflita com fidelidade os conceitos do processo gerenciado. (EVANS, 2003). Para sustentar a persistência dessas entidades em bancos relacionais, o mapeamento objeto-relacional mediado por JPA e Hibernate abstrai consultas SQL repetitivas, gerencia o ciclo de vida dos objetos e preserva a integridade referencial das associações. (BAUER; KING; GREGORY, 2015). No plano de implementação em Java, o emprego rigoroso de encapsulamento, tipagem forte e enumerações seguras reduz erros em tempo de execução e fortalece a confiabilidade das transições de estado do domínio. (BLOCH, 2018). Por fim, a organização do backend em camadas distintas de controladores, serviços e repositórios isola as regras centrais de negócio de detalhes de transporte e persistência, facilitando a testabilidade e a manutenção evolutiva do software. (MARTIN, 2017).
 
 2.5 Interoperabilidade Neutra de Dados com a Notação JSON
 
-A notação JSON (JavaScript Object Notation) é o padrão normativo de intercâmbio textual agnóstico para tráfego em rede estabelecido pela RFC 8259 da Internet Engineering Task Force. (BRAY, 2017).
+A notação JSON (JavaScript Object Notation) constitui o padrão normativo de intercâmbio textual agnóstico para comunicação em rede, formalizado pela especificação RFC 8259 da Internet Engineering Task Force. (BRAY, 2017).
 
-A utilização de tipos primitivos universais reduz o consumo de largura de banda e viabiliza a rápida serialização e desserialização entre tecnologias heterogêneas por meio de contratos pré-definidos. (BRAY, 2017).
+Concebida como um subconjunto enxuto de estruturas de dados composto por objetos chave-valor e vetores ordenados, a sintaxe JSON dispensa marcações verbosas e facilita a leitura tanto por humanos quanto por interpretadores de múltiplas linguagens. (CROCKFORD, 2008). Estudos comparativos entre formatos de troca de dados demonstram que o JSON apresenta desempenho superior em velocidade de análise sintática e menor consumo de recursos computacionais e de largura de banda quando comparado ao XML. (NURSEITOV et al., 2009). Em sistemas distribuídos orientados a dados, a serialização textual padronizada simplifica a interoperabilidade entre serviços escritos em ecossistemas distintos e favorece a evolução compatível dos contratos de integração. (KLEPPMANN, 2017).
 
 2.6 Camada de Apresentação Consumidora e Desacoplamento no Frontend
 
-A camada de apresentação atua de forma otimizada mediante o uso da linguagem PHP para renderização ágil de páginas do lado do servidor (Server-Side Rendering). (LERDORF; MACINTYRE; TATROE, 2020).
+Na camada de apresentação web, a linguagem PHP viabiliza a renderização dinâmica de páginas no lado do servidor (Server-Side Rendering) com baixo custo operacional e ampla compatibilidade com servidores HTTP convencionais. (LERDORF; MACINTYRE; TATROE, 2020).
 
-A emissão de chamadas HTTP via cURL nativo restringe a aplicação visual ao papel estrito de cliente consumidor sem credenciais diretas de banco de dados. (LERDORF; MACINTYRE; TATROE, 2020). Essa barreira de isolamento arquitetural protege os recursos de persistência e viabiliza a evolução independente das interfaces de usuário. (NEWMAN, 2021).
+Quando empregado como cliente consumidor de serviços web, o PHP comunica-se com APIs externas por meio da biblioteca nativa cURL, realizando requisições HTTP padronizadas e decodificando cargas JSON sem estabelecer conexões diretas ao banco de dados. (MITCHELL, 2016). A adoção de práticas modernas de programação na linguagem, incluindo encapsulamento das rotinas de comunicação, validação rigorosa de entradas e tratamento defensivo de falhas de rede, eleva a segurança e a previsibilidade da interface web. (LOCKHART, 2015). Sob a ótica da Engenharia de Software, o isolamento entre a camada de apresentação e a lógica de negócio reduz o impacto de modificações visuais sobre o núcleo do sistema e favorece a manutenibilidade contínua. (SOMMERVILLE, 2019). Essa separação arquitetural também permite que diferentes interfaces clientes evoluam de maneira independente, assegurando maior clareza operacional, usabilidade e resiliência na interação com o usuário final. (PRESSMAN; MAXIM, 2016).
 
 3. METODOLOGIA
 
@@ -88,13 +88,9 @@ Na quinta etapa, submeteu-se o ecossistema a uma matriz de 16 testes de integra�
 
 4.1 Modelagem Estrutural e Arquitetura de Dados
 
-A fase de engenharia de dados priorizou a normalização e a garantia das propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade). O domínio operacional foi sintetizado em três tabelas centrais no Sistema Gerenciador de Banco de Dados MySQL: usuarios, clientes e ordens_servico, conforme representado na Figura 4.1.
+A fase de engenharia de dados priorizou a normalização e a garantia das propriedades ACID (Atomicidade, Consistência, Isolamento e Durabilidade). O domínio operacional foi sintetizado em três tabelas centrais no Sistema Gerenciador de Banco de Dados MySQL: usuarios, clientes e ordens_servico, cuja estrutura relacional completa e os respectivos relacionamentos de cardinalidade encontram-se detalhados no Anexo A.
 
 A tabela usuarios armazena os operadores do sistema, segregados pelo campo perfil (GESTOR e TECNICO), exigindo autenticidade por meio de restrição de unicidade no endereço de e-mail. A tabela clientes registra os demandantes dos atendimentos, contendo atributos de identificação e localização física. No núcleo do esquema, a tabela ordens_servico centraliza os atendimentos técnicos, contendo a descrição da demanda, carimbo de abertura e o campo de estado status.
-
-Figura 4.1 – Diagrama estrutural de dados do sistema (DER)
-[Inserir imagem: figura1_der.png]
-Fonte: Elaborado pelo autor (2026).
 
 Na camada de dados, configurou-se o motor de armazenamento InnoDB com restrições de integridade referencial ON DELETE RESTRICT ON UPDATE CASCADE nas chaves estrangeiras cliente_id e tecnico_id. Essa regra foi validada no caso de teste CT-02: ao submeter comandos SQL que tentavam registrar ordens com chaves inexistentes ou remover clientes vinculados a chamados ativos, o banco de dados bloqueou a operação com o erro MySQL 1452. Essa proteção física no banco impede a ocorrência de dados órfãos e assegura a consistência das tabelas mesmo em situações de exclusão indevida. Além disso, a codificação foi padronizada em utf8mb4_unicode_ci, garantindo a integridade ortográfica dos textos técnicos.
 
@@ -102,11 +98,7 @@ Na camada de dados, configurou-se o motor de armazenamento InnoDB com restriçõ
 
 O backend do SGOS foi concebido em Java 17 sobre o Spring Boot 3, estruturado sob o padrão arquitetural em camadas lógicas: Controladores, Serviços e Repositórios. Para mitigar o consumo excessivo de recursos e a latência de rede decorrentes da abertura repetida de conexões, a integração com o banco de dados foi intermediada pelo pool de alto desempenho HikariCP (SgosHikariPool), configurado com pré-alocação e timeout de 30 segundos, validado no teste CT-06.
 
-A estrutura orientada a objetos das entidades de domínio e suas associações mapeadas pelo Spring Data JPA é apresentada no diagrama de classes da Figura 4.2.
-
-Figura 4.2 – Diagrama de classes UML do modelo de domínio backend
-[Inserir imagem: figura2_uml_classes.png]
-Fonte: Elaborado pelo autor (2026).
+Na camada de domínio mapeada pelo Spring Data JPA, as entidades Usuario, Cliente e OrdemServico encapsulam os atributos persistidos e os relacionamentos de associação muitos-para-um (@ManyToOne com carregamento preguiçoso LAZY), integradas às enumerações PerfilUsuario (GESTOR e TECNICO) e StatusOrdem (ABERTA, EM_ANDAMENTO, CONCLUIDA e CANCELADA) e aos métodos de regra de negócio responsáveis pela atualização e validação das transições de estado, conforme detalhado no diagrama de classes constante no Anexo B.
 
 A exposição das rotas obedece rigorosamente ao Nível 2 de Richardson, mapeando os recursos por meio de substantivos no plural (/api/ordens, /api/clientes, /api/usuarios) e utilizando verbos HTTP semânticos. O padrão de implementação das rotas e a injeção dos serviços de domínio são sintetizados no Código 4.1.
 
@@ -146,11 +138,7 @@ Além disso, a camada em PHP foi testada para resiliência a falhas de rede (cas
 
 4.4 Avaliação do Desempenho Arquitetural e Validação Empírica
 
-A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de clientes HTTP com o software Postman, constatou-se a conformidade dos contratos JSON e a prontidão das respostas, apresentando tempos médios de resposta de 24 milissegundos para requisições de listagem completa, com código de retorno 200 OK, conforme retrata a simulação registrada na Figura 4.3.
-
-Figura 4.3 – Teste de integração da API e medição de latência via Postman
-[Inserir imagem: figura3_postman_crop.png]
-Fonte: Elaborado pelo autor (2026).
+A validação da interoperabilidade e da estabilidade da comunicação distribuiu-se em uma matriz de 16 Casos de Teste (CT-01 a CT-16) homologados ao longo dos quatro ciclos de desenvolvimento. Na simulação de requisições HTTP com o software Postman sobre o endpoint de listagem de ordens de serviço (GET /api/ordens), constatou-se a plena conformidade estrutural dos contratos JSON retornados, com código de status 200 OK e tempo médio de resposta de 24 milissegundos, conforme evidenciado no registro de execução constante no Anexo C.
 
 Para consolidar as evidências qualitativas e comprovar que o ecossistema operou sem regressões, o Quadro 4.1 sintetiza a bateria formal de 16 testes de integração executada no artefato, agrupada de acordo com as quatro camadas fundamentais da arquitetura.
 
@@ -184,16 +172,71 @@ c) Motor de campos personalizados: implementação de estrutura dinâmica de met
 
 REFERÊNCIAS
 
+BAUER, C.; KING, G.; GREGORY, G. Java Persistence with Hibernate. 2. ed. Shelter Island: Manning Publications, 2015.
+
+BLOCH, J. Effective Java. 3. ed. Boston: Addison-Wesley, 2018.
+
 BRAY, T. (Ed.). The JavaScript Object Notation (JSON) Data Interchange Format. RFC 8259, Internet Engineering Task Force (IETF), dez. 2017. Disponível em: https://datatracker.ietf.org/doc/html/rfc8259. Acesso em: 08 out. 2026.
+
+CROCKFORD, D. JavaScript: The Good Parts. Sebastopol: O'Reilly Media, 2008.
+
+EHSAN, A.; ABUHALIQA, M. A. M. E.; CATAL, C.; MISHRA, D. RESTful API Testing Methodologies: Rationale, Challenges, and Solution Directions. Applied Sciences, v. 12, n. 9, p. 1-16, 2022. DOI: https://doi.org/10.3390/app12094369.
+
+ERL, T. SOA: Principles of Service Design. Upper Saddle River: Prentice Hall, 2008.
+
+EVANS, E. Domain-Driven Design: Tackling Complexity in the Heart of Software. Boston: Addison-Wesley, 2003.
 
 FIELDING, R. T. Architectural Styles and the Design of Network-based Software Architectures. 2000. 162 f. Tese (Doutorado em Ciência da Computação) – University of California, Irvine, 2000. Disponível em: https://www.ics.uci.edu/~fielding/pubs/dissertation/top.htm. Acesso em: 08 out. 2026.
 
+GOURLEY, D.; TOTTY, B. HTTP: The Definitive Guide. Sebastopol: O'Reilly Media, 2002.
+
 KARDEC, A.; NASCIF, J. Manutenção: Função Estratégica. 4. ed. Rio de Janeiro: Qualitymark Editora, 2012.
+
+KLEPPMANN, M. Designing Data-Intensive Applications: The Big Ideas Behind Reliable, Scalable, and Maintainable Systems. Sebastopol: O'Reilly Media, 2017.
+
+LAUDON, K. C.; LAUDON, J. P. Sistemas de Informação Gerenciais. 11. ed. São Paulo: Pearson Education do Brasil, 2014.
 
 LERDORF, R.; MACINTYRE, P.; TATROE, K. Programming PHP: Creating Dynamic Web Pages. 4. ed. Sebastopol: O'Reilly Media, 2020.
 
+LOCKHART, J. Modern PHP: New Features and Good Practices. Sebastopol: O'Reilly Media, 2015.
+
+MARTIN, R. C. Clean Architecture: A Craftsman's Guide to Software Structure and Design. Boston: Prentice Hall, 2017.
+
+MASSÉ, M. REST API Design Rulebook: Designing Consistent RESTful Web Service Interfaces. Sebastopol: O'Reilly Media, 2011.
+
+MITCHELL, L. J. PHP Web Services: APIs for the Modern Web. 2. ed. Sebastopol: O'Reilly Media, 2016.
+
 NEWMAN, S. Building Microservices: Designing Fine-Grained Systems. 2. ed. Sebastopol: O'Reilly Media, 2021.
+
+NURSEITOV, N.; PAULSON, M.; REYNOLDS, R.; IZURIETA, C. Comparison of JSON and XML Data Interchange Formats: A Case Study. In: INTERNATIONAL CONFERENCE ON COMPUTER APPLICATIONS IN INDUSTRY AND ENGINEERING (CAINE), 22., 2009, San Francisco. Proceedings [...]. Cary: ISCA, 2009. p. 157-162.
+
+PRESSMAN, R. S.; MAXIM, B. R. Engenharia de Software: Uma Abordagem Profissional. 8. ed. Porto Alegre: AMGH, 2016.
+
+RICHARDS, M.; FORD, N. Fundamentals of Software Architecture: An Engineering Approach. Sebastopol: O'Reilly Media, 2020.
 
 RICHARDSON, L.; RUBY, S. RESTful Web Services. Sebastopol: O'Reilly Media, 2007.
 
+SOMMERVILLE, I. Engenharia de Software. 10. ed. São Paulo: Pearson Universidades, 2019.
+
+VIANA, H. R. G. PCM: Planejamento e Controle da Manutenção. Rio de Janeiro: Qualitymark Editora, 2002.
+
 WALLS, C. Spring in Action. 6. ed. Shelter Island: Manning Publications, 2022.
+
+WEBBER, J.; PARASTATIDIS, S.; ROBINSON, I. REST in Practice: Hypermedia and Systems Architecture. Sebastopol: O'Reilly Media, 2010.
+
+XENOS, H. G. d'P. Gerenciando a Manutenção Produtiva. 2. ed. Nova Lima: Editora Falconi, 2014.
+
+
+ANEXOS
+
+ANEXO A – Diagrama estrutural de dados do sistema (DER)
+[Inserir imagem: figura1_der.png]
+Fonte: Elaborado pelo autor (2026).
+
+ANEXO B – Diagrama de classes UML do modelo de domínio backend
+[Inserir imagem: figura2_uml_classes.png]
+Fonte: Elaborado pelo autor (2026).
+
+ANEXO C – Teste de integração da API e medição de latência via Postman
+[Inserir imagem: figura3_postman_crop.png]
+Fonte: Elaborado pelo autor (2026).

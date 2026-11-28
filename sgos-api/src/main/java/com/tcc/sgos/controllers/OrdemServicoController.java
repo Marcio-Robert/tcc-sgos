@@ -1,9 +1,10 @@
 package com.tcc.sgos.controllers;
 
 import com.tcc.sgos.dtos.OrdemServicoRequestDTO;
+import com.tcc.sgos.dtos.OrdemServicoResponseDTO;
 import com.tcc.sgos.dtos.StatusUpdateDTO;
-import com.tcc.sgos.models.OrdemServico;
 import com.tcc.sgos.services.OrdemServicoService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +17,6 @@ import java.util.List;
  */
 @RestController
 @RequestMapping("/api/ordens")
-@CrossOrigin(origins = "*")
 public class OrdemServicoController {
 
     private final OrdemServicoService ordemServicoService;
@@ -26,12 +26,13 @@ public class OrdemServicoController {
     }
 
     /**
-     * Endpoint GET /api/ordens
-     * Recupera a listagem completa de ordens de servico com dados agregados em JSON.
+     * Endpoint GET /api/ordens (com filtro opcional ?status=...)
+     * Recupera a listagem completa ou filtrada de ordens de servico em JSON sem credenciais.
      */
     @GetMapping
-    public ResponseEntity<List<OrdemServico>> listarTodas() {
-        List<OrdemServico> ordens = ordemServicoService.listarTodas();
+    public ResponseEntity<List<OrdemServicoResponseDTO>> listarTodas(
+            @RequestParam(required = false) String status) {
+        List<OrdemServicoResponseDTO> ordens = ordemServicoService.listarTodas(status);
         return ResponseEntity.ok(ordens);
     }
 
@@ -40,8 +41,8 @@ public class OrdemServicoController {
      * Recupera os detalhes de uma ordem de servico especifica por ID.
      */
     @GetMapping("/{id}")
-    public ResponseEntity<OrdemServico> buscarPorId(@PathVariable Integer id) {
-        OrdemServico os = ordemServicoService.buscarPorId(id);
+    public ResponseEntity<OrdemServicoResponseDTO> buscarPorId(@PathVariable Integer id) {
+        OrdemServicoResponseDTO os = ordemServicoService.buscarPorId(id);
         return ResponseEntity.ok(os);
     }
 
@@ -50,8 +51,8 @@ public class OrdemServicoController {
      * Registra uma nova ordem de servico a partir do payload JSON recebido.
      */
     @PostMapping
-    public ResponseEntity<OrdemServico> criar(@RequestBody OrdemServicoRequestDTO dto) {
-        OrdemServico novaOrdem = ordemServicoService.criar(dto);
+    public ResponseEntity<OrdemServicoResponseDTO> criar(@RequestBody @Valid OrdemServicoRequestDTO dto) {
+        OrdemServicoResponseDTO novaOrdem = ordemServicoService.criar(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(novaOrdem);
     }
 
@@ -60,10 +61,10 @@ public class OrdemServicoController {
      * Atualiza o estado da ordem no fluxo de atendimento corporativo.
      */
     @PutMapping("/{id}/status")
-    public ResponseEntity<OrdemServico> atualizarStatus(
+    public ResponseEntity<OrdemServicoResponseDTO> atualizarStatus(
             @PathVariable Integer id,
-            @RequestBody StatusUpdateDTO dto) {
-        OrdemServico osAtualizada = ordemServicoService.atualizarStatus(id, dto.getStatus());
+            @RequestBody @Valid StatusUpdateDTO dto) {
+        OrdemServicoResponseDTO osAtualizada = ordemServicoService.atualizarStatus(id, dto.getStatus());
         return ResponseEntity.ok(osAtualizada);
     }
 }

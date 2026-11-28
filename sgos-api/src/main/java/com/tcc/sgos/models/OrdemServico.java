@@ -1,5 +1,6 @@
 package com.tcc.sgos.models;
 
+import com.tcc.sgos.exceptions.BusinessException;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -24,11 +25,11 @@ public class OrdemServico {
     @Column(nullable = false)
     private StatusOrdem status;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
 
-    @ManyToOne(fetch = FetchType.EAGER)
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "tecnico_id", nullable = false)
     private Usuario tecnico;
 
@@ -54,7 +55,45 @@ public class OrdemServico {
         }
     }
 
-    // Getters e Setters explícitos
+    /**
+     * Valida se a transicao solicitada respeita a maquina de estados finitos da OS:
+     * ABERTA -> EM_ANDAMENTO | CANCELADA
+     * EM_ANDAMENTO -> CONCLUIDA | CANCELADA
+     * Estados terminais (CONCLUIDA e CANCELADA) sao imutaveis.
+     */
+    public boolean validarTransicaoEstado(StatusOrdem novoStatus) {
+        if (novoStatus == null || this.status == null || this.status == novoStatus) {
+            return false;
+        }
+        return switch (this.status) {
+            case ABERTA -> novoStatus == StatusOrdem.EM_ANDAMENTO || novoStatus == StatusOrdem.CANCELADA;
+            case EM_ANDAMENTO -> novoStatus == StatusOrdem.CONCLUIDA || novoStatus == StatusOrdem.CANCELADA;
+            case CONCLUIDA, CANCELADA -> false;
+        };
+    }
+
+    /**
+     * Aplica a transicao de status no dominio apos validar a maquina de estados.
+     */
+    public void atualizarStatus(StatusOrdem novoStatus) {
+        if (novoStatus == null) {
+            throw new BusinessException("O novo status da ordem de servico e obrigatorio.");
+        }
+        if (this.status == StatusOrdem.CONCLUIDA) {
+            throw new BusinessException("Nao e permitido alterar o status de uma ordem de servico ja CONCLUIDA.");
+        }
+        if (this.status == StatusOrdem.CANCELADA) {
+            throw new BusinessException("Nao e permitido reabrir ou alterar uma ordem de servico CANCELADA.");
+        }
+        if (!validarTransicaoEstado(novoStatus)) {
+            throw new BusinessException(
+                    "Transicao de status invalida de '" + this.status + "' para '" + novoStatus + "'."
+            );
+        }
+        this.status = novoStatus;
+    }
+
+    // Getters e Setters explicitos
     public Integer getId() {
         return id;
     }

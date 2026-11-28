@@ -35,7 +35,7 @@ SET FOREIGN_KEY_CHECKS = 1;
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
-    email VARCHAR(100) NOT NULL UNIQUE,
+    email VARCHAR(120) NOT NULL UNIQUE,
     senha VARCHAR(255) NOT NULL,
     perfil ENUM('GESTOR', 'TECNICO') NOT NULL DEFAULT 'TECNICO',
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -47,7 +47,7 @@ CREATE TABLE usuarios (
 -- -----------------------------------------------------
 CREATE TABLE clientes (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
+    nome VARCHAR(120) NOT NULL,
     telefone VARCHAR(20),
     endereco VARCHAR(255),
     criado_em DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP

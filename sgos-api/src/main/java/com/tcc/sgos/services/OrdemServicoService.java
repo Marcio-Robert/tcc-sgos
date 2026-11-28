@@ -1,6 +1,7 @@
 package com.tcc.sgos.services;
 
 import com.tcc.sgos.dtos.OrdemServicoRequestDTO;
+import com.tcc.sgos.dtos.OrdemServicoResponseDTO;
 import com.tcc.sgos.exceptions.BusinessException;
 import com.tcc.sgos.exceptions.ResourceNotFoundException;
 import com.tcc.sgos.models.Cliente;
@@ -36,24 +37,42 @@ public class OrdemServicoService {
      * Recupera todas as ordens de servico cadastradas no sistema.
      */
     @Transactional(readOnly = true)
-    public List<OrdemServico> listarTodas() {
-        return ordemServicoRepository.findAllByOrderByDataAberturaDesc();
+    public List<OrdemServicoResponseDTO> listarTodas() {
+        return listarTodas(null);
+    }
+
+    /**
+     * Recupera as ordens de servico com filtro opcional por status.
+     */
+    @Transactional(readOnly = true)
+    public List<OrdemServicoResponseDTO> listarTodas(String statusFiltro) {
+        List<OrdemServico> ordens;
+        if (statusFiltro != null && !statusFiltro.trim().isEmpty()) {
+            StatusOrdem status = parseStatus(statusFiltro);
+            ordens = ordemServicoRepository.findByStatusOrderByDataAberturaDesc(status);
+        } else {
+            ordens = ordemServicoRepository.findAllByOrderByDataAberturaDesc();
+        }
+        return ordens.stream()
+                .map(OrdemServicoResponseDTO::fromEntity)
+                .toList();
     }
 
     /**
      * Busca uma ordem de servico especifica pelo seu ID primario.
      */
     @Transactional(readOnly = true)
-    public OrdemServico buscarPorId(Integer id) {
-        return ordemServicoRepository.findById(id)
+    public OrdemServicoResponseDTO buscarPorId(Integer id) {
+        OrdemServico os = ordemServicoRepository.findWithDetailsById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Ordem de servico nao encontrada com o ID: " + id));
+        return OrdemServicoResponseDTO.fromEntity(os);
     }
 
     /**
      * Valida os dados de entrada e cria uma nova Ordem de Servico.
      */
     @Transactional
-    public OrdemServico criar(OrdemServicoRequestDTO dto) {
+    public OrdemServicoResponseDTO criar(OrdemServicoRequestDTO dto) {
         if (dto == null) {
             throw new BusinessException("Os dados da ordem de servico nao podem ser nulos.");
         }
@@ -84,36 +103,34 @@ public class OrdemServicoService {
         novaOrdem.setStatus(StatusOrdem.ABERTA);
         novaOrdem.setDataAbertura(LocalDateTime.now());
 
-        return ordemServicoRepository.save(novaOrdem);
+        OrdemServico salva = ordemServicoRepository.save(novaOrdem);
+        return OrdemServicoResponseDTO.fromEntity(salva);
     }
 
     /**
-     * Atualiza o estado da ordem de servico no ciclo de atendimento.
+     * Atualiza o estado da ordem de servico delegando a validacao da maquina de estados ao dominio.
      */
     @Transactional
-    public OrdemServico atualizarStatus(Integer id, String statusStr) {
+    public OrdemServicoResponseDTO atualizarStatus(Integer id, String statusStr) {
+        StatusOrdem novoStatus = parseStatus(statusStr);
+        OrdemServico os = ordemServicoRepository.findWithDetailsById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Ordem de servico nao encontrada com o ID: " + id));
+
+        os.atualizarStatus(novoStatus);
+        OrdemServico atualizada = ordemServicoRepository.save(os);
+        return OrdemServicoResponseDTO.fromEntity(atualizada);
+    }
+
+    private StatusOrdem parseStatus(String statusStr) {
         if (statusStr == null || statusStr.trim().isEmpty()) {
             throw new BusinessException("O campo status e obrigatorio para atualizacao.");
         }
-
-        StatusOrdem novoStatus;
         try {
-            novoStatus = StatusOrdem.valueOf(statusStr.trim().toUpperCase());
+            return StatusOrdem.valueOf(statusStr.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new BusinessException("Status informado invalido: '" + statusStr + "'. Valores aceitos: ABERTA, EM_ANDAMENTO, CONCLUIDA, CANCELADA.");
+            throw new BusinessException(
+                    "Status informado invalido: '" + statusStr + "'. Valores aceitos: ABERTA, EM_ANDAMENTO, CONCLUIDA, CANCELADA."
+            );
         }
-
-        OrdemServico os = buscarPorId(id);
-
-        // Regra de integridade: bloqueia alteracao de ordens ja finalizadas
-        if (os.getStatus() == StatusOrdem.CONCLUIDA && novoStatus != StatusOrdem.CONCLUIDA) {
-            throw new BusinessException("Nao e permitido alterar o status de uma ordem de servico ja CONCLUIDA.");
-        }
-        if (os.getStatus() == StatusOrdem.CANCELADA && novoStatus != StatusOrdem.CANCELADA) {
-            throw new BusinessException("Nao e permitido reabrir uma ordem de servico CANCELADA.");
-        }
-
-        os.setStatus(novoStatus);
-        return ordemServicoRepository.save(os);
     }
 }

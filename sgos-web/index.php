@@ -96,7 +96,8 @@ unset($_SESSION['flash']);
 // =============================================================================
 // CONSULTA UNICA DE DADOS NA API RESTFUL JAVA (SEM DUPLA REQUISICAO)
 // =============================================================================
-$resOrdens = api_listar_ordens();
+$filtroStatusUrl = isset($_GET['status']) ? trim($_GET['status']) : null;
+$resOrdens = api_listar_ordens($filtroStatusUrl);
 $apiOnline = ($resOrdens['status'] !== 0 && $resOrdens['sucesso']);
 $latenciaMs = $resOrdens['latencia_ms'] ?? null;
 

@@ -1,24 +1,32 @@
 <?php
 /**
- * SGOS - Sistema de Gestão de Ordens de Serviço
- * Módulo: api_client.php
- * 
+ * SGOS - Sistema de Gestao de Ordens de Servico
+ * Modulo: api_client.php
+ *
  * Responsabilidade:
- * Cliente HTTP desacoplado para comunicação com a API RESTful Java (Spring Boot).
- * Não acessa banco de dados diretamente; consome exclusivamente endpoints REST via cURL
+ * Cliente HTTP desacoplado para comunicacao com a API RESTful Java (Spring Boot).
+ * Nao acessa banco de dados diretamente; consome exclusivamente endpoints REST via cURL
  * com payloads em formato JSON (RFC 8259).
  */
 
-define('API_BASE_URL', 'http://localhost:8080/api');
+$envApiUrl = getenv('SGOS_API_URL');
+define('API_BASE_URL', rtrim(($envApiUrl !== false && trim($envApiUrl) !== '') ? $envApiUrl : 'http://127.0.0.1:8080/api', '/'));
 define('API_TIMEOUT_SECONDS', 5);
 
 /**
- * Executa uma requisição HTTP genérica via cURL contra a API Java.
+ * Escapa strings para renderizacao segura em HTML (prevencao contra XSS).
+ */
+function e(?string $valor): string {
+    return htmlspecialchars((string) ($valor ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/**
+ * Executa uma requisicao HTTP generica via cURL contra a API Java.
  *
  * @param string $endpoint   Caminho relativo (ex: '/ordens')
  * @param string $method     Verbo HTTP ('GET', 'POST', 'PUT', 'DELETE')
  * @param array|null $data   Payload a ser enviado no corpo em formato JSON
- * @return array             Array associativo contendo ['sucesso' => bool, 'status' => int, 'dados' => mixed, 'erro' => string|null]
+ * @return array             ['sucesso' => bool, 'status' => int, 'dados' => mixed, 'erro' => string|null, 'latencia_ms' => int]
  */
 function api_request(string $endpoint, string $method = 'GET', ?array $data = null): array {
     $url = API_BASE_URL . $endpoint;
@@ -36,7 +44,7 @@ function api_request(string $endpoint, string $method = 'GET', ?array $data = nu
     curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
-    if ($data !== null && in_array(strtoupper($method), ['POST', 'PUT', 'PATCH'])) {
+    if ($data !== null && in_array(strtoupper($method), ['POST', 'PUT', 'PATCH'], true)) {
         $jsonPayload = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $jsonPayload);
     }
@@ -45,58 +53,66 @@ function api_request(string $endpoint, string $method = 'GET', ?array $data = nu
     $curlErrno = curl_errno($ch);
     $curlError = curl_error($ch);
     $httpStatus = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $latenciaMs = (int) round(((float) curl_getinfo($ch, CURLINFO_TOTAL_TIME)) * 1000);
 
     curl_close($ch);
 
-    // Tratamento de falha de conexão (API Java offline ou porta inacessível)
+    // Tratamento de falha de conexao (API Java offline ou porta inacessivel - CT-16)
     if ($curlErrno !== 0) {
         return [
             'sucesso' => false,
             'status' => 0,
             'dados' => null,
-            'erro' => "Falha de comunicação com a API Java (cURL Erro {$curlErrno}: {$curlError}). Verifique se a API está ativa na porta 8080."
+            'erro' => "Falha de comunicacao com a API Java (cURL Erro {$curlErrno}: {$curlError}). Verifique se o backend esta ativo.",
+            'latencia_ms' => $latenciaMs
         ];
     }
 
-    $decoded = json_decode($response, true);
+    $decoded = is_string($response) && $response !== '' ? json_decode($response, true) : null;
 
-    // Se o código HTTP for 2xx, a requisição foi bem-sucedida
     if ($httpStatus >= 200 && $httpStatus < 300) {
         return [
             'sucesso' => true,
             'status' => $httpStatus,
             'dados' => $decoded,
-            'erro' => null
+            'erro' => null,
+            'latencia_ms' => $latenciaMs
         ];
     }
 
-    // Se a API retornou erro de negócio ou recurso não encontrado (4xx ou 5xx)
-    $mensagemErro = $decoded['mensagem'] ?? ($decoded['erro'] ?? "Erro HTTP {$httpStatus} retornado pela API Java.");
+    $mensagemErro = is_array($decoded)
+        ? ($decoded['mensagem'] ?? ($decoded['erro'] ?? "Erro HTTP {$httpStatus} retornado pela API Java."))
+        : "Erro HTTP {$httpStatus} retornado pela API Java.";
 
     return [
         'sucesso' => false,
         'status' => $httpStatus,
         'dados' => $decoded,
-        'erro' => $mensagemErro
+        'erro' => $mensagemErro,
+        'latencia_ms' => $latenciaMs
     ];
 }
 
 /**
- * Consulta a listagem geral de ordens de serviço.
+ * Consulta a listagem de ordens de servico (com filtro opcional por status).
  */
-function api_listar_ordens(): array {
-    return api_request('/ordens', 'GET');
+function api_listar_ordens(?string $status = null): array {
+    $endpoint = '/ordens';
+    if ($status !== null && trim($status) !== '') {
+        $endpoint .= '?status=' . rawurlencode(strtoupper(trim($status)));
+    }
+    return api_request($endpoint, 'GET');
 }
 
 /**
- * Consulta os detalhes de uma ordem de serviço específica por ID.
+ * Consulta os detalhes de uma ordem de servico especifica por ID.
  */
 function api_buscar_ordem(int $id): array {
     return api_request("/ordens/{$id}", 'GET');
 }
 
 /**
- * Cadastra uma nova ordem de serviço via POST.
+ * Cadastra uma nova ordem de servico via POST.
  */
 function api_criar_ordem(string $descricao, int $clienteId, int $tecnicoId): array {
     $payload = [
@@ -108,7 +124,7 @@ function api_criar_ordem(string $descricao, int $clienteId, int $tecnicoId): arr
 }
 
 /**
- * Atualiza o status de uma ordem de serviço via PUT.
+ * Atualiza o status de uma ordem de servico via PUT.
  */
 function api_atualizar_status(int $id, string $novoStatus): array {
     $payload = [
@@ -118,21 +134,40 @@ function api_atualizar_status(int $id, string $novoStatus): array {
 }
 
 /**
- * Consulta a lista de clientes cadastrados para popular selects da UI.
+ * Consulta a lista de clientes cadastrados.
  */
 function api_listar_clientes(): array {
     return api_request('/clientes', 'GET');
 }
 
 /**
- * Consulta a lista de técnicos e usuários cadastrados para popular selects da UI.
+ * Cadastra um novo cliente demandante via POST.
+ */
+function api_criar_cliente(string $nome, ?string $telefone = null, ?string $endereco = null): array {
+    $payload = [
+        'nome' => trim($nome),
+        'telefone' => ($telefone !== null && trim($telefone) !== '') ? trim($telefone) : null,
+        'endereco' => ($endereco !== null && trim($endereco) !== '') ? trim($endereco) : null
+    ];
+    return api_request('/clientes', 'POST', $payload);
+}
+
+/**
+ * Exclui um cliente pelo ID via DELETE (sujeito a integridade referencial).
+ */
+function api_excluir_cliente(int $id): array {
+    return api_request("/clientes/{$id}", 'DELETE');
+}
+
+/**
+ * Consulta a lista de usuarios/tecnicos cadastrados.
  */
 function api_listar_usuarios(): array {
     return api_request('/usuarios', 'GET');
 }
 
 /**
- * Verifica o status de saúde da API Java.
+ * Verifica a disponibilidade da API Java.
  */
 function api_verificar_saude(): bool {
     $res = api_request('/ordens', 'GET');

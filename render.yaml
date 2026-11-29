@@ -1,0 +1,47 @@
+services:
+  # ===================================================================
+  # Backend RESTful (Java 17 + Spring Boot 3) conectado ao TiDB Cloud
+  # ===================================================================
+  - type: web
+    name: sgos-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: sgos-api
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/ordens
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_NAME
+        value: "sgos_db"
+      - key: DB_SSL_MODE
+        value: "VERIFY_IDENTITY"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: SGOS_HIKARI_MAX_POOL
+        value: "5"
+
+  # ===================================================================
+  # Frontend Web Responsivo (PHP 8.2 + Apache) desacoplado via HTTP
+  # ===================================================================
+  - type: web
+    name: sgos-web
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: sgos-web
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /index.php
+    envVars:
+      - key: SGOS_API_HOST
+        fromService:
+          type: web
+          name: sgos-api
+          envVarKey: RENDER_EXTERNAL_HOSTNAME
+      - key: SGOS_API_TIMEOUT
+        value: "60"

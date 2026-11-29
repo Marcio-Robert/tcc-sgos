@@ -10,8 +10,30 @@
  */
 
 $envApiUrl = getenv('SGOS_API_URL');
-define('API_BASE_URL', rtrim(($envApiUrl !== false && trim($envApiUrl) !== '') ? $envApiUrl : 'http://127.0.0.1:8080/api', '/'));
-define('API_TIMEOUT_SECONDS', 5);
+$envApiHost = getenv('SGOS_API_HOST');
+
+if ($envApiUrl !== false && trim($envApiUrl) !== '') {
+    $resolvedApiBaseUrl = rtrim(trim($envApiUrl), '/');
+} elseif ($envApiHost !== false && trim($envApiHost) !== '') {
+    $hostTrim = rtrim(trim($envApiHost), '/');
+    if (preg_match('#^https?://#i', $hostTrim)) {
+        $resolvedApiBaseUrl = preg_match('#/api$#i', $hostTrim) ? $hostTrim : "{$hostTrim}/api";
+    } elseif (strpos($hostTrim, ':') !== false && strpos($hostTrim, '.') === false) {
+        $resolvedApiBaseUrl = "http://{$hostTrim}/api";
+    } else {
+        $resolvedApiBaseUrl = "https://{$hostTrim}/api";
+    }
+} else {
+    $resolvedApiBaseUrl = 'http://127.0.0.1:8080/api';
+}
+
+$envTimeout = getenv('SGOS_API_TIMEOUT');
+$resolvedTimeout = ($envTimeout !== false && is_numeric($envTimeout))
+    ? max(3, min(120, (int) $envTimeout))
+    : 5;
+
+define('API_BASE_URL', $resolvedApiBaseUrl);
+define('API_TIMEOUT_SECONDS', $resolvedTimeout);
 
 /**
  * Escapa strings para renderizacao segura em HTML (prevencao contra XSS).
@@ -41,7 +63,7 @@ function api_request(string $endpoint, string $method = 'GET', ?array $data = nu
     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
     curl_setopt($ch, CURLOPT_CUSTOMREQUEST, strtoupper($method));
     curl_setopt($ch, CURLOPT_TIMEOUT, API_TIMEOUT_SECONDS);
-    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
+    curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, min(15, API_TIMEOUT_SECONDS));
     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
     if ($data !== null && in_array(strtoupper($method), ['POST', 'PUT', 'PATCH'], true)) {

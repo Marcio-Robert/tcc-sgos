@@ -218,6 +218,23 @@ O sistema possui tratamento amigável de contingência:
 
 ---
 
+## ☁️ Deploy Gratuito na Nuvem (Render + TiDB Cloud)
+
+O repositório inclui suporte nativo para deploy **100% gratuito** na internet usando **TiDB Cloud Starter** (MySQL compatível permanente sem cartão) e **Render Blueprint (`render.yaml`)**:
+
+1. **Banco MySQL na Nuvem**:
+   - Crie um cluster gratuito em [tidbcloud.com](https://tidbcloud.com/) (*TiDB Cloud Starter*, região `Virginia / us-east-1`).
+   - Copie os 3 dados de conexão: `Host`, `User` e `Password` (a porta padrão é `4000`).
+2. **Deploy em 1 Clique no Render**:
+   - Acesse **[Deploy to Render (Marcio-Robert/tcc-sgos)](https://render.com/deploy?repo=https://github.com/Marcio-Robert/tcc-sgos)**.
+   - Cole `DB_HOST`, `DB_USER` e `DB_PASSWORD` quando solicitado e clique em **Apply**.
+   - Na primeira subida, a API Java cria as tabelas e popula os dados iniciais automaticamente via `DataSeeder`.
+
+> [!NOTE]
+> No plano gratuito do Render, os containers hibernam após **15 minutos sem uso** e levam cerca de 30–50 segundos para acordar no primeiro acesso.
+
+---
+
 ## 📂 Estrutura de Pastas do Repositório
 
 ```text

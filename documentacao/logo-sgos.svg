@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 140" width="480" height="140" fill="none" role="img" aria-label="Logo Oficial SGOS - Gestão de Ordens de Serviço">
+  <defs>
+    <linearGradient id="sgos-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Card branco arredondado para contraste limpo em tema claro e escuro -->
+  <rect x="4" y="4" width="472" height="132" rx="22" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Emblema geométrico SGOS (64x64 escalado em 1.5x -> 96x96) -->
+  <g transform="translate(28, 22) scale(1.5)">
+    <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#sgos-bg)"/>
+    <rect x="3" y="3" width="58" height="58" rx="14" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5"/>
+
+    <!-- Prancheta / Ficha de Ordem de Serviço -->
+    <rect x="17" y="15" width="28" height="34" rx="4.5" fill="#FFFFFF"/>
+    <rect x="25" y="11.5" width="12" height="5.5" rx="2.5" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="1.5"/>
+
+    <!-- Linhas da ficha -->
+    <rect x="22.5" y="23.5" width="17" height="3" rx="1.5" fill="#BFDBFE"/>
+    <rect x="22.5" y="30" width="13" height="3" rx="1.5" fill="#DBEAFE"/>
+    <rect x="22.5" y="36.5" width="9.5" height="3" rx="1.5" fill="#DBEAFE"/>
+
+    <!-- Selo circular verde esmeralda de conclusão -->
+    <circle cx="44" cy="44" r="10.5" fill="#10B981" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M39.5 44.2L42.6 47.2L48.7 41.1" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Divisória vertical sutil -->
+  <line x1="146" y1="36" x2="146" y2="104" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Tipografia corporativa -->
+  <text x="168" y="68" font-family="'Segoe UI', Arial, sans-serif" font-size="46" font-weight="800" fill="#0F172A" letter-spacing="-1">SGOS</text>
+  <rect x="168" y="78" width="38" height="3.5" rx="1.75" fill="#2563EB"/>
+  <circle cx="213" cy="79.75" r="2.2" fill="#10B981"/>
+  <text x="168" y="102" font-family="'Segoe UI', Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" letter-spacing="1.4">GESTÃO DE ORDENS DE SERVIÇO</text>
+</svg>

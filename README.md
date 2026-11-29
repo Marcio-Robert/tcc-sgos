@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="documentacao/logo-sgos.png" alt="Logo SGOS" width="380" />
+</p>
+
 # SGOS — Sistema de Gestão de Ordens de Serviço
 
 [![Java](https://img.shields.io/badge/Java-17-orange.svg?style=flat-square&logo=openjdk)](https://openjdk.org/)

@@ -63,7 +63,7 @@ function api_request(string $endpoint, string $method = 'GET', ?array $data = nu
             'sucesso' => false,
             'status' => 0,
             'dados' => null,
-            'erro' => "Falha de comunicacao com a API Java (cURL Erro {$curlErrno}: {$curlError}). Verifique se o backend esta ativo.",
+            'erro' => "Falha de comunicação com a API Java (cURL Erro {$curlErrno}: {$curlError}). Verifique se o backend está ativo.",
             'latencia_ms' => $latenciaMs
         ];
     }

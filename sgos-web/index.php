@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($descricao === '' || $clienteId <= 0 || $tecnicoId <= 0) {
             $_SESSION['flash'] = [
                 'tipo' => 'danger',
-                'mensagem' => 'Todos os campos do formulario de ordem de servico sao obrigatorios.'
+                'mensagem' => 'Todos os campos do formulário de ordem de serviço são obrigatórios.'
             ];
         } else {
             $resultado = api_criar_ordem($descricao, $clienteId, $tecnicoId);
@@ -24,12 +24,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $idCriado = (int) ($resultado['dados']['id'] ?? 0);
                 $_SESSION['flash'] = [
                     'tipo' => 'success',
-                    'mensagem' => "Ordem de Servico #{$idCriado} aberta com sucesso no backend Java!"
+                    'mensagem' => "Ordem de Serviço #{$idCriado} aberta com sucesso no backend Java!"
                 ];
             } else {
                 $_SESSION['flash'] = [
                     'tipo' => 'danger',
-                    'mensagem' => 'Erro ao abrir ordem: ' . ($resultado['erro'] ?? 'Falha de comunicacao.')
+                    'mensagem' => 'Erro ao abrir ordem: ' . ($resultado['erro'] ?? 'Falha de comunicação.')
                 ];
             }
         }
@@ -52,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $_SESSION['flash'] = [
                     'tipo' => 'danger',
-                    'mensagem' => "Nao foi possivel atualizar a OS #{$id}: " . ($resultado['erro'] ?? 'Falha de comunicacao.')
+                    'mensagem' => "Não foi possível atualizar a OS #{$id}: " . ($resultado['erro'] ?? 'Falha de comunicação.')
                 ];
             }
         }
@@ -68,7 +68,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($nome === '') {
             $_SESSION['flash'] = [
                 'tipo' => 'danger',
-                'mensagem' => 'O nome do cliente demandante e obrigatorio.'
+                'mensagem' => 'O nome do cliente demandante é obrigatório.'
             ];
         } else {
             $resultado = api_criar_cliente($nome, $telefone, $endereco);
@@ -81,7 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             } else {
                 $_SESSION['flash'] = [
                     'tipo' => 'danger',
-                    'mensagem' => 'Erro ao cadastrar cliente: ' . ($resultado['erro'] ?? 'Falha de comunicacao.')
+                    'mensagem' => 'Erro ao cadastrar cliente: ' . ($resultado['erro'] ?? 'Falha de comunicação.')
                 ];
             }
         }
@@ -125,8 +125,8 @@ if ($apiOnline) {
     }
 } else {
     $erroConexao = $resOrdens['status'] === 0
-        ? 'A API RESTful Java (Spring Boot) esta temporariamente indisponivel. Verifique se o servidor backend esta ativo.'
-        : ($resOrdens['erro'] ?? 'Nao foi possivel carregar os dados da API Java.');
+        ? 'A API RESTful Java (Spring Boot) está temporariamente indisponível. Verifique se o servidor backend está ativo.'
+        : ($resOrdens['erro'] ?? 'Não foi possível carregar os dados da API Java.');
 }
 
 // Metricas em tempo real para os 5 KPIs

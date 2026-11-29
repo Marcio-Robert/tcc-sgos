@@ -131,9 +131,9 @@ stateDiagram-v2
 ### Passo 1: Inicialização do Banco de Dados
 Certifique-se de que o serviço MySQL está ativo. Em seguida, execute o script SQL com as definições de tabela e a carga inicial de testes:
 
-```powershell
-# No PowerShell (usando o cliente mysql do XAMPP ou MySQL instalado)
-Get-Content -Path "database/schema.sql" -Raw | & "C:\xampp\mysql\bin\mysql.exe" -u root --default-character-set=utf8mb4
+```cmd
+:: No Prompt de Comando (usando o cliente mysql do XAMPP preservando bytes UTF-8 brutos)
+C:\xampp\mysql\bin\mysql.exe -u root --default-character-set=utf8mb4 < database\schema.sql
 ```
 *(Ou execute `SOURCE database/schema.sql;` diretamente no console do MySQL/phpMyAdmin).*
 

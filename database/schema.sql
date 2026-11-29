@@ -6,6 +6,8 @@
 -- SGBD: MySQL 8.x / MariaDB (Engine InnoDB - ACID)
 -- =====================================================================
 
+SET NAMES utf8mb4;
+
 -- 1. Criação do Banco de Dados (Idempotente)
 CREATE DATABASE IF NOT EXISTS sgos_db
   CHARACTER SET utf8mb4
